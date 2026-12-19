@@ -202,6 +202,7 @@ const rounds=[
  ['체리 E41248|와인 86183E','코발트 214AEC|미드나이트 18294A','푸시아 E11C99|자두 532655']
 ]
 const items='assets/kfta-color-items.png'
+const knitArt='assets/kfta-gray-knit.png'
 const pairedArt="assets/kfta-color-pairs.png"
 // Five votes per dimension: warm/cool, light/deep, soft/clear. Only numeric answers count. Keep 'neither' distinct from null for review.
 const prompts=[
@@ -209,7 +210,7 @@ const prompts=[
  ['검은 목폴라를 입으면?','얼굴이 또렷해 보여요','얼굴이 그늘져 보여요',1],
  ['빨간 스카프를 두르면?','스카프만 눈에 띄어요','얼굴에 생기가 돌아요',0],
  ['크림색 셔츠를 입으면?','얼굴이 노랗게 보여요','얼굴빛이 편안해 보여요',1],
- ['나에게 어울리는 니트는?','연분홍','와인',0,1],
+ ['어느 니트가 더 잘 어울리나요?','밝은 회색','짙은 회색',0,'knit'],
  ['흑백 줄무늬를 입으면?','인상이 또렷해 보여요','무늬만 눈에 띄어요',1],
  ['카멜색 코트를 입으면?','혈색이 좋아 보여요','얼굴이 칙칙해 보여요',0],
  ['짙은 남색 재킷을 입으면?','얼굴이 또렷해 보여요','색이 무겁게 느껴져요',1],
@@ -228,8 +229,10 @@ function simpleQuiz(){
  const [q,a,b,first,index]=prompts[step]
  const compare=index!==undefined
  const cards=[a,b].map((text,j)=>{
-  const pos=index*2+j
-  const pic=compare?`<i style="background-image:url('${pairedArt}');background-position:${pos%4*100/3}% ${Math.floor(pos/4)*100/3}%"></i>`:''
+  const pos=index==='knit'?j:index*2+j
+  const pic=index==='knit'
+   ?`<i style="background-image:url('${knitArt}');background-size:200% 100%;background-position:${j*100}% 0"></i>`
+   :compare?`<i style="background-image:url('${pairedArt}');background-position:${pos%4*100/3}% ${Math.floor(pos/4)*100/3}%"></i>`:''
   return `<button class="answer" aria-pressed="${answers[step]===(first^j)}" onclick="pick(${first^j})">${pic}${text}${compare?'':'<span>›</span>'}</button>`
  }).join('')
  render(`<section class="panel easy"><div class="row"><button class="link" onclick="if(step){step--;quiz()}else home()">← 이전</button><span>${String(step+1).padStart(2,'0')} / ${prompts.length}</span></div>

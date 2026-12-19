@@ -6,7 +6,7 @@ let fit,category=0,bust=false,fitTone=0,hideCoat=false
 function plate(state,view='0 0 320 710',only=-1){
  const {cut,hues,skin,hair,eye,lipColor}=state
  const [top,jacket,bottom,shoes,accent,head]=cut
- const colors=hues.map(i=>types[fitTone].colors[i][1])
+ const colors=hues.map((i,j)=>j===0&&state.sampleColor?state.sampleColor:types[fitTone].colors[i][1])
  const id='f'+(only+1)+'x'+(cut[only]??0)+'z'
  const path=(d,c,s='#241b252e',w=.85)=>`<path d="${d}" fill="${c}" stroke="${s}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`
  const dot=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`
@@ -198,11 +198,11 @@ function plate(state,view='0 0 320 710',only=-1){
  const content=only<0?atHead(back)+body+atHead(face+(accent>=6&&accent!==9?jewel:'')):(only<3?paperTabs(only,cut[only]):'')+layers[only]
  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${view}" role="img" aria-label="코디 일러스트"><defs>${defs}${lighting}${patterns(id,colors)}</defs>${content}</svg>`
 }
-function newFit(){
- const sporty=['active','season3','season4','yogamen'].includes(style)
- const suit=['suit','edit0'].includes(style),party=style==='season2'
- const cut=sporty?[style==='season4'?8:7,0,style==='season3'?7:4,0,7]:suit?[male?1:3,male?1:2,male?0:6,3,male?3:0]:party?[4,0,5,1,1]:[male?2:1,style==='cotton1'?4:[4,9,3,1,1,5,9,8][fitTone],1,0,0]
- if(male&&style==='season0')cut[1]=[4,6,1,4,1,5,6,1][fitTone]
+function newFit(kind=style){
+ const sporty=['active','season3','season4','yogamen'].includes(kind)
+ const suit=['suit','edit0'].includes(kind),party=kind==='season2'
+ const cut=sporty?[kind==='season4'?8:7,0,kind==='season3'?7:4,0,7]:suit?[male?1:3,male?1:2,male?0:6,3,male?3:0]:party?[4,0,5,1,1]:[male?2:1,kind==='cotton1'?4:[4,9,3,1,1,5,9,8][fitTone],1,0,0]
+ if(male&&kind==='season0')cut[1]=[4,6,1,4,1,5,6,1][fitTone]
  const plans=[[1,0,5,0,4],[3,4,0,1,5],[3,0,5,0,2],[0,3,5,2,1],[0,4,3,5,2],[0,5,3,5,1],[0,3,5,5,1],[0,4,5,5,2]]
  return {shape:male?2:0,cm:male?175:165,cut:[...cut,male?3:1],hues:[...plans[fitTone]],skin:skinTones[1],hair:traits[0][me[0]??0][1],eye:traits[1][me[1]??1][1],lipColor:lip==null?'#b66e60':lipTones[lip]}
 }
@@ -240,7 +240,7 @@ function fitting(){
 function fitSelect(i){category=i;bust=i===5||i===6;refreshFit()}
 function fitChange(i){if(category===6)fit.shape=i;else fit.cut[category]=i;if(category===1)hideCoat=false;refreshFit()}
 function fitColor(i){fit.hues[category]=i;if(category===0&&fit.cut[1])hideCoat=true;if(category===1){hideCoat=false;if(!fit.cut[1])fit.cut[1]=1}if(category===4&&!fit.cut[4])fit.cut[4]=1;refreshFit()}
-function fitPreset(i){fitTone=i;fit.hues=newFit().hues;refreshFit()}
+function fitPreset(i){if(screen===home){carried=i;return home()}fitTone=i;fit.hues=newFit().hues;refreshFit()}
 function resetFit(){hideCoat=false;fitTone=tone;fit=newFit();refreshFit()}
 function backdrop(mode){
  const [paper,rose,amber,sun,leaf,sky]=types[fitTone].colors.map(v=>v[1])
@@ -293,10 +293,11 @@ const symbols={
 function icon(k){return `<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="${symbols[k]}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>`}
 function tool(key,label,cmd,cl=''){return `<button class="${cl}" aria-label="${label}" title="${label}" onclick="${cmd}">${icon(key)}<span>${label}</span></button>`}
 function swatchBar(t){return `<span class="miniColors">${t.colors.map(([,c])=>`<i style="background:${c}"></i>`).join('')}</span>`}
+function paletteHeader(name){return `<button class="paletteHero" aria-label="${name} 팔레트 변경" aria-haspopup="dialog" onclick="selectPalette()"><b>${name}</b>${swatchBar(types[fitTone])}${icon('next')}</button>`}
 function selectPalette(){
  const modal=document.createElement('dialog')
  modal.className='paletteBook'
- modal.innerHTML=`<div class="row"><b>퍼스널컬러</b>${tool('cross','닫기',"this.closest('dialog').close()")}</div><div class="pages">${types.map((t,i)=>`<button aria-pressed="${fitTone===i}" onclick="this.closest('dialog').close();fitPreset(${i})">${swatchBar(t)}${t.name}${i===tone?' ♥':''}</button>`).join('')}</div>`
+ modal.innerHTML=`<div class="row"><b>퍼스널컬러</b>${tool('cross','닫기',"this.closest('dialog').close()")}</div><div class="pages">${types.map((t,i)=>`<button aria-pressed="${screen===home?carried===i:fitTone===i}" onclick="this.closest('dialog').close();fitPreset(${i})">${swatchBar(t)}${t.name}${(screen===home?i===carried:i===tone)?' ♥':''}</button>`).join('')}</div>`
  modal.onclose=()=>modal.remove();document.body.append(modal);modal.showModal()
 }
 function styled(n){
@@ -349,7 +350,7 @@ function refreshFit(){
  const visible={...fit,cut:fit.cut.slice()};if(hideCoat)visible.cut[1]=0
  const target=document.getElementById('atelier')
  const t=types[fitTone],view=bust?'34 0 252 298':fullFrame
- target.innerHTML=`<button class="paletteHero" aria-label="${t.name} 팔레트 변경" aria-haspopup="dialog" onclick="selectPalette()"><b>${t.name}</b>${swatchBar(t)}${icon('next')}</button>
+ target.innerHTML=`${paletteHeader(t.name)}
  <div class="studio"><div class="mirror">
  <div class="cabinet ${fit.scene===2?'':'theatre'}">${fit.scene===2?'':backdrop(fit.scene??0)}<div class="figure">${plate(visible,view)}</div>
  ${fit.scene===2?'<div class="doors" onclick="wardrobeDoor()"><i></i><i></i></div>':''}</div>${sceneButtons()}
@@ -509,3 +510,10 @@ function patterns(id,colors){
  <pattern id="${id}flora" patternUnits="userSpaceOnUse" width="35" height="38"><rect width="35" height="38" fill="${colors[1]}"/><path fill="#fff9df" d="M15 13Q3 -1 16 4Q29 -3 21 13Q35 9 26 19Q24 29 17 19Q7 30 8 20Q-1 11 15 13"/><circle cx="17" cy="15" r="4" fill="${colors[4]}"/><path fill="#33443199" d="M16 24Q4 22 4 32Q10 34 16 24M19 28Q30 24 31 35Q21 35 19 28"/></pattern>`
 }
 
+
+function comparisonTop(color,index){
+ const sample=newFit()
+ sample.cut[1]=0
+ sample.sampleColor=color
+ return uniqueArt(sample,'30 98 260 251',0,'compare'+index)
+}

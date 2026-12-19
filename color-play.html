@@ -203,6 +203,40 @@ main:has(#atelier){max-width:930px;padding:20px 0}
 .mirror .doorSwitch{top:148px;left:6px}
 .studio .theatre .figure{inset:0 17% 5%}
 }
+
+/* Style selection and fitting share a stage and palette. */
+.go,.pills button[aria-pressed=true]{background:#264639}
+.go{border-radius:12px}.go:hover{background:#173529}
+.grid button,.pills button,.board button{border-radius:12px}
+.intro .wardrobe{align-self:center}
+.intro .pills{margin:0 0 14px;gap:8px}
+.intro .pills button{flex:1;min-height:44px;font-size:16px}
+.intro .sets{grid-template-columns:repeat(var(--count),minmax(0,1fr));margin-bottom:12px}
+.intro .sets button{color:#24372e;font-size:16px;padding:12px 0}
+.intro .sets svg{height:clamp(165px,26svh,245px);margin-bottom:10px}
+.intro .go{max-width:none;margin:8px 0}
+.intro .link{font-size:13px}
+@media(max-width:740px){
+ .intro .studio .mirror{position:relative;margin-bottom:10px;z-index:auto}
+ .intro .mirror .theatre{height:clamp(180px,31svh,310px);min-height:0}
+ .intro .pills,.intro .sets{margin:0 0 7px}
+ .intro .sets button{font-size:14px;padding:5px 0}
+ .intro .sets svg{height:clamp(92px,14svh,145px);margin-bottom:5px}
+ .intro .pills button{min-height:40px;font-size:14px;padding:6px}
+ .intro .avoid{font-size:13px;padding:5px}
+ .intro .go{padding:13px 16px;margin:5px 0}
+}
+
+main>#atelier{animation:none}
+.colorCover .studio{display:block;margin:10px 0}
+.colorCover .mirror{position:relative}
+.colorCover .theatre{height:42svh;min-height:215px}
+.colorCover .go{background:#264639}
+.colorCover .bands{height:34px;border-radius:8px;overflow:hidden}
+.swatchPair svg{display:block;width:100%;height:26svh;margin-bottom:6px}
+.family .swatchPair svg{height:clamp(88px,15svh,150px)}
+@media(max-width:740px){.intro .mirror .theatre{height:36svh;min-height:210px}}
+
 </style>
 <header><div><b>KFTA</b> 한국패션테라피협회</div><button id="nav">8타입 보기 ↗</button></header>
 <main id="app" tabindex="-1"></main>
@@ -549,22 +583,32 @@ function tabs(items,current,action){
  return '<div class="pills">'+items.map((name,i)=>`<button aria-pressed="${current===i}" onclick="${action}(${i})">${name}</button>`).join('')+'</div>'
 }
 const incoming=new URLSearchParams(location.search).get('palette')
-const carried=originalTypes.findIndex(t=>t.en.toLowerCase().replace(' ','-')===incoming)
+let carried=originalTypes.findIndex(t=>t.en.toLowerCase().replace(' ','-')===incoming)
 function gender(i){male=i;style=catalogs[i][0];home()}
-function choose(k){style=k;home();if(names[k]==="스포티")document.querySelector(".go").scrollIntoView({block:"nearest"})}
+function choose(k){style=k;home()}
 function sport(i){choose((male?['active','yogamen']:['season3','season4'])[i])}
 function home(){
  fit=null;screen=home;lipPage=0;lip=null;useOwn=false;beauty=false;alternate=false;examples=[];step=0;answers=[];me=[]
+ fitTone=Math.max(0,carried)
  const sportOn=['season3','season4','active','yogamen'].includes(style)
- show(`<span class="tag">KFTA　/　COLOR CLOSET</span><h1>${carried<0?'오늘 뭐 입지?':types[carried].name+' 코디'}</h1>
- <p>${carried<0?'스타일을 고르고 나에게 어울리는 색을 찾아보세요.':'입고 싶은 스타일을 골라 주세요.'}</p>
- ${carried<0?'':`<div class="strip" style="max-width:330px;margin:14px auto">${types[carried].colors.map(c=>'<i style="background:'+c[1]+'"></i>').join('')}</div>`}
+ const cards=catalogs[male].map((k,i)=>{
+  const selected=style===k||sportOn&&names[k]==='스포티'
+  const preview=newFit(selected?style:k)
+  return `<button aria-pressed="${selected}" onclick="choose('${k}')">${uniqueArt(preview,'20 0 280 708',-1,'style'+i)}<span>${names[k]}</span></button>`
+ }).join('')
+ show(`<div id="atelier" class="intro">
+ ${paletteHeader(carried<0?'컬러 찾기':types[carried].name)}
+ <div class="studio">
+ <div class="mirror"><div class="cabinet theatre">${backdrop(0)}<div class="figure">${plate(newFit(),fullFrame)}</div></div></div>
+ <div class="wardrobe">
  ${tabs(['여성복','남성복'],male,'gender')}
- <div class="display grid ${male?'men':'women'}">${catalogs[male].filter(k=>!['season4','yogamen'].includes(k)).map((k,i)=>`<button aria-pressed="${style===k||sportOn&&names[k]==='스포티'}" onclick="choose('${k}')">${pic(({season0:male?'season0:1':'separate:0',season3:'old3:1',edit0:'edit0:1',season2:'season2:6',cotton1:'cotton1:10'})[k]||k+':'+i%4)}${names[k]}${!male&&names[k]==='스포티'?'<em>요가 · 필라테스</em>':''}</button>`).join('')}</div>
+ <div class="sets" style="--count:${catalogs[male].length}">${cards}</div>
  ${sportOn?tabs(['데일리 스포츠','요가·필라테스'],+['season4','yogamen'].includes(style),'sport'):''}
- ${pinkOption()}<button class="go" onclick="if(carried<0)play();else{start(carried);fitting()}">${names[style]} 코디 만들기 <span>→</span></button>
- ${carried<0?'<small>머리카락 · 눈동자 · 립스틱　／　옷 색 두 번 선택</small>':'<button class="link" onclick="play()">머리카락 · 눈동자 · 립스틱도 선택하기</button>'}`)
+ ${pinkOption()}<button class="go" onclick="if(carried<0)play();else start(carried,true)">${carried<0?'퍼스널컬러 찾기':names[style]+' 코디 만들기'} <span>→</span></button>
+ ${carried<0?'<small>머리카락 · 눈동자 · 립스틱　／　옷 색 두 번 선택</small>':'<button class="link" onclick="play()">머리카락 · 눈동자 · 립스틱도 선택하기</button>'}
+ </div></div></div>`,selectPalette,'팔레트 보기 ↗')
 }
+
 function item(k,i,t){return k+':'+i+(t?':'+t.slice(1):'')}
 function topId(r,i){return item(style,r*4+(i>>1),types[i].colors[[1,3,4][r]][1])}
 // Each row compares two hues at a similar depth. The selected garment
@@ -626,15 +670,17 @@ function previous(){
  play()
 }
 function colorCover(i,action){
+ fitTone=i
  const t=types[i]
  return `<div class="colorCover">
- <h2>${t.name}</h2><div class="bands">${t.colors.map(c=>`<i style="background:${c[1]}"></i>`).join('')}</div>
+ <div class="paletteHero"><b>${t.name}</b>${swatchBar(t)}</div>
+ <div class="studio"><div class="mirror"><div class="cabinet theatre">${backdrop(0)}<div class="figure">${plate(newFit(),fullFrame)}</div></div></div></div>
  ${action}</div>`
 }
 
 function showCover(i){
  screen=()=>showCover(i)
- show(colorCover(i,'<button class="go" onclick="start('+i+');fitting()">내 옷장 열기 <span>→</span></button>')+'<button class="link" onclick="start('+i+')">사진 코디 보기</button>',home,'처음으로')
+ show(colorCover(i,'<button class="go" onclick="start('+i+',true)">내 옷장 열기 <span>→</span></button>')+'<button class="link" onclick="start('+i+')">사진 코디 보기</button>',home,'처음으로')
 }
 function suggest(){
  const [family,choice]=answers
@@ -660,12 +706,12 @@ function play(){
   <button class="swap" onclick="lipPage=(lipPage+1)%${lipPairs.length};play()">다른 색 보기　${lipPage+1} / ${lipPairs.length}</button>
   ${pinkOption()}<button class="link" onclick="chooseLip(null)">쓰지 않거나 잘 모르겠어요 · 건너뛰기</button>`,home,'처음으로')
  }
- if(step===3&&carried>=0)return start(carried)
+ if(step===3&&carried>=0)return start(carried,true)
  if(step===5)return suggest()
  const family=answers[0]
  const [question,primary,other]=details[family]||depthOnly
  const choices=r===0?families[+alternate]:alternate?other:primary
- const cards=(items,offset)=>`<div class="grid pair">${items.map(([label,color],i)=>`<button onclick="pick(${offset+i})">${pic(item(style,r*4+1,color))}${label}</button>`).join('')}</div>`
+ const cards=(items,offset)=>`<div class="grid pair swatchPair">${items.map(([label,color],i)=>`<button onclick="pick(${offset+i})">${comparisonTop(color,offset+i)}${label}</button>`).join('')}</div>`
  show(head+(r===0?`<section class="family"><h2>어떤 옷을 입었을 때<br>얼굴이 가장 환해 보였나요?</h2>
  <p>평소 잘 어울렸던 한 벌을 골라 주세요.</p>
  ${['밝은 옷','짙은 옷'].map((name,i)=>`<div class="groupTitle">${name}</div>${cards(choices.slice(2*i,2*i+2),2*i)}`).join('')}</section>`
@@ -710,7 +756,7 @@ function options(r){
  for(const k in o)o[k]=[...new Set(o[k])]
  return o
 }
-function start(i){
+function start(i,doll=false){
  fit=null
  tone=i;look=0;part=!male&&style==='season0'?'겉옷':'하의'
  sets=[0,1,2].map(r=>{
@@ -721,7 +767,7 @@ function start(i){
  }
  return s
  })
- result()
+ if(doll)fitting();else result()
 }
 function changeSport(i){style=(male?['active','yogamen']:['season3','season4'])[i];start(tone)}
 function switchLook(i){look=i;result()}
@@ -774,7 +820,7 @@ async function save(btn){
  }catch(e){btn.textContent='다시 저장하기'}finally{btn.disabled=false}
 }
 </script>
-<script src="assets/closet/fitting.js?v=4"></script>
+<script src="assets/closet/fitting.js?v=5"></script>
 <script>
 filterPink(new URLSearchParams(location.search).get('pink')==='0')
 home()

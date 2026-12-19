@@ -105,6 +105,45 @@ main:has(#atelier){max-width:930px;padding:20px 0}
 .heightBox{padding:20px 10px}.heightBox input{width:100%;accent-color:#294a40;height:35px;margin:10px 0 0}
 .heightBox output{font-size:24px;font-weight:bold}.heightBox span{font-size:13px;color:#575959}
 @media(max-width:740px){.ftabs.custom{margin-top:7px}}
+.mirror{background-color:#eeece5;background-image:radial-gradient(#cfc9bc 0.8px,transparent 1px);background-size:14px 14px}
+.figure svg,.dcuts [data-piece] svg,.cutout svg{filter:drop-shadow(2px 0 white) drop-shadow(-2px 0 white) drop-shadow(0 2px white) drop-shadow(0 -2px white) drop-shadow(1px 3px 2px #35271929)}
+.dcuts [data-piece]{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;background:#f0eee9}
+.dcuts [data-piece] svg{touch-action:none;pointer-events:all}
+.cutout{pointer-events:none;position:fixed;z-index:100;width:134px;transform:translate(-50%,-54%) rotate(-6deg)}
+.mirror.landing{outline:3px dashed #385d4c;outline-offset:-6px;background-color:#ddede2}
+.playnote{font-size:13px;color:#3c5647;margin:10px auto 0}
+.printDoll{font-size:14px;text-decoration:underline;text-underline-offset:4px}
+#paperSheet{display:none}
+@media print{
+ @page{size:A4 portrait;margin:0}
+ body:has(#paperSheet)>*:not(#paperSheet){display:none!important}
+ #paperSheet{display:block;background:white;width:210mm;padding:11mm 7mm;height:296mm;print-color-adjust:exact}
+ #paperSheet header{padding:2mm 0 4mm;width:100%}
+ .sheetGrid{display:grid;grid-template-columns:69mm 63mm 63mm;align-items:start;margin-top:9mm}
+ .sheetGrid>div:first-child{width:76.16mm;margin-left:-4mm}
+ .sheetGrid>div>div{margin:0 auto 6mm}
+ .sheetGrid svg{width:100%;display:block}
+ #paperSheet p{font-size:11px;text-align:center;border-top:1px solid #ccc;padding:3mm}
+}
+.studio .mirror{background:#f0e9da;align-self:start;overflow:hidden}
+.cabinet{position:relative;height:clamp(510px,71svh,750px);background:center/100% 100% no-repeat url("assets/closet/armoire.png")}
+.cabinet .figure,.doors{position:absolute;inset:12.5% 18% 12.2%;height:auto;overflow:hidden}
+.doors{display:flex;pointer-events:none;perspective:850px}
+.doors i{width:50%;height:100%;background:url("assets/closet/armoire.png") 1.6% 50%/630% 116%;transform-origin:left;transform:rotateY(-94deg);transition:transform .5s}
+.doors i+i{background-position:98.4% 50%;transform-origin:right;transform:rotateY(94deg)}
+.shut .doors{pointer-events:auto;cursor:pointer}.shut .doors i{transform:rotateY(0)}
+.doorSwitch,.mirror .zoom{position:absolute;bottom:58px;left:8px;right:auto;background:#fffc;border-radius:18px;font-size:12px;padding:8px 12px}
+.mirror .zoom{left:auto;right:8px}
+.shelfActions,.sets{display:flex;gap:6px;padding:5px}
+.shelfActions button,.sets button{flex:1;border-radius:7px;background:#fffdf6;font-size:14px}
+.sets{padding:0 0 9px}.sets button{background:#33483b;color:white;font-size:13px;flex:auto;padding:12px 4px}
+#kept:not(:empty){position:absolute;bottom:100px;left:8%;width:84%;background:#fff;padding:8px;border-radius:10px;font-size:14px}
+#savedLooks{width:min(94vw,680px);border:none;border-radius:12px;background:#fbfaf4}
+#savedLooks::backdrop{background:#2227}.shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px}.shelf div{display:grid;text-align:center;background:white;border-radius:8px}.shelf svg{height:200px;width:100%;display:block}
+@media(max-width:740px){.cabinet{height:39svh;min-height:245px;background-size:auto 100%;background-repeat:no-repeat}.cabinet .figure,.doors{width:max(16svh,102px);left:50%;transform:translateX(-50%)}.shelfActions button{font-size:12px;padding:6px}.doorSwitch,.mirror .zoom{bottom:43px}.sets{margin-top:6px;padding-bottom:1px}.sets button{font-size:11px}.cabinet:has(.figure svg[viewBox^="34"]){background-size:100% 100%}.cabinet:has(.figure svg[viewBox^="34"]) :is(.figure,.doors){width:64%}}
+@media(prefers-reduced-motion:reduce){.doors i{transition:none}}
+
+.colorCover{max-width:380px;margin:auto;text-align:center;padding:0 0 24px}.colorCover>span{display:block;font:700 12px Arial;letter-spacing:.15em;margin-bottom:12px}.colorCover svg{display:block;width:100%;max-height:48svh;margin:auto}.colorCover h2{margin:12px 0;font-size:30px}.bands{display:flex;height:20px;margin:10px 0}.bands i{flex:1}.colorCover a,.colorCover .go{display:flex;justify-content:space-between;margin:14px auto 0;background:#222;color:white;font-weight:bold;padding:15px 18px;font-size:16px;width:100%;text-decoration:none;border-radius:7px;box-sizing:border-box}@media print{.colorCover{display:none}}
 </style>
 <header><div><b>KFTA</b> 한국패션테라피협회</div><button id="nav">8타입 보기 ↗</button></header>
 <main id="app" tabindex="-1"></main>
@@ -527,11 +566,26 @@ function previous(){
  answers.length=Math.max(0,step-3)
  play()
 }
+function colorCover(i,action){
+ const t=types[i],color=t.colors[[1,1,3,1,4,1,1,1][i]][1]
+ const matrix=color.match(/[0-9a-f]{2}/gi).map(pair=>{const v=parseInt(pair,16)/255;return [v,1-v,0,0,0].join(' ')}).join(' ')
+ return `<div class="colorCover"><span>KFTA　 /　 ${t.en.toUpperCase()}</span>
+ <svg viewBox="0 0 1122 1402" role="img" aria-label="${t.name} 포인트 컬러"><defs><filter id="popInk" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${matrix} 0 0 0 1 0"/></filter></defs>
+ <image width="1122" height="1402" filter="url(#popInk)" href="assets/closet/cover.png"/></svg>
+ <h2>${t.name}</h2><div class="bands">${t.colors.map(c=>`<i style="background:${c[1]}"></i>`).join('')}</div>
+ ${action}</div>`
+}
+
+function showCover(i){
+ screen=()=>showCover(i)
+ show(colorCover(i,'<button class="go" onclick="start('+i+');fitting()">내 옷장 열기 <span>→</span></button>')+'<button class="link" onclick="start('+i+')">사진 코디 보기</button>',home,'처음으로')
+}
 function suggest(){
  const [family,choice]=answers
  examples=types.map((_,i)=>i).filter(i=>family==null
   ? choice==null || (i>>2)===choice
   : (i>>1)===family && (choice==null || i%2===choice))
+ if(examples.length===1)return showCover(examples[0])
  start(examples[0])
 }
 function play(){
@@ -564,7 +618,7 @@ function play(){
  <button class="link" onclick="pick(null)">잘 모르겠어요 · 건너뛰기</button>`,home,'처음으로')
 }
 function palettes(ids){
- return '<div class="grid">'+ids.map(i=>`<button onclick="examples=[];start(${i})">${types[i].name}<div class="strip">${types[i].colors.map(c=>'<i style="background:'+c[1]+'"></i>').join('')}</div></button>`).join('')+'</div>'
+ return '<div class="grid">'+ids.map(i=>`<button onclick="examples=[];showCover(${i})">${types[i].name}<div class="strip">${types[i].colors.map(c=>'<i style="background:'+c[1]+'"></i>').join('')}</div></button>`).join('')+'</div>'
 }
 function gallery(){
  const prev=screen
@@ -628,7 +682,7 @@ function result(stay=false){
  ${examples.length>1?`<small>건너뛴 질문이 있어요. 코디 예시 ${examples.indexOf(tone)+1} / ${examples.length}</small><button class="link" onclick="start(examples[(examples.indexOf(tone)+1)%examples.length])">다른 예시 보기 →</button>`:''}
  <div class="profile">${profile()}</div>
  <p>${['크림색 하의에 밝은 상의를 매치해 보세요.','선명한 상의에는 밝은 베이지를 곁들이세요.','소라색과 밝은 회색을 가볍게 겹쳐 보세요.','회색과 차분한 파랑을 조합해 보세요.','카멜과 올리브를 겹쳐 입어 보세요.','초콜릿색 하의에 깊은 청록을 더해 보세요.','검은색 하의에 선명한 색 하나를 더해 보세요.','짙은 네이비와 자주색을 함께 입어 보세요.'][tone]}</p>
- <button class="go" onclick="fitting()">아바타에 옷 입히기 <span>→</span></button>
+ <button class="go" onclick="fitting()">종이인형에 옷 입히기 <span>→</span></button>
  ${tabs(['LOOK 01','LOOK 02','LOOK 03'],look,'switchLook')}
  <div class="board" style="--n:${Math.min(selected.length,selected.length>6?4:3)}">${selected.map(k=>`<button onclick="switchPart(${keys.indexOf(k)})">${pic(s[k])}${k}</button>`).join('')}</div>
  ${beautyPanel()}
@@ -664,7 +718,7 @@ async function save(btn){
  }catch(e){btn.textContent='다시 저장하기'}finally{btn.disabled=false}
 }
 </script>
-<script src="assets/closet/fitting.js?v=2"></script>
+<script src="assets/closet/fitting.js?v=3"></script>
 <script>
 filterPink(new URLSearchParams(location.search).get('pink')==='0')
 home()

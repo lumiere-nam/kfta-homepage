@@ -58,7 +58,6 @@ canvas{width:100%;display:block}
 .products{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:13px}
 .products canvas{max-width:106px;margin:6px auto}.products b{font-size:13px}
 .profile{flex-wrap:wrap}
-.avoid{display:flex;align-items:center;justify-content:center;gap:7px;font-size:15px;cursor:pointer;padding:9px}.avoid input{accent-color:#263e30;width:19px;height:19px}
 .family{max-width:450px;margin:auto}
 .family .pair{margin:6px auto 10px;gap:12px}
 .family .pair button{padding:5px 6px 7px;font-size:15px}
@@ -223,7 +222,6 @@ main:has(#atelier){max-width:930px;padding:20px 0}
  .intro .sets button{font-size:14px;padding:5px 0}
  .intro .sets svg{height:clamp(92px,14svh,145px);margin-bottom:5px}
  .intro .pills button{min-height:40px;font-size:14px;padding:6px}
- .intro .avoid{font-size:13px;padding:5px}
  .intro .go{padding:13px 16px;margin:5px 0}
 }
 
@@ -238,6 +236,27 @@ main>#atelier{animation:none}
 @media(max-width:740px){.intro .mirror .theatre{height:36svh;min-height:210px}}
 
 .intro .sets button span{white-space:nowrap;font-size:clamp(12px,3.65vw,16px)}
+
+/* Opening fashion plate */
+body:has(.paperCover) :is(footer,#nav){display:none}
+body:has(.paperCover) header{justify-content:center;border:0;padding:14px 0;color:#1b392e}
+main:has(.paperCover){padding:0 0 12px;max-width:620px}
+.paperCover{display:flex;flex-direction:column;align-items:center}
+.paperCover h1{order:-1;font:normal min(12vw,9svh,82px)/1 Georgia,serif;letter-spacing:-.065em;color:#1b392e;margin:0 0 2svh}
+.paperCover h1 em{font-weight:normal}
+.sheet{position:relative;width:min(100%,63svh);aspect-ratio: .96;background:repeating-linear-gradient(90deg,#d9e5eb 0 6.25%,#e1ebef 6.25% 12.5%);border-radius:48% 48% 4px 4px/24% 24% 4px 4px;isolation:isolate}
+.sheet:before{content:'';position:absolute;inset:4% 28% 4%;border:1px solid #ffffffba;border-radius:50% 50% 2px 2px/26% 26% 2px 2px;background:#fff7e6}
+.sheet i{position:absolute;display:block;filter:drop-shadow(2px 0 white) drop-shadow(-2px 0 white) drop-shadow(0 2px white) drop-shadow(0 -2px white) drop-shadow(1px 4px 2px #25273330)}
+.sheet svg{height:100%;width:100%;display:block}
+.dressForm{inset:6% 30% 4%}
+.silk{inset:17% 71% 54% 2%;transform:rotate(-10deg)}
+.pleat{inset:49% 70% 7% 2%;transform:rotate(6deg)}
+.leaf{inset:19% 1% 43% 70%;transform:rotate(10deg)}
+.boots{inset:60% 3% 9% 72%;transform:rotate(-8deg)}
+.paperCover .go{max-width:min(100%,63svh);margin-top:2svh;font-size:17px}
+@media(max-aspect-ratio:3/4){.sheet{aspect-ratio:.8}.paperCover{padding-top:3svh}.paperCover h1{font-size:14vw;margin-bottom:3svh}.paperCover .go{margin-top:3svh}}
+@media(max-height:620px){.paperCover{padding-top:0}.paperCover .go{padding-block:12px}}
+
 </style>
 <header><div><b>KFTA</b> 한국패션테라피협회</div><button id="nav">8타입 보기 ↗</button></header>
 <main id="app" tabindex="-1"></main>
@@ -501,9 +520,6 @@ function filterPink(on){
  }
  lipPage=0;lip=null;useOwn=false
 }
-function pinkOption(){
- return `<label class="avoid"><input type="checkbox" ${noPink?'checked':''} onchange="filterPink(this.checked);screen()"> 추천에서 분홍색 빼기</label>`
-}
 const traits=[
  [['검정','#24212a'],['짙은 갈색','#4f332b'],['갈색','#8b5334'],['밝은 갈색','#bb8550'],['금발','#f1cb76'],['회색·흰색','#c9c9d1']],
  [['검정','#27212b'],['짙은 갈색','#533629'],['갈색','#865532'],['밝은 갈색','#b48443'],['초록 계열','#629974'],['파랑·회색','#6494b3']]
@@ -588,6 +604,28 @@ let carried=originalTypes.findIndex(t=>t.en.toLowerCase().replace(' ','-')===inc
 function gender(i){male=i;style=catalogs[i][0];home()}
 function choose(k){style=k;home()}
 function sport(i){choose((male?['active','yogamen']:['season3','season4'])[i])}
+function frontispiece(){
+ screen=frontispiece
+ const prior=fitTone
+ fitTone=6
+ const art=(key,part,view,cut,hues)=>uniqueArt({...newFit(),cut,hues,lipColor:'#b52c37'},view,part,key)
+ const doll=art('coverDoll',-1,'15 0 290 710',[2,15,0,1,6,2],[0,1,5,1,5])
+ const separates=[14,0,5,1,0,1]
+ const white=[0,0,4,5,0]
+ const blouse=art('coverBow',0,'30 84 260 278',separates,white)
+ const skirt=art('coverSkirt',2,'20 246 280 410',separates,white)
+ const coat=art('coverCoat',1,'20 91 280 342',[1,2,0,0,0,1],[0,3,4,5,0])
+ const boots=art('coverBoots',3,'52 545 216 158',[1,0,0,2,0,1],[0,1,4,5,0])
+ fitTone=prior
+ show(`<section class="paperCover">
+ <div class="sheet" aria-hidden="true">
+ <i class="dressForm">${doll}</i><i class="silk">${blouse}</i><i class="pleat">${skirt}</i><i class="leaf">${coat}</i><i class="boots">${boots}</i>
+ </div>
+ <h1 lang="en">Color <em>Closet</em></h1>
+ <button class="go" onclick="home()">종이인형 옷 입히기 <span>→</span></button>
+ </section>`,home,'')
+}
+
 function home(){
  fit=null;screen=home;lipPage=0;lip=null;useOwn=false;beauty=false;alternate=false;examples=[];step=0;answers=[];me=[]
  fitTone=Math.max(0,carried)
@@ -605,7 +643,7 @@ function home(){
  ${tabs(['여성복','남성복'],male,'gender')}
  <div class="sets" style="--count:${catalogs[male].length}">${cards}</div>
  ${sportOn?tabs(['데일리 스포츠','요가·필라테스'],+['season4','yogamen'].includes(style),'sport'):''}
- ${pinkOption()}<button class="go" onclick="if(carried<0)play();else start(carried,true)">${carried<0?'퍼스널컬러 찾기':names[style]+(sportOn&&['season4','yogamen'].includes(style)?' 코디 만들기':' 완성하기')} <span>→</span></button>
+ <button class="go" onclick="if(carried<0)play();else start(carried,true)">${carried<0?'퍼스널컬러 찾기':names[style]+(sportOn&&['season4','yogamen'].includes(style)?' 코디 만들기':' 완성하기')} <span>→</span></button>
  ${carried<0?'<small>머리카락 · 눈동자 · 립스틱　／　옷 색 두 번 선택</small>':'<button class="link" onclick="play()">머리카락 · 눈동자 · 립스틱도 선택하기</button>'}
  </div></div></div>`,selectPalette,'팔레트 보기 ↗')
 }
@@ -705,7 +743,7 @@ function play(){
   return show(head+`<h2>자주 바르는 립스틱은?</h2><p>평소 쓰는 색과 가까운 쪽을 골라 주세요.</p>
   <div class="grid pair">${lipPairs[lipPage].map(i=>`<button aria-pressed="${lip===i}" onclick="chooseLip(${i})">${pic('lip:'+i)}${makeup[i][0]}</button>`).join('')}</div>
   <button class="swap" onclick="lipPage=(lipPage+1)%${lipPairs.length};play()">다른 색 보기　${lipPage+1} / ${lipPairs.length}</button>
-  ${pinkOption()}<button class="link" onclick="chooseLip(null)">쓰지 않거나 잘 모르겠어요 · 건너뛰기</button>`,home,'처음으로')
+  <button class="link" onclick="chooseLip(null)">쓰지 않거나 잘 모르겠어요 · 건너뛰기</button>`,home,'처음으로')
  }
  if(step===3&&carried>=0)return start(carried,true)
  if(step===5)return suggest()
@@ -824,5 +862,5 @@ async function save(btn){
 <script src="assets/closet/fitting.js?v=5"></script>
 <script>
 filterPink(new URLSearchParams(location.search).get('pink')==='0')
-home()
+frontispiece()
 </script></html>

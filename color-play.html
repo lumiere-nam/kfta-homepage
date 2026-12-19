@@ -98,6 +98,13 @@ main:has(#atelier){max-width:930px;padding:20px 0}
 .wardrobe>.link{padding:8px 0 0}.wardrobe>.link+.dcuts{margin-top:10px}
 @media(min-width:741px){.mirror{position:sticky;top:10px;align-self:start}}
 
+.ftabs{grid-template-columns:repeat(5,minmax(0,1fr))}
+.ftabs.custom{grid-template-columns:repeat(3,minmax(0,1fr));background:#e8e7e2;padding:4px;border-radius:10px;gap:3px}
+.ftabs.custom button{border:none;border-radius:7px;padding:9px 2px}
+.ftabs.custom button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #0002}
+.heightBox{padding:20px 10px}.heightBox input{width:100%;accent-color:#294a40;height:35px;margin:10px 0 0}
+.heightBox output{font-size:24px;font-weight:bold}.heightBox span{font-size:13px;color:#575959}
+@media(max-width:740px){.ftabs.custom{margin-top:7px}}
 </style>
 <header><div><b>KFTA</b> 한국패션테라피협회</div><button id="nav">8타입 보기 ↗</button></header>
 <main id="app" tabindex="-1"></main>
@@ -657,7 +664,7 @@ async function save(btn){
  }catch(e){btn.textContent='다시 저장하기'}finally{btn.disabled=false}
 }
 </script>
-<script src="assets/closet/fitting.js?v=1"></script>
+<script src="assets/closet/fitting.js?v=2"></script>
 <script>
 filterPink(new URLSearchParams(location.search).get('pink')==='0')
 home()

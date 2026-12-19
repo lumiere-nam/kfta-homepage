@@ -1,4 +1,4 @@
-﻿// Fashion plates share the same landmarks, so each layer stays fitted.
+// Fashion plates share the same landmarks, so each layer stays fitted.
 const lipTones=['#ef785c','#ee512e','#f487a1','#bb586e','#ba6755','#ac3624','#cf1238','#861935']
 const skinTones=['#ffdec8','#eec09f','#c58b68','#85503a','#573429']
 const moods=['햇살처럼 가벼운','생기 있고 경쾌한','맑고 시원한','차분하고 부드러운','포근하고 자연스러운','깊이 있고 따뜻한','선명하고 대담한','도시적이고 깊은']
@@ -20,11 +20,20 @@ function plate(state,view='0 0 320 710',only=-1){
  const defs=[...colors.slice(0,5),hair,skin,'#c39552'].map((v,i)=>`<linearGradient id="${id+i}"><stop stop-color="${v}"/><stop offset="1" stop-color="${v}"/></linearGradient>`).join('')
  const lighting=`<linearGradient id="${id}shadow"><stop stop-color="#170f20" stop-opacity=".22"/><stop offset=".22" stop-color="white" stop-opacity=".14"/><stop offset=".6" stop-color="white" stop-opacity="0"/><stop offset=".9" stop-color="#150d21" stop-opacity=".15"/><stop offset="1" stop-color="white" stop-opacity=".16"/></linearGradient>`
  const cloth=(shape,col)=>path(shape,col)+path(shape,fill('shadow'),'none')
- const face=`<g transform="translate(160 106) scale(${male?1.09:1} 1) translate(-160 -106)">`+
+ const shape=state.shape??(male?2:0)
+ const jaw=[
+ 'L188 89Q179 113 160 115Q141 113 132 89Z',
+ 'L191 82C192 120 128 120 129 82Z',
+ 'L189 98L175 112H145L131 98Z',
+ 'L187 94Q183 119 160 121Q137 119 133 94Z',
+ 'L189 82Q184 98 160 116Q136 98 131 82Z',
+ 'L193 82L181 101L160 115L139 101L127 82Z'
+ ][shape]
+ const shapeWidth=[1,1.07,1.04,.93,1.04,1][shape]
+ const face=`<g transform="translate(160 106) scale(${(male?1.06:1)*shapeWidth} 1) translate(-160 -106)">`+
  duo(path('M130 77Q118 65 126 87Q128 93 133 90',f))+
- cloth('M129 59Q129 30 159 30Q193 30 191 64L187 91'+(male?'L181 104L169 113H151L139 104L133 91Z':'Q184 101 167 112Q160 116 153 112Q135 101 133 91Z')+'',f)+
- duo(shade('M131 65Q132 99 156 112Q132 101 131 87Z')+
- path('M136 76Q144 70 154 77Q144 82 136 76','#fff9ef','none')+dot(145,76,3.45,eye)+dot(145,76,1.9,'#1d191b')+dot(146,75,1,'white')+
+ cloth('M129 59Q129 30 159 30Q193 30 191 64'+jaw,f)+
+ duo(path('M136 76Q144 70 154 77Q144 82 136 76','#fff9ef','none')+dot(145,76,3.45,eye)+dot(145,76,1.9,'#1d191b')+dot(146,75,1,'white')+
  line('M134 73Q137 76 140 74Q147 71 154 77','#291e25',male?1.25:1.7)+
  path('M135 68Q141 62 154 68L153 70Q142 66 135 68',hair,'none')+
  path('M135 84Q144 83 150 87Q145 92 137 90Z','#de665b26','none'))+
@@ -35,9 +44,16 @@ function plate(state,view='0 0 320 710',only=-1){
  'M128 81Q112 25 154 24Q198 14 191 82Q181 68 170 45Q155 63 129 65Z',
  'M127 87Q114 20 155 25Q202 19 191 89L184 61Q168 61 151 46Q145 58 132 63Z',
  'M128 78Q115 37 143 28Q188 12 194 58L191 81L184 59Q163 56 159 39Q149 55 132 61Z',
- 'M127 79Q117 71 122 51Q108 33 134 34Q133 12 163 22Q189 10 193 37Q206 41 191 81L183 53L170 63L173 51Q153 68 132 61Z'
+ 'M127 79Q117 71 122 51Q108 33 134 34Q133 12 163 22Q189 10 193 37Q206 41 191 81L183 53L170 63L173 51Q153 68 132 61Z',
+ 'M127 84C108 28 144 20 160 20Q203 20 192 84L184 64L168 64L165 51L163 64H134L132 78Z',
+ 'M128 86Q112 21 165 21C207 23 198 67 191 83Q190 53 175 45Q157 67 130 66Z',
+ 'M127 79Q120 66 123 45Q143 17 180 29L193 47L191 81L185 54Q149 42 134 55Z',
+ 'M129 82Q112 53 127 41Q123 20 153 25Q178 10 195 39Q205 61 190 83L184 55Q175 55 159 39Q149 61 130 63Z'
  ][head],h)+line('M130 54Q131 35 154 30M135 53Q140 38 155 33M169 32Q189 40 188 60','#ffffff29',1.5)+'</g>'
- const back=[cloth('M127 60Q115 115 103 147Q131 167 160 150Q190 167 217 147Q201 100 192 55Z',h),cloth('M127 52L118 112Q159 128 202 112L191 50Z',h),cloth('M139 32C118 1 192 -2 182 34Z',h),''][head]
+ const back=[cloth('M127 60Q115 115 103 147Q131 167 160 150Q190 167 217 147Q201 100 192 55Z',h),cloth('M127 52L118 112Q159 128 202 112L191 50Z',h),cloth('M139 32C118 1 192 -2 182 34Z',h),'',
+ cloth('M126 48Q110 72 120 127L142 122L137 66H182L178 122L201 127Q209 60 191 46Z',h),
+ cloth('M125 44Q102 66 115 90Q91 120 103 139Q86 168 130 171L160 127L190 171Q234 166 213 133Q228 108 201 83Q214 61 183 38Z',h),
+ '',cloth('M126 56Q97 100 131 107L140 79H183L188 107Q224 99 192 54Z',h)][head]
  const neck=path('M145 98L142 133L104 150L118 231L204 231L216 150L178 133L175 98Z',f)+shade('M144 102L144 121Q164 135 176 107Q160 124 144 102')
  const arms=duo(cloth('M109 146Q86 146 86 180L77 249L70 356L65 378L68 393L76 402Q82 406 80 399L76 386L81 373L84 386Q88 390 87 377L84 357Q108 281 102 257L120 184Z',f)+line('M68 382L72 394L79 400','#99584388'))
  const legs=[0,1,2,4].includes(bottom)?duo(cloth('M114 620L134 620L132 665H112Z',f)):duo(cloth('M113 326L155 340L150 471Q149 484 145 493Q150 544 132 616L132 662H112L110 577Q95 526 108 477Z',f))
@@ -106,8 +122,15 @@ function plate(state,view='0 0 320 710',only=-1){
  cloth('M118 65Q112 8 160 8Q207 8 201 65Z',e)+cloth('M116 55Q160 44 205 55L199 64Q160 56 121 64Z',e)
  ][accent]
  const portrait=back+neck+face
- const layers=[shirt,outer,lower,shoe,jewel,portrait]
- const content=only<0?back+legs+arms+neck+shoe+shirt+lower+outer+face+jewel:layers[only]
+ const layers=[shirt,outer,lower,shoe,jewel,portrait,portrait]
+ // Keep the head and eyewear together. Garments share a scale anchored at the soles.
+ const ratio=(state.cm??170)/170
+ const full=view===fullFrame
+ const sy=full?(664*ratio-88)/576:1
+ const sx=full?1+(ratio-1)*.36:1
+ const body=`<g transform="translate(160 680) scale(${sx} ${sy}) translate(-160 -680)">${legs+arms+neck+shoe+shirt+lower+outer+(accent<6?jewel:'')}</g>`
+ const atHead=layer=>`<g transform="translate(0 ${576*(1-sy)})">${layer}</g>`
+ const content=only<0?atHead(back)+body+atHead(face+(accent>=6?jewel:'')):layers[only]
  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${view}" role="img" aria-label="코디 일러스트"><defs>${defs}${lighting}</defs>${content}</svg>`
 }
 function newFit(){
@@ -116,7 +139,7 @@ function newFit(){
  const cut=sporty?[style==='season4'?8:7,0,style==='season3'?7:4,0,7]:suit?[male?1:3,male?1:2,male?0:6,3,male?3:0]:party?[4,0,5,1,1]:[male?2:1,style==='cotton1'?4:[4,9,3,1,1,5,9,8][fitTone],1,0,0]
  if(male&&style==='season0')cut[1]=[4,6,1,4,1,5,6,1][fitTone]
  const plans=[[1,0,5,0,4],[3,4,0,1,5],[3,0,5,0,2],[0,3,5,2,1],[0,4,3,5,2],[0,5,3,5,1],[0,3,5,5,1],[0,4,5,5,2]]
- return {cut:[...cut,male?3:1],hues:[...plans[fitTone]],skin:skinTones[1],hair:traits[0][me[0]??0][1],eye:traits[1][me[1]??1][1],lipColor:lip==null?'#b66e60':lipTones[lip]}
+ return {shape:male?2:0,cm:male?175:165,cut:[...cut,male?3:1],hues:[...plans[fitTone]],skin:skinTones[1],hair:traits[0][me[0]??0][1],eye:traits[1][me[1]??1][1],lipColor:lip==null?'#b66e60':lipTones[lip]}
 }
 const collections=[
  ['반소매','셔츠','골지 터틀넥','리본 블라우스','원숄더','랩 블라우스','튜브 톱','폴로','슬리브리스'],
@@ -124,25 +147,40 @@ const collections=[
  ['와이드','롤업 데님','부츠컷','버뮤다','레깅스','롱 플리츠','슬릿 스커트','테니스 스커트'],
  ['스니커즈','슬링백','롱부츠','로퍼'],
  ['없음','펜던트','실크 스카프','넥타이','머플러','비즈 목걸이','선글라스','볼캡'],
- ['긴 머리','단발','올림머리','짧은 웨이브']
+ ['긴 생머리','단발','올림머리','짧은 웨이브','앞머리 단발','긴 웨이브','숏컷','가르마 펌'],
+ ['달걀형','둥근형','각진형','긴형','역삼각형','마름모형']
 ]
-const sections=['상의','겉옷','하의','신발','소품','얼굴']
+const fullFrame='-30 -145 380 850'
+const sections=['상의','겉옷','하의','신발','소품']
+function changeHeight(cm){
+ fit.cm=Number(cm);bust=false
+ document.querySelector('#cmValue').textContent=fit.cm+' cm'
+ const visible={...fit,cut:fit.cut.slice()}
+ if(hideCoat)visible.cut[1]=0
+ document.querySelector('.figure').innerHTML=plate(visible,fullFrame)
+ document.querySelector('.zoom').textContent='상반신 보기 ↗'
+}
+function bodyPanel(){
+ return `<div class="heightBox"><div class="row"><b>키 선택</b><output id="cmValue" for="cmRange">${fit.cm} cm</output></div>
+ <input aria-label="키 (cm)" id="cmRange" type="range" min="140" max="205" step="1" value="${fit.cm}" oninput="changeHeight(this.value)">
+ <div class="row"><span>140 cm</span><span>205 cm</span></div><small>아바타의 비율을 조절하는 예시예요.</small></div>`
+}
 function fitting(){
  if(!fit){fitTone=tone;fit=newFit();category=0;bust=false;hideCoat=false}
  screen=fitting
  show('<div id="atelier"></div>',()=>result(),'← 사진 코디')
  refreshFit()
 }
-function fitSelect(i){category=i;if(i===5)bust=true;if(i===2||i===3)bust=false;refreshFit()}
-function fitChange(i){fit.cut[category]=i;if(category===1)hideCoat=false;refreshFit()}
+function fitSelect(i){category=i;if(i===5||i===6)bust=true;if(i===2||i===3||i===7)bust=false;refreshFit()}
+function fitChange(i){if(category===6)fit.shape=i;else fit.cut[category]=i;if(category===1)hideCoat=false;refreshFit()}
 function fitColor(i){fit.hues[category]=i;if(category===1){hideCoat=false;if(!fit.cut[1])fit.cut[1]=1}if(category===4&&!fit.cut[4])fit.cut[4]=1;refreshFit()}
 function fitPreset(i){fitTone=i;fit.hues=newFit().hues;refreshFit()}
 function resetFit(){hideCoat=false;fitTone=tone;fit=newFit();refreshFit()}
 function refreshFit(){
  const visible={...fit,cut:fit.cut.slice()};if(hideCoat)visible.cut[1]=0
  const target=document.getElementById('atelier')
- const t=types[fitTone],face=category===5,view=bust?'34 0 252 298':'0 0 320 710'
- const thumb=['40 116 240 245','35 115 250 335','41 258 238 410','56 552 208 150','70 100 180 190','94 0 132 151']
+ const t=types[fitTone],face=category===5||category===6,view=bust?'34 0 252 298':fullFrame
+ const thumb=['40 116 240 245','35 115 250 335','41 258 238 410','56 552 208 150','70 100 180 190','87 0 146 174','97 5 126 126']
  const dots=(label,key,list)=>`<div class="fdots"><span>${label}</span>${list.map((v,i)=>`<button aria-label="${label} ${i+1}" aria-pressed="${fit[key]===v}" style="background:${v}" onclick="fit.${key}='${v}';refreshFit()"></button>`).join('')}</div>`
  target.innerHTML=`<div class="fitHead"><div><span class="tag">KFTA　/　FITTING ROOM</span><h2>내 코디 완성하기</h2></div>
  <select aria-label="퍼스널컬러 타입" onchange="fitPreset(+this.value)">${types.map((p,i)=>`<option value="${i}" ${fitTone===i?'selected':''}>${p.name}${tone===i?' · 내 색':''}</option>`).join('')}</select></div>
@@ -150,19 +188,20 @@ function refreshFit(){
  <div class="figure">${plate(visible,view)}</div>
  <button class="zoom" onclick="bust=!bust;refreshFit()">${bust?'전신 보기':'상반신 보기'} ↗</button>
  </div><div class="wardrobe">
+ <div class="ftabs custom">${['얼굴형','헤어스타일','키'].map((label,i)=>{const k=[6,5,7][i];return `<button aria-pressed="${category===k}" onclick="fitSelect(${k})">${label}</button>`}).join('')}</div>
  <div class="ftabs">${sections.map((s,i)=>`<button aria-pressed="${category===i}" onclick="fitSelect(${i})">${s}</button>`).join('')}</div>
- ${face?dots('피부','skin',skinTones)+dots('머리','hair',traits[0].map(v=>v[1]))+dots('눈동자','eye',traits[1].map(v=>v[1]))+dots('입술','lipColor',noPink?['#b66e60',...[1,5,6,7].map(i=>lipTones[i])]:['#b66e60',...lipTones]):`<div class="ftitle">${moods[fitTone]} ${t.name} <b>${t.colors[fit.hues[category]][0]}</b></div>
+ ${category===7?bodyPanel():category===5?dots('머리색','hair',traits[0].map(v=>v[1])):face?dots('피부','skin',skinTones)+dots('눈동자','eye',traits[1].map(v=>v[1]))+dots('입술','lipColor',noPink?['#b66e60',...[1,5,6,7].map(i=>lipTones[i])]:['#b66e60',...lipTones]):`<div class="ftitle">${moods[fitTone]} ${t.name} <b>${t.colors[fit.hues[category]][0]}</b></div>
  <div class="fcolors">${t.colors.map(([n,v],i)=>`<button aria-label="${n}" title="${n}" aria-pressed="${fit.hues[category]===i}" style="background:${v}" onclick="fitColor(${i})"></button>`).join('')}</div>`}
- ${fit.cut[1]&&(category===0||category===1||hideCoat)?`<button class="link" onclick="hideCoat=!hideCoat;refreshFit()">${hideCoat?'겉옷 다시 입기':'겉옷 잠시 벗기'}</button>`:""}<div class="dcuts">${collections[category].map((s,i)=>{
+ ${fit.cut[1]&&(category===0||category===1||hideCoat)?`<button class="link" onclick="hideCoat=!hideCoat;refreshFit()">${hideCoat?'겉옷 다시 입기':'겉옷 잠시 벗기'}</button>`:""}<div class="dcuts">${(collections[category]||[]).map((s,i)=>{
  const cut=fit.cut.slice();cut[category]=i
- return `<button aria-pressed="${fit.cut[category]===i}" onclick="fitChange(${i})">${s==='없음'?'<strong>×</strong>':plate({...fit,cut},category===4&&i>=6?'89 0 142 113':thumb[category],category)}${s}</button>`
+ return `<button aria-pressed="${(category===6?fit.shape:fit.cut[category])===i}" onclick="fitChange(${i})">${s==='없음'?'<strong>×</strong>':plate({...fit,cut,shape:category===6?i:fit.shape},category===4&&i>=6?'89 0 142 113':thumb[category],category)}${s}</button>`
  }).join('')}</div>
  <div class="row"><button class="link" onclick="resetFit()">기본 코디로</button><button class="downloadFit" onclick="exportFit(this)">이미지 저장 ↓</button></div>
  </div></div>`
 }
 async function exportFit(btn){
  const svg=document.querySelector('.figure svg'),name=types[fitTone].name
- const url=URL.createObjectURL(new Blob([svg.outerHTML.replace('<svg ','<svg width="'+(bust?1260:1600)+'" height="'+(bust?1490:3550)+'" ')],{type:'image/svg+xml'}))
+ const url=URL.createObjectURL(new Blob([svg.outerHTML.replace('<svg ','<svg width="'+(bust?1260:1520)+'" height="'+(bust?1490:3400)+'" ')],{type:'image/svg+xml'}))
  try{
  const img=new Image();img.src=url;await img.decode()
  const c=document.createElement('canvas');c.width=1080;c.height=1440

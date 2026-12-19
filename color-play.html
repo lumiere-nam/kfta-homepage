@@ -258,6 +258,17 @@ main:has(.paperCover){padding:0 0 12px;max-width:850px}
  .edition .sheet.mens i:before{inset:9% 0}
 }
 
+
+.paperCover.edition h1{font-size:min(11vw,6.5svh,60px);margin-bottom:1.4svh}
+#styleGuide{display:flex;align-items:center;gap:8px;font-size:clamp(18px,3.2svh,26px);margin-bottom:1.8svh;letter-spacing:-.04em}
+#styleGuide svg{width:1.25em;height:1.25em;color:#264639}
+.edition .sheet button[aria-pressed=false] span{background:white;box-shadow:inset 0 0 0 1px #b9c3ba}
+.edition .sheet button[aria-pressed=false] span:after{content:' ›';margin-left:4px}
+.edition .sheet button[aria-pressed=true] i:before{box-shadow:0 0 0 3px #264639;background:#e4ede6}
+.edition .sheet button:focus-visible{outline:3px solid #264639;outline-offset:3px}
+@media(hover:hover){.edition .sheet button:hover i{transform:translateY(-3px)}}
+@media(max-width:370px){.edition .sheet span{padding:5px 7px;font-size:12px}}
+@media(max-height:680px){.edition .sheet{height:47svh}.edition .sheet button{gap:0}.edition .go{padding:10px 15px}}
 </style>
 <header><div><b>KFTA</b> 한국패션테라피협회</div><button id="nav">8타입 보기 ↗</button></header>
 <main id="app" tabindex="-1"></main>
@@ -602,10 +613,19 @@ function tabs(items,current,action){
 }
 const incoming=new URLSearchParams(location.search).get('palette')
 let carried=originalTypes.findIndex(t=>t.en.toLowerCase().replace(' ','-')===incoming)
-function gender(i){male=i;style=catalogs[i][0];home()}
-function choose(k){style=k;home()}
+let hasStyle=false
+function gender(i){
+ if(male===i)return
+ male=i;style=catalogs[i][0];hasStyle=false;home()
+}
+function choose(k){
+ style=k;hasStyle=true;home()
+ const choice=app.querySelector('.sheet [aria-pressed=true]')
+ choice.focus({preventScroll:true})
+ app.querySelector('.go').scrollIntoView({block:'nearest'})
+}
 function sport(i){choose((male?['active','yogamen']:['season3','season4'])[i])}
-function fashionPlate(selecting=false){
+function fashionPlate(){
  // Fixed editorial fabrics. The cover never uses a diagnosis or a seasonal palette.
  const looks={
   season0:['#f7f4e8','#b19476','#486583','#fcfaf0','#362f2a'],
@@ -618,35 +638,27 @@ function fashionPlate(selecting=false){
  looks.season4=looks.yogamen=looks.season3
  const illustrations=catalogs[male].map((k,i)=>{
   const selected=style===k||(k==='season3'&&style==='season4')||(k==='active'&&style==='yogamen')
-  const kind=selecting&&selected?style:k
+  const kind=selected?style:k
   const model={shape:male?2:0,cm:male?175:165,cut:styleCut(kind),hues:[0,1,2,3,4],fabrics:looks[kind],
    skin:skinTones[1],hair:'#302526',eye:'#51342a',lipColor:'#a63938'}
   const art=`<i>${uniqueArt(model,'24 0 272 710',-1,'editorial'+i)}</i>`
-  return selecting?`<button aria-pressed="${selected}" onclick="choose('${k}')">${art}<span>${names[k]}</span></button>`:art
+  return `<button aria-pressed="${hasStyle&&selected}" onclick="choose('${k}')">${art}<span>${names[k]}</span></button>`
  }).join('')
- return `<div class="sheet ${male?'mens':''}" ${selecting?'':'role="img" aria-label="데일리 룩, 포멀 룩, 이브닝 룩, 액티브 룩을 입은 종이인형"'}>${illustrations}</div>`
+ return `<div class="sheet ${male?'mens':''}" role="group" aria-labelledby="styleGuide">${illustrations}</div>`
 }
-function frontispiece(){
- screen=frontispiece
- show(`<section class="paperCover">
- <h1 lang="en">Color <em>Closet</em></h1>
- ${fashionPlate()}
- <button class="go" onclick="home()">종이인형 옷 입히기 <span>→</span></button>
- </section>`,home,'')
-}
-
 function home(){
  fit=null;screen=home;lipPage=0;lip=null;useOwn=false;beauty=false;alternate=false;examples=[];step=0;answers=[];me=[]
  fitTone=Math.max(0,carried)
  const sportOn=['season3','season4','active','yogamen'].includes(style)
  show(`<section class="paperCover edition">
  <h1 lang="en">Color <em>Closet</em></h1>
+ <h2 id="styleGuide"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14a7 7 0 1 1 10 0M12 20V10a2 2 0 0 1 4 0v7c0-4 4-4 4-1v2c0-3 4-3 4 0v1c1-2 4-1 4 1v3l-3 7H13L5 20c-1-2 1-4 3-3l4 3Z"/></svg>입고 싶은 옷을 눌러 보세요</h2>
  ${tabs(['여성복','남성복'],male,'gender')}
- ${fashionPlate(true)}
+ ${fashionPlate()}
  ${sportOn?tabs(['데일리 스포츠','요가·필라테스'],+['season4','yogamen'].includes(style),'sport'):''}
- <button class="go" onclick="if(carried<0)play();else start(carried,true)">${carried<0?'퍼스널컬러 찾기':names[style]+' 완성하기'} <span>→</span></button>
- <div class="editionLinks">${carried<0?'':'<button onclick="play()">머리카락 · 눈동자 · 립스틱</button>'}<button onclick="selectPalette()">${carried<0?'내 컬러 직접 선택':types[carried].name+' 변경'} ↗</button></div>
- </section>`,frontispiece,'')
+ ${hasStyle?`<button class="go" onclick="if(carried<0)play();else start(carried,true)">${carried<0?'내 퍼스널컬러 찾기':'이 옷으로 코디하기'} <span>→</span></button>
+ <div class="editionLinks">${carried<0?'':'<button onclick="play()">머리카락 · 눈동자 · 립스틱</button>'}<button onclick="selectPalette()">${carried<0?'내 컬러 직접 선택':types[carried].name+' 변경'} ↗</button></div>`:''}
+ </section>`,home,'')
 }
 
 function item(k,i,t){return k+':'+i+(t?':'+t.slice(1):'')}
@@ -863,5 +875,5 @@ async function save(btn){
 <script src="assets/closet/fitting.js?v=6"></script>
 <script>
 filterPink(new URLSearchParams(location.search).get('pink')==='0')
-frontispiece()
+home()
 </script></html>

@@ -6,7 +6,7 @@ let fit,category=0,bust=false,fitTone=0,hideCoat=false
 function plate(state,view='0 0 320 710',only=-1){
  const {cut,hues,skin,hair,eye,lipColor}=state
  const [top,jacket,bottom,shoes,accent,head]=cut
- const colors=hues.map((i,j)=>j===0&&state.sampleColor?state.sampleColor:types[fitTone].colors[i][1])
+ const colors=state.fabrics??hues.map((i,j)=>j===0&&state.sampleColor?state.sampleColor:types[fitTone].colors[i][1])
  const id='f'+(only+1)+'x'+(cut[only]??0)+'z'
  const path=(d,c,s='#241b252e',w=.85)=>`<path d="${d}" fill="${c}" stroke="${s}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`
  const dot=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`
@@ -66,7 +66,7 @@ function plate(state,view='0 0 320 710',only=-1){
  const waist=male?104:111
   // Separate plates keep the same shoulder and waist points as the base doll.
  // Separate cuts for the collection. Contrast details follow the selected palette.
- const trim=colors[0]===types[fitTone].colors[0][1]?types[fitTone].colors[5][1]:types[fitTone].colors[0][1]
+ const trim=state.fabrics?.[0]??(colors[0]===types[fitTone].colors[0][1]?types[fitTone].colors[5][1]:types[fitTone].colors[0][1])
  const pleats=(count,fn)=>Array.from({length:count},(_,i)=>fn(i)).join('')
  const runwayTop=()=>{
   const base=cloth('M100 150L138 134Q160 156 182 134L220 150L207 278H113Z',a)
@@ -198,13 +198,17 @@ function plate(state,view='0 0 320 710',only=-1){
  const content=only<0?atHead(back)+body+atHead(face+(accent>=6&&accent!==9?jewel:'')):(only<3?paperTabs(only,cut[only]):'')+layers[only]
  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${view}" role="img" aria-label="코디 일러스트"><defs>${defs}${lighting}${patterns(id,colors)}</defs>${content}</svg>`
 }
-function newFit(kind=style){
+function styleCut(kind){
  const sporty=['active','season3','season4','yogamen'].includes(kind)
  const suit=['suit','edit0'].includes(kind),party=kind==='season2'
- const cut=sporty?[kind==='season4'?8:7,0,kind==='season3'?7:4,0,7]:suit?[male?1:3,male?1:2,male?0:6,3,male?3:0]:party?[4,0,5,1,1]:[male?2:1,kind==='cotton1'?4:[4,9,3,1,1,5,9,8][fitTone],1,0,0]
- if(male&&kind==='season0')cut[1]=[4,6,1,4,1,5,6,1][fitTone]
+ const cut=sporty?[kind==='season4'?8:7,0,kind==='season3'?7:4,0,7]:suit?[male?1:3,male?1:2,male?0:6,3,male?3:0]:party?[4,0,5,1,1]:[male?2:1,4,1,0,0]
+ if(male&&kind==='season0')cut[1]=6
+ const head=male?3:({edit0:2,season2:5,season3:0,season4:0}[kind]??1)
+ return [...cut,head]
+}
+function newFit(kind=style){
  const plans=[[1,0,5,0,4],[3,4,0,1,5],[3,0,5,0,2],[0,3,5,2,1],[0,4,3,5,2],[0,5,3,5,1],[0,3,5,5,1],[0,4,5,5,2]]
- return {shape:male?2:0,cm:male?175:165,cut:[...cut,male?3:1],hues:[...plans[fitTone]],skin:skinTones[1],hair:traits[0][me[0]??0][1],eye:traits[1][me[1]??1][1],lipColor:lip==null?'#b66e60':lipTones[lip]}
+ return {shape:male?2:0,cm:male?175:165,cut:styleCut(kind),hues:[...plans[fitTone]],skin:skinTones[1],hair:traits[0][me[0]??0][1],eye:traits[1][me[1]??1][1],lipColor:lip==null?'#b66e60':lipTones[lip]}
 }
 const collections=[
  ['반소매','셔츠','골지 터틀넥','리본 블라우스','원숄더','랩 블라우스','튜브 톱','폴로','슬리브리스','리본 캐미솔','스타 스웨트','드레이프 톱','체크 니트','퍼프 블라우스','빅 보 블라우스','마린 티','테일러드 베스트'],

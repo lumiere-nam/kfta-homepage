@@ -75,6 +75,14 @@ footer{font-size:11px;flex-wrap:wrap}progress{margin-bottom:20px}
 .swatches{font-size:12px}.swatches div{gap:7px}.swatches i{width:40%}
 }
 @media print{header,footer,.test,.primary{display:none}*{print-color-adjust:exact}}
+.easy{max-width:450px}
+.item{width:clamp(136px,28vh,245px);aspect-ratio:1;background-size:300% 300%;margin:0 auto}
+.easy h2{font-size:clamp(21px,5vw,29px);margin:22px 0}
+.answer{display:flex;align-items:center;justify-content:space-between;width:100%;padding:16px 20px;margin:10px 0}
+.answer span{font-size:24px;line-height:1;color:#62746b}
+.answer[aria-pressed=true]{background:#edf3ef;border-color:#1e332c}
+.skip,.alternate{margin-top:9px;font-weight:500;color:#52645a;text-decoration:underline;text-underline-offset:4px}
+.skip[aria-pressed=true]{font-weight:bold}
 </style>
 <header><div><strong>KFTA</strong> 한국패션테라피협회</div><button class="link" id="nav"></button></header>
 <main id="app" tabindex="-1" style="outline:none"></main>
@@ -94,7 +102,7 @@ const types=[
 ['겨울 딥','Winter Deep','밤하늘을 닮은 짙은 색','아이스 블루 니트와 네이비 스커트를 입어 보세요.|와인색 가죽 가방을 더해 깊은 색감을 살려 주세요.','아이스 E0E9F3|와인 86183E|자두 532655|딥 틸 004754|미드나이트 18294A|차콜 302F3A']
 ].map(([name,en,mood,tip,s])=>({name,en,mood,tip:tip.split('|')[0],detail:tip.split('|')[1],colors:s.split('|').map(v=>[v.slice(0,-7),'#'+v.slice(-6)])}))
 const $=id=>document.getElementById(id), app=$('app'), viewer=$('viewer')
-let answers=[],step=0,pair,screen=home
+let easy=true,answers=[],step=0,pair,screen=home
 function render(html,nav,fn){
  app.innerHTML=html
  $('nav').textContent=nav
@@ -110,9 +118,9 @@ function home(){
  screen=home
  render(`<section class="hero"><div class="copy"><div class="eyebrow">PERSONAL COLOR</div>
  <h1>퍼스널컬러 찾기</h1>
- <p>거울 앞에서 두 색을 비교해 보세요.</p>
- <button class="primary" onclick="answers=[];step=0;quiz()">시작하기 <span>9문항 &nbsp; →</span></button>
- </div>${collection()}</section>`,'8타입 보기 ↗',gallery)
+ <p>그림을 보고 평소 내 모습을 떠올려 보세요.</p>
+ <button class="primary" onclick="start(true)">그림으로 시작하기 <span>9문항 &nbsp; →</span></button>
+ <button class="link alternate" onclick="start(false)">거울로 두 색 직접 비교하기 ↗</button></div>${collection()}</section>`,'8타입 보기 ↗',gallery)
 }
 const looks=[
  ['#ffedc9','#d5b892','#ff977e','크림 블라우스 · 베이지 팬츠 · 피치 백'],
@@ -149,8 +157,60 @@ const rounds=[
  ['카멜 BF9464|초콜릿 542F26','시나몬 BC795D|벽돌 A64327','올리브 96945F|포레스트 354D2E'],
  ['체리 E41248|와인 86183E','코발트 214AEC|미드나이트 18294A','푸시아 E11C99|자두 532655']
 ]
+const items='assets/kfta-color-items.png'
+// Three votes per dimension: warm/cool, light/deep, soft/clear. Null is an abstention.
+const prompts=[
+ ['더 잘 어울렸던 주얼리는?','골드','실버',0],
+ ['검은 목폴라를 입으면?','얼굴이 또렷해 보여요','얼굴이 그늘져 보여요',1],
+ ['빨간 스카프를 두르면?','스카프만 눈에 띄어요','얼굴에 생기가 돌아요',0],
+ ['크림색 셔츠를 입으면?','얼굴이 노랗게 보여요','얼굴빛이 편안해 보여요',1],
+ ['연분홍 니트를 입으면?','얼굴이 환해 보여요','얼굴이 흐릿해 보여요',0],
+ ['흑백 줄무늬를 입으면?','인상이 또렷해 보여요','무늬만 눈에 띄어요',1],
+ ['카멜색 코트를 입으면?','혈색이 좋아 보여요','얼굴이 칙칙해 보여요',0],
+ ['짙은 남색 재킷을 입으면?','얼굴이 또렷해 보여요','색이 무겁게 느껴져요',1],
+ ['선명한 핑크 립을 바르면?','입술만 도드라져요','얼굴 전체가 생기 있어요',0]
+]
+function start(mode){
+ easy=mode;answers=[];step=0;quiz()
+}
+function simpleQuiz(){
+ const [q,a,b,first]=prompts[step]
+ render(`<section class="panel easy"><div class="row"><button class="link" onclick="if(step){step--;quiz()}else home()">← 이전</button><span>0${step+1} / 09</span></div>
+ <progress value="${step+1}" max="9" aria-label="진행도"></progress>
+ <div class="item" style="background-image:url('${items}');background-position:${step%3*50}% ${Math.floor(step/3)*50}%" aria-hidden="true"></div>
+ <h2>${q}</h2>
+ ${[a,b].map((v,j)=>`<button class="answer" aria-pressed="${answers[step]===(first^j)}" onclick="pick(${first^j})">${v}<span>›</span></button>`).join('')}
+ <button class="link skip" aria-pressed="${answers[step]===null}" onclick="pick(null)">잘 모르겠어요</button></section>`,'8타입 보기 ↗',gallery)
+}
+function pick(v){
+ answers[step]=v
+ step++
+ if(!easy)answers.length=step
+ if(step===9)finish()
+ else quiz()
+}
+function candidates(votes){
+ const sums=[0,0,0]
+ votes.forEach((v,j)=>{if(v!==null)sums[j%3]+=v?1:-1})
+ // Index pairs follow the display order in types.
+ return [[0,0,0],[0,0,1],[1,0,1],[1,0,0],[0,1,0],[0,1,1],[1,1,1],[1,1,0]]
+ .flatMap((bits,i)=>bits.every((v,j)=>!sums[j]||v===Number(sums[j]>0))?[i]:[])
+}
+function edit(){step=8;quiz()}
+function finish(){
+ screen=finish
+ if(!easy)return result(2*season()+majority(6),true)
+ const ids=candidates(answers)
+ if(ids.length===1)return result(ids[0],true)
+ const few=ids.length>2
+ render(`<section class="panel"><h2>${few?'답이 조금 더 필요해요':'두 타입을 함께 살펴보세요'}</h2>
+ <p>${few?'답을 다시 고르거나 아래 스타일을 둘러보세요.':'두 스타일 중 더 익숙한 룩을 눌러 보세요.'}</p>
+ <div class="test"><button onclick="step=0;quiz()">답 살펴보기</button><button onclick="home()">처음으로</button></div>
+ <div class="grid">${ids.map(i=>`<button onclick="result(${i},false,true)">${outfit(i)}${types[i].name}</button>`).join('')}</div></section>`,'← 응답 수정',edit)
+}
 function quiz(){
  screen=quiz
+ if(easy)return simpleQuiz()
  const phase=Math.floor(step/3),round=phase===0?0:phase===1?1+majority(0):3+season()
  pair=rounds[round][step%3].split('|').map((s,v)=>({name:s.slice(0,-7),hex:'#'+s.slice(-6),v}))
  if(step%2)pair.reverse()
@@ -166,14 +226,8 @@ function showColor(i){
  $('field').style.background=pair[i].hex
  pair.forEach((c,j)=>$('ab'[j]).textContent=(i===j?'✓ ':'')+'AB'[j]+' · '+c.name)
 }
-function choose(i){
- answers[step]=pair[i].v
- answers.length=++step
- if(step===9)finish()
- else quiz()
-}
-function finish(){screen=finish;result(2*season()+majority(6),true)}
-function result(i,personal){
+function choose(i){pick(pair[i].v)}
+function result(i,personal,fromList=false){
  const t=types[i]
  render(`<section class="panel"><div class="eyebrow">${personal?'MY PERSONAL COLOR':'COLOR LIBRARY'} · 0${i+1}</div>
  <div class="result"><h2>${t.name}</h2>
@@ -181,7 +235,7 @@ function result(i,personal){
  <div class="swatches">${t.colors.map(([n,c])=>`<div><i style="background:${c}"></i>${n}</div>`).join('')}</div>
  </div><b class="caption">${looks[i][3]}</b><details><summary>패션 스타일링 팁</summary><p>${t.tip} ${t.detail}</p></details></div>
  <div class="test"><button onclick="saveCard(${i})">결과 카드 저장 ↓</button><button onclick="gallery()">8타입 보기</button></div>
- <button class="primary" onclick="home()">${personal?'다시 하기':'처음으로'} <span>→</span></button><small>조명과 화면에 따라 달라지는 참고 결과예요.</small></section>`,personal?'← 응답 수정':'← 목록으로',personal?()=>{step=8;quiz()}:gallery)
+ <button class="primary" onclick="home()">${personal?'다시 하기':'처음으로'} <span>→</span></button><small>${personal&&easy?'평소 경험을 바탕으로 한 스타일링 추천이에요.':'조명과 화면에 따라 달라지는 참고 결과예요.'}</small></section>`,personal?'← 응답 수정':'← 목록으로',personal?edit:fromList?finish:gallery)
 }
 async function saveCard(i){
  const t=types[i],c=document.createElement('canvas'),x=c.getContext('2d')

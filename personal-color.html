@@ -67,21 +67,21 @@ footer{font-size:11px;flex-wrap:wrap}progress{margin-bottom:20px}
 </style>
 <header><div><strong>KFTA</strong> 한국패션테라피협회</div><button class="link" id="nav"></button></header>
 <main id="app" tabindex="-1" style="outline:none"></main>
-<footer><span>© 한국패션테라피협회</span><span>퍼스널컬러 교육용 자가진단</span></footer>
+<footer><span>© 한국패션테라피협회</span><span>퍼스널컬러 스타일링 자가진단</span></footer>
 <dialog id="viewer"><div id="field"></div><div class="pad"><p>거울을 보며 화면을 턱 아래에 대 보세요.</p>
 <div class="test"><button onclick="showColor(0)" id="a"></button><button onclick="showColor(1)" id="b"></button></div>
 <button class="primary" onclick="viewer.close()">비교 마치기 <span>✓</span></button></div></dialog>
 <script>
 const types=[
-['봄 라이트','Spring Light','햇살처럼 가벼운 복숭아빛','크림색 셔츠에 피치색 카디건을 걸쳐 보세요.','크림 FFF0CA|피치 FFB995|살구 FFCE8E|레몬 FFE488|민트 9DE3C2|하늘 9FDCE9'],
-['봄 브라이트','Spring Bright','생기 넘치는 선명한 코랄','베이지색 니트에 코랄색 스카프로 포인트를 주세요.','바닐라 FFEFCB|코랄 FF634E|귤 FF922B|망고 FFCA31|잔디 84C644|터쿼이즈 11BEB1'],
-['여름 라이트','Summer Light','맑은 공기를 닮은 파스텔','흰 셔츠에 연보라색 니트를 겹쳐 입어 보세요.','우유빛 F3F6FC|벚꽃 F8C7DB|라일락 D6C7FB|소라 A9D3FC|아쿠아 A2E2E3|실버 CED7E4'],
-['여름 뮤트','Summer Mute','안개를 머금은 차분한 장밋빛','회색 재킷 안에 말린 장미색 티셔츠를 입어 보세요.','펄 그레이 E1DEE3|말린 장미 C58B9D|모브 A688A6|블루 그레이 879EB5|세이지 99B6B3|슬레이트 616F88'],
-['가을 뮤트','Autumn Mute','포근하게 어우러지는 흙빛','오트밀색 니트와 올리브색 가방을 함께 들어 보세요.','오트밀 E8D7BA|살구 베이지 DCA88A|시나몬 BC795D|카멜 BF9464|올리브 96945F|카키 777855'],
-['가을 딥','Autumn Deep','잘 익은 열매처럼 깊은 색','브라운 코트에 짙은 청록색 목도리를 둘러 보세요.','샌드 DFC39A|벽돌 A64327|호박 C27A22|포레스트 354D2E|청록 125758|초콜릿 542F26'],
-['겨울 브라이트','Winter Bright','시선을 모으는 또렷한 대비','검은색 후드에 코발트색 가방을 매치해 보세요.','스노우 F5F8FF|체리 E41248|푸시아 E11C99|코발트 214AEC|에메랄드 009B79|블랙 161723'],
-['겨울 딥','Winter Deep','밤하늘을 닮은 짙은 색','흰 셔츠에 미드나이트색 니트를 겹쳐 입어 보세요.','아이스 E0E9F3|와인 86183E|자두 532655|딥 틸 004754|미드나이트 18294A|차콜 302F3A']
-].map(([name,en,mood,tip,s])=>({name,en,mood,tip,colors:s.split('|').map(v=>[v.slice(0,-7),'#'+v.slice(-6)])}))
+['봄 라이트','Spring Light','햇살처럼 가벼운 복숭아빛','크림색 실크 블라우스에 연베이지 팬츠를 입어 보세요.|피치색 스카프를 목에 짧게 묶으면 얼굴 가까이에 은은한 생기가 더해져요.','크림 FFF0CA|피치 FFB995|살구 FFCE8E|레몬 FFE488|민트 9DE3C2|하늘 9FDCE9'],
+['봄 브라이트','Spring Bright','생기 넘치는 선명한 코랄','아이보리 재킷 안에 선명한 코랄색 톱을 입어 보세요.|가방과 신발은 밝은 카멜색으로 맞춰 코랄에 시선을 모아 주세요.','바닐라 FFEFCB|코랄 FF634E|귤 FF922B|망고 FFCA31|잔디 84C644|터쿼이즈 11BEB1'],
+['여름 라이트','Summer Light','맑은 공기를 닮은 파스텔','소라색 셔츠와 밝은 회색 슬랙스로 출근룩을 완성해 보세요.|얇은 실버 체인을 셔츠 깃 사이로 살짝 드러내면 맑은 색감이 살아나요.','우유빛 F3F6FC|벚꽃 F8C7DB|라일락 D6C7FB|소라 A9D3FC|아쿠아 A2E2E3|실버 CED7E4'],
+['여름 뮤트','Summer Mute','안개를 머금은 차분한 장밋빛','블루 그레이 재킷에 말린 장미색 니트를 받쳐 입어 보세요.|광택이 적은 스웨이드 가방으로 부드러운 질감을 이어 주세요.','펄 그레이 E1DEE3|말린 장미 C58B9D|모브 A688A6|블루 그레이 879EB5|세이지 99B6B3|슬레이트 616F88'],
+['가을 뮤트','Autumn Mute','포근하게 어우러지는 흙빛','오트밀색 리넨 셔츠와 올리브색 팬츠를 조합해 보세요.|카멜색 가죽 벨트로 허리선을 잡으면 여유로운 주말 차림이 한결 단정해져요.','오트밀 E8D7BA|살구 베이지 DCA88A|시나몬 BC795D|카멜 BF9464|올리브 96945F|카키 777855'],
+['가을 딥','Autumn Deep','잘 익은 열매처럼 깊은 색','초콜릿색 울 코트에 짙은 청록색 니트를 입어 보세요.|브론즈색 버클이 달린 가방으로 깊은 색 사이에 작은 포인트를 주세요.','샌드 DFC39A|벽돌 A64327|호박 C27A22|포레스트 354D2E|청록 125758|초콜릿 542F26'],
+['겨울 브라이트','Winter Bright','시선을 모으는 또렷한 대비','검은색 재킷에 코발트색 셔츠를 매치해 보세요.|모임이 있는 날엔 실버 이어링으로 또렷한 색 대비를 살려 보세요.','스노우 F5F8FF|체리 E41248|푸시아 E11C99|코발트 214AEC|에메랄드 009B79|블랙 161723'],
+['겨울 딥','Winter Deep','밤하늘을 닮은 짙은 색','미드나이트 네이비 수트에 아이스 블루 셔츠를 입어 보세요.|와인색 가죽 가방을 더하면 짙은 색의 깊이를 살리면서 변화를 줄 수 있어요.','아이스 E0E9F3|와인 86183E|자두 532655|딥 틸 004754|미드나이트 18294A|차콜 302F3A']
+].map(([name,en,mood,tip,s])=>({name,en,mood,tip:tip.split('|')[0],detail:tip.split('|')[1],colors:s.split('|').map(v=>[v.slice(0,-7),'#'+v.slice(-6)])}))
 const $=id=>document.getElementById(id), app=$('app'), viewer=$('viewer')
 let answers=[],step=0,pair,screen=home
 function render(html,nav,fn){
@@ -108,7 +108,7 @@ function home(){
  <h1>나를 비추는<br>퍼스널컬러 찾기</h1>
  <p>같은 얼굴도 곁에 둔 색에 따라 달라 보여요.<br>두 색씩 비교하며 나의 팔레트를 찾아보세요.</p>
  <button class="primary" onclick="answers=[];step=0;quiz()">자가진단 시작하기 <span>9문항 &nbsp; →</span></button>
- <small>거울이나 짝과 함께 준비해 주세요. 사진 촬영은 없어요.</small></div>${fan()}</section>`,'8타입 보기 ↗',gallery)
+ <small>거울을 준비해 주세요. 사진 촬영은 필요 없어요.</small></div>${fan()}</section>`,'8타입 보기 ↗',gallery)
 }
 function gallery(){
  render(`<section class="panel"><div class="eyebrow">COLOR LIBRARY</div><h2>8가지 컬러 팔레트</h2><p>타입을 눌러 어울리는 색과 코디를 살펴보세요.</p>
@@ -137,7 +137,7 @@ function quiz(){
  <p>아래 버튼으로 크게 비교한 뒤, 더 잘 어울리는 색을 눌러 주세요.</p>
  <div class="pair">${pair.map((c,i)=>`<button class="choice" aria-pressed="${answers[step]===c.v}" onclick="choose(${i})"><span class="chip" style="background:${c.hex}"></span><b>${'AB'[i]} · ${c.name}</b></button>`).join('')}</div>
  <button class="primary" onclick="showColor(0);viewer.showModal()">두 색 크게 비교하기 <span>↗</span></button>
- <small>같은 조명에서 야간 모드와 색상 필터를 끄고 비교해 주세요.<br>비슷하다면 짝에게 어느 쪽이 더 자연스러운지 물어보세요.</small></section>`,'8타입 보기 ↗',gallery)
+ <small>같은 조명에서 야간 모드와 색상 필터를 끄고 비교해 주세요.<br>비슷하다면 잠시 눈을 쉬고 거울로 다시 살펴보세요.</small></section>`,'8타입 보기 ↗',gallery)
 }
 function showColor(i){
  $('field').style.background=pair[i].hex
@@ -156,9 +156,9 @@ function result(i,personal){
  render(`<section class="panel"><div class="eyebrow">${personal?'MY PERSONAL COLOR':'COLOR LIBRARY'} · 0${i+1}</div>
  <div class="result"><h2>${t.name}</h2><em>${t.en}</em> · ${t.mood}
  <div class="swatches">${t.colors.map(([n,c])=>`<div><i style="background:${c}"></i>${n}</div>`).join('')}</div>
- <div class="note"><b>오늘의 코디</b>${t.tip}<br>교복을 입는 날엔 ${t.colors[1][0]} 계열의 작은 소품으로 시작해 보세요.</div></div>
+ <div class="note"><b>패션 스타일링 팁</b>${t.tip}<br>${t.detail}</div></div>
  ${personal?`<p>세 문항씩 비교한 결과예요.<br>${i%4<2?'따뜻한':'시원한'} 색 ${score[0]}/3 · ${i<4?'밝은':'진한'} 색 ${score[1]}/3 · ${t.name} ${score[2]}/3</p>`:''}
- <small>화면과 조명에 따라 달라지는 교육용 참고 결과예요.<br>수업에서는 ${types[i^1].name} 색 천과도 비교해 보세요.</small>
+ <small>화면과 조명에 따라 달라지는 스타일링 참고 결과예요.<br>자연광에서 ${types[i^1].name} 색 천과도 비교해 보세요.</small>
  <div class="test"><button onclick="saveCard(${i})">결과 카드 저장 ↓</button><button onclick="gallery()">8타입 보기</button></div>
  <button class="primary" onclick="home()">${personal?'처음부터 다시 하기':'시작 화면으로'} <span>→</span></button></section>`,personal?'← 응답 수정':'← 목록으로',personal?()=>{step=8;quiz()}:gallery)
 }
@@ -173,8 +173,8 @@ function saveCard(i){
  const l=75+315*(k%3),y=425+285*Math.floor(k/3)
  x.fillStyle=h;x.fillRect(l,y,300,205);label(n,y+250,30,l)
  })
- label('오늘의 코디',1080,42);label(t.tip,1150,34)
- label('교육용 자가진단  ·  실제 원단으로도 비교해 보세요.',1280,29)
+ label('패션 스타일링 팁',1080,42);label(t.tip,1145,34);label(t.detail,1205,32)
+ label('스타일링 자가진단  ·  실제 원단으로도 비교해 보세요.',1280,29)
  const a=document.createElement('a');a.href=c.toDataURL();a.download='KFTA-'+t.name+'.png';a.click()
 }
 home()

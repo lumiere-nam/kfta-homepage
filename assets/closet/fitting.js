@@ -3,6 +3,37 @@ const lipTones=['#ef785c','#ee512e','#f487a1','#bb586e','#ba6755','#ac3624','#cf
 const skinTones=['#ffdec8','#eec09f','#c58b68','#85503a','#573429']
 const moods=['햇살처럼 가벼운','생기 있고 경쾌한','맑고 시원한','차분하고 부드러운','포근하고 자연스러운','깊이 있고 따뜻한','선명하고 대담한','도시적이고 깊은']
 let fit,category=0,bust=false,fitTone=0,hideCoat=false
+const makeupLooks=[
+ ['기본',null,'#de665b26','#00000000',1.6],
+ ['내추럴 메이크업','#b86d62','#ef977c42','#a3705045',1.45],
+ ['피치 코랄','#eb6746','#f47d4b66','#de855590',1.8],
+ ['로지 메이크업','#b94665','#d55c7866','#af527982',1.9],
+ ['소프트 스모키','#965654','#a554453a','#423244b0',2.6],
+ ['클래식 레드','#bd1424','#e75e4c36','#8f5e403f',2.1]
+]
+const poses=['정면','한 손 허리에','손 흔들기','양손 허리에']
+function stylingCards(){
+ const makeup=category===10
+ const model={...fit,cut:fit.cut.slice()}
+ if(hideCoat)model.cut[1]=0
+ const list=makeup?makeupLooks.map(v=>v[0]):poses
+ return `<div class="sets variations ${makeup?'cosmetics':''}">${list.map((label,i)=>{
+  const f={...model}
+  if(makeup){f.makeup=i;f.lipColor=makeupLooks[i][1]??fit.baseLip??fit.lipColor}
+  else f.pose=i
+  const art=uniqueArt(f,makeup?'101 14 118 122':'0 -6 320 716',makeup?6:-1,'choice'+category+'n'+i)
+  return `<button aria-pressed="${(fit[makeup?'makeup':'pose']??0)===i}" onclick="applyStyle(${i})">${art}<span>${label}</span></button>`
+ }).join('')}</div>`
+}
+function applyStyle(i){
+ if(category===10){
+  if(!fit.makeup)fit.baseLip=fit.lipColor
+  fit.makeup=i
+  fit.lipColor=makeupLooks[i][1]??fit.baseLip
+ }else fit.pose=i
+ refreshFit()
+}
+
 function plate(state,view='0 0 320 710',only=-1){
  const {cut,hues,skin,hair,eye,lipColor}=state
  const [top,jacket,bottom,shoes,accent,head]=cut
@@ -30,13 +61,15 @@ function plate(state,view='0 0 320 710',only=-1){
  'L193 82L181 101L160 115L139 101L127 82Z'
  ][shape]
  const shapeWidth=[1,1.07,1.04,.93,1.04,1][shape]
+ const [, ,blush,shadow,liner]=makeupLooks[state.makeup??0]
  const face=`<g transform="translate(160 106) scale(${(male?1.06:1)*shapeWidth} 1) translate(-160 -106)">`+
  duo(path('M130 77Q118 65 126 87Q128 93 133 90',f))+
  cloth('M129 59Q129 30 159 30Q193 30 191 64'+jaw,f)+
- duo(path('M136 76Q144 70 154 77Q144 82 136 76','#fff9ef','none')+dot(145,76,3.45,eye)+dot(145,76,1.9,'#1d191b')+dot(146,75,1,'white')+
- line('M134 73Q137 76 140 74Q147 71 154 77','#291e25',male?1.25:1.7)+
+ duo(path('M132 71Q144 64 155 76L149 79L138 78Z',shadow,'none')+
+ path('M136 76Q144 70 154 77Q144 82 136 76','#fff9ef','none')+dot(145,76,3.45,eye)+dot(145,76,1.9,'#1d191b')+dot(146,75,1,'white')+
+ line('M134 73Q137 76 140 74Q147 71 154 77','#291e25',state.makeup?liner:male?1.25:1.7)+
  path('M135 68Q141 62 154 68L153 70Q142 66 135 68',hair,'none')+
- path('M135 84Q144 83 150 87Q145 92 137 90Z','#de665b26','none'))+
+ `<ellipse cx="141" cy="86" rx="11" ry="6.5" fill="url(#${id}cheek)"/>`)+
  line('M160 78L157 89Q160 91 163 89','#793e395e',1.1)+
  path('M150 97L158 95L160 96L163 95L170 97Q160 106 150 97',lipColor,'none')+line('M150 97Q160 99 170 97','#62242c99',.7)+
  (male?'':duo(dot(129,90,2.6,gold)+dot(128.6,89,1,'#ffefb2')))+
@@ -55,7 +88,25 @@ function plate(state,view='0 0 320 710',only=-1){
  cloth('M125 44Q102 66 115 90Q91 120 103 139Q86 168 130 171L160 127L190 171Q234 166 213 133Q228 108 201 83Q214 61 183 38Z',h),
  '',cloth('M126 56Q97 100 131 107L140 79H183L188 107Q224 99 192 54Z',h)][head]
  const neck=path('M145 98L142 133L104 150L118 231L204 231L216 150L178 133L175 98Z',f)+shade('M144 102L144 121Q164 135 176 107Q160 124 144 102')
- const arms=duo(cloth('M109 146Q86 146 86 180L77 249L70 356L65 378L68 393L76 402Q82 406 80 399L76 386L81 373L84 386Q88 390 87 377L84 357Q108 281 102 257L120 184Z',f)+line('M68 382L72 394L79 400','#99584388'))
+ // Replace only the moving side of a sleeve. Paper patterns keep straight arms.
+ const pose=only<0&&!state.paperBase?(state.pose??0):0
+ const mirrorArm=s=>`<g transform="translate(320 0) scale(-1 1)">${s}</g>`
+ const armPair=s=>!pose?duo(s):pose===1?mirrorArm(s):pose===2?s:''
+ const bentArm=(wave)=>{
+  const sleeveColor=jacket?b:a
+  const bare=!jacket&&[4,6,8,9,11].includes(top)
+  const short=!jacket&&[0,7,13,15].includes(top)
+  const upper=wave?'M108 145Q91 142 80 161L38 227Q30 246 49 250L73 229L116 176Z':'M108 145Q91 141 78 166L25 231Q19 245 38 251L71 219L116 177Z'
+  const fore=wave?'M34 241Q34 254 52 248L66 232L34 149L18 154Z':'M29 250L99 307L110 294L47 227Q19 226 29 250Z'
+  const hand=wave?'M20 164L13 149L9 135Q9 129 13 134L18 143L13 123Q13 118 17 122L22 137L20 117Q22 111 24 117L27 135L28 120Q31 116 32 122L33 142L39 132Q45 127 42 136L34 153L33 163Z':'M94 289L109 294L123 296L136 304Q139 309 130 307L122 305L133 315Q133 320 128 317Q124 321 116 314L103 309L93 301Z'
+  const cuff=wave?'M16 156L36 149L41 164L20 170Z':'M90 305L107 287L115 295L98 312Z'
+  const cap=wave?'M111 144Q84 132 60 184L92 209L120 168Z':'M111 144Q90 134 55 190L88 211L120 168Z'
+  const color=bare||short?f:sleeveColor
+  return cloth(upper,color)+cloth(hand,f)+cloth(fore,color)+(short?cloth(cap,sleeveColor):bare?'':cloth(cuff,color)+line(wave?'M35 223L48 239':'M37 237L51 238'))
+ }
+ const gesture=!pose?'':pose===1?bentArm(false):pose===2?mirrorArm(bentArm(true)):duo(bentArm(false))
+
+ const arms=armPair(cloth('M109 146Q86 146 86 180L77 249L70 356L65 378L68 393L76 402Q82 406 80 399L76 386L81 373L84 386Q88 390 87 377L84 357Q108 281 102 257L120 184Z',f)+line('M68 382L72 394L79 400','#99584388'))
  const legs=[0,1,2,4,10,13].includes(bottom)?duo(cloth('M114 620L134 620L132 665H112Z',f)):duo(cloth('M113 326L155 340L150 471Q149 484 145 493Q150 544 132 616L132 662H112L110 577Q95 526 108 477Z',f))
  const shoe=duo(cloth([
  'M109 641L134 641L139 672L135 681H77Q70 674 82 667Z',
@@ -70,7 +121,7 @@ function plate(state,view='0 0 320 710',only=-1){
  const pleats=(count,fn)=>Array.from({length:count},(_,i)=>fn(i)).join('')
  const runwayTop=()=>{
   const base=cloth('M100 150L138 134Q160 156 182 134L220 150L207 278H113Z',a)
-  if(top===13)return (jacket?'':duo(cloth('M114 147C74 121 44 180 81 218L105 215L122 189Z',a)+shade('M87 148Q61 182 93 211Q78 180 87 148Z')+line('M77 211L105 209',trim,5)))+base+
+  if(top===13)return (jacket?'':armPair(cloth('M114 147C74 121 44 180 81 218L105 215L122 189Z',a)+shade('M87 148Q61 182 93 211Q78 180 87 148Z')+line('M77 211L105 209',trim,5)))+base+
    duo(cloth('M160 148L140 130L111 151Q130 199 160 148Z',trim))+pleats(5,i=>dot(160,175+20*i,2.5,gold))
   if(top===14)return (jacket?'':sleeve(a,0))+base+duo(cloth('M142 135C93 79 81 167 143 181L160 159Z',a)+glint('M149 148Q95 96 109 157Z')+cloth('M160 164L151 155L111 227L136 218L141 238Z',a)+line('M111 147L153 160'))+dot(160,158,9,gold)
   if(top===15)return (jacket?'':sleeve(a,1))+base+pleats(6,i=>line(`M${107+i} ${181+i*15}q${53-i} 8 ${106-2*i} 0`,trim,6))+duo(cloth('M101 147L139 130L160 176Z',a)+line('M103 147L160 177',trim,3))
@@ -78,7 +129,7 @@ function plate(state,view='0 0 320 710',only=-1){
  }
  const runwayCoat=()=>{
   if(jacket===14)return sleeve(b,0)+duo(cloth('M139 130L92 145L100 268L80 515L140 523L159 265Z',b)+cloth('M135 120L94 152L126 168L104 180L160 264Z',b)+shade('M135 120L126 168L160 264Z')+cloth('M100 145L93 212L143 207L129 162Z',b)+line('M100 326L129 293','#30262270',4)+dot(133,224,3.5,gold))+cloth('M104 253H216V271H104Z',b)+line('M146 254H174V270H146Z','#d6af67',3)+cloth('M171 259L186 253L211 351L197 340Z',b)
-  if(jacket===15)return sleeve(b,0)+duo(cloth('M141 129L90 144L103 258L154 259L153 169Z',b)+line('M139 134L151 171V254H102M68 335L90 338',colors[0],7)+pleats(9,i=>line(`M101 ${162+10*i}h47`,'#fff4',2))+pleats(7,i=>line(`M${104+i*7} 157v97`,'#301a242a',1))+line('M110 197H140M111 232H140',colors[0],5)+dot(124,203,3,gold)+dot(124,238,3,gold))
+  if(jacket===15)return sleeve(b,0)+armPair(line("M68 335L90 338",colors[0],7))+duo(cloth('M141 129L90 144L103 258L154 259L153 169Z',b)+line('M139 134L151 171V254H102',colors[0],7)+pleats(9,i=>line(`M101 ${162+10*i}h47`,'#fff4',2))+pleats(7,i=>line(`M${104+i*7} 157v97`,'#301a242a',1))+line('M110 197H140M111 232H140',colors[0],5)+dot(124,203,3,gold)+dot(124,238,3,gold))
   if(jacket===16)return sleeve(b,0)+duo(cloth('M136 132L89 146L100 290L159 301L159 184Z',b)+cloth('M137 130L102 169L141 195L158 180Z',b)+line('M112 233L133 216M77 320L93 322','#ffffffe0',3))+line('M113 291L171 187L210 156','#ffe6bd',3)+dot(135,179,3,gold)+dot(190,164,3,gold)
   return duo(cloth('M146 127Q50 153 60 253L42 340L101 328L111 249L101 391L147 385L155 193Z',b)+line('M143 134L153 196L142 377M53 319L96 309',colors[0],9)+glint('M111 165Q59 220 75 304Z')+shade('M103 250L99 323L75 329Z'))
  }
@@ -136,7 +187,7 @@ function plate(state,view='0 0 320 710',only=-1){
  ][Math.min(4,bottom)],c)+line('M139 294L133 341M110 329L126 297')+shade('M132 302L117 444L121 359Z')+(bottom===0?line('M129 344L117 643','#23172940',1.2):bottom===1?path('M100 606L144 607L144 635H101Z','#ffffff38'):bottom===4?line('M105 314L111 459L118 620','#ffffff90',2):''))
  const skirt=bottom<5||bottom>=8?'':cloth(['M110 279H210L260 570Q160 593 60 570Z','M110 279H210Q245 367 212 561H108Q75 367 110 279','M110 279H210L238 407Q160 426 82 407Z'][bottom-5],c)+(bottom===6?line('M194 291L190 456L176 561')+shade('M190 457L198 562H176Z'):duo(Array.from({length:4},(_,j)=>{let x=104+j*15,y=bottom===5?573:410;return shade(`M${114+j*12} 294L${x-(4-j)*(bottom===5?10:5)} ${y}l12 2Z`)}).join('')))
  const lower=state.paperBase?cloth('M110 276H210L217 361H164L160 344L156 361H103Z',c):(bottom>=8?specialBottom():skirt||trousers)+cloth(`M${waist} 276H${320-waist}L${325-waist} 294H${waist-5}Z`,c)+dot(160,285,2.6,gold)
- const sleeve=(col,k)=>duo(cloth([
+ const sleeve=(col,k)=>armPair(cloth([
  'M109 144Q81 143 80 183L63 346L89 351L116 191Z',
  'M112 143Q84 143 82 163L70 203L107 214L119 193Z',
  'M108 144Q78 132 72 181Q60 221 80 256Q57 303 67 332L64 351L91 354L95 334Q124 302 103 253L119 188Z',
@@ -193,10 +244,10 @@ function plate(state,view='0 0 320 710',only=-1){
  const full=view===fullFrame
  const sy=full?(664*ratio-88)/576:1
  const sx=full?1+(ratio-1)*.36:1
- const body=`<g transform="translate(160 680) scale(${sx} ${sy}) translate(-160 -680)">${legs+arms+neck+shoe+shirt+lower+outer+(accent<6||accent===9?jewel:'')}</g>`
- const atHead=layer=>`<g transform="translate(0 ${576*(1-sy)})">${layer}</g>`
+ const body=`<g transform="translate(160 680) scale(${sx} ${sy}) translate(-160 -680)">${legs+arms+neck+shoe+shirt+lower+outer+(accent<6||accent===9?jewel:'')+gesture}</g>`
+ const atHead=layer=>`<g transform="translate(0 ${576*(1-sy)}) rotate(${[0,-6,7,3][pose]} 160 110)">${layer}</g>`
  const content=only<0?atHead(back)+body+atHead(face+(accent>=6&&accent!==9?jewel:'')):(only<3?paperTabs(only,cut[only]):'')+layers[only]
- return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${view}" role="img" aria-label="코디 일러스트"><defs>${defs}${lighting}${patterns(id,colors)}</defs>${content}</svg>`
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${view}" role="img" aria-label="코디 일러스트"><defs><radialGradient id="${id}cheek"><stop stop-color="${blush}"/><stop offset="1" stop-color="${blush}" stop-opacity="0"/></radialGradient>${defs}${lighting}${patterns(id,colors)}</defs>${content}</svg>`
 }
 function styleCut(kind){
  const sporty=['active','season3','season4','yogamen'].includes(kind)
@@ -220,7 +271,7 @@ const collections=[
  ['달걀형','둥근형','각진형','긴형','역삼각형','마름모형']
 ]
 const fullFrame='-30 -145 380 850'
-const sections=['상의','겉옷','하의','신발','소품','헤어','얼굴','키','코디']
+const sections=['상의','겉옷','하의','신발','소품','헤어','얼굴','키','코디','포즈','메이크업']
 function changeHeight(cm){
  if(shut)wardrobeDoor()
  fit.cm=Number(cm);bust=false
@@ -241,7 +292,7 @@ function fitting(){
  show('<div id="atelier"></div>',()=>result(),'← 사진 코디')
  refreshFit()
 }
-function fitSelect(i){category=i;bust=i===5||i===6;refreshFit()}
+function fitSelect(i){category=i;bust=i===5||i===6||i===10;refreshFit()}
 function fitChange(i){if(category===6)fit.shape=i;else fit.cut[category]=i;if(category===1)hideCoat=false;refreshFit()}
 function fitColor(i){fit.hues[category]=i;if(category===0&&fit.cut[1])hideCoat=true;if(category===1){hideCoat=false;if(!fit.cut[1])fit.cut[1]=1}if(category===4&&!fit.cut[4])fit.cut[4]=1;refreshFit()}
 function fitPreset(i){if(screen===home){carried=i;return home()}fitTone=i;fit.hues=newFit().hues;refreshFit()}
@@ -280,6 +331,8 @@ function sceneButtons(){
  return '<div class="scenes">'+['패션 무대','컬러 배경','옷장'].map((name,i)=>`<button title="${name}" aria-label="${name}" aria-pressed="${(fit.scene??0)===i}" onclick="fit.scene=${i};refreshFit()">${i===2?icon('closet'):backdrop(i)}</button>`).join('')+'</div>'
 }
 const symbols={
+ pose:'M15 4a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0M3 14l5-5 7 1 5-7M12 10l-2 6-6 5M10 16l6 1 2 5',
+ makeup:'M6 22h11V12H6zM8 12V6l6-4q1 0 1 2v8M8 8h7M6 15h11',
  heart:'M12 21 3 12C-2 4 8 0 12 7C16 0 26 4 21 12Z',
  closet:'M3 3H21V20H3ZM12 3V20M9 10V13M15 10V13M5 20V22M19 20V22',
  undo:'M8 3 3 8 8 13M4 8H14A6 6 0 0 1 14 20H8',
@@ -323,8 +376,9 @@ function lookCards(){
 }
 const views=['35 100 250 264','20 99 280 350','27 258 266 410','56 552 208 150','70 100 180 190','87 0 146 174','97 5 126 126']
 function categoryArt(i){
+ if(i>=9)return icon(i===9?'pose':'makeup')
  if(i===7)return icon('height')
- const f={...fit,cut:[0,1,0,0,6,5],hues:[1,3,5,2,4],shape:0}
+ const f={...fit,pose:0,cut:[0,1,0,0,6,5],hues:[1,3,5,2,4],shape:0}
  if(i===8)return uniqueArt(f,'42 96 236 330',-1,'menu8')
  if(i===0)f.cut[1]=0
  if(i===6)f.cut[5]=2
@@ -335,9 +389,10 @@ function menu(ids){
 }
 function closetControls(){
  const t=types[fitTone]
+ if(category>=9)return stylingCards()
  if(category===8)return lookCards()
  if(category===7)return bodyPanel()
- const dots=(label,key,list,glyph)=>`<div class="fdots"><span>${glyph?icon(glyph):categoryArt(key==='hair'?5:6)}</span>${list.map((v,i)=>`<button aria-label="${label} ${i+1}" aria-pressed="${fit[key]===v}" style="background:${v}" onclick="fit.${key}='${v}';refreshFit()"></button>`).join('')}</div>`
+ const dots=(label,key,list,glyph)=>`<div class="fdots"><span>${glyph?icon(glyph):categoryArt(key==='hair'?5:6)}</span>${list.map((v,i)=>`<button aria-label="${label} ${i+1}" aria-pressed="${fit[key]===v}" style="background:${v}" onclick="fit.${key}='${v}';${key==='lipColor'?'if(!fit.makeup)fit.baseLip=fit.lipColor;':''}refreshFit()"></button>`).join('')}</div>`
  const controls=category===5?dots('머리색','hair',traits[0].map(v=>v[1])):category===6?dots('피부','skin',skinTones)+dots('눈동자','eye',traits[1].map(v=>v[1]),'eye')+dots('입술','lipColor',noPink?['#b66e60',...[1,5,6,7].map(i=>lipTones[i])]:['#b66e60',...lipTones],'lip'):`<div class="fcolors">${t.colors.map(([n,v],i)=>`<button aria-label="${n}" title="${n}" aria-pressed="${fit.hues[category]===i}" style="background:${v}" onclick="fitColor(${i})"></button>`).join('')}</div>`
  const order=collections[category].map((_,i)=>i)
  if(category<3)order.reverse()
@@ -352,8 +407,9 @@ function closetControls(){
 function refreshFit(){
  shut=false
  const visible={...fit,cut:fit.cut.slice()};if(hideCoat)visible.cut[1]=0
+ if(category===10&&bust&&[6,8].includes(visible.cut[4]))visible.cut[4]=0
  const target=document.getElementById('atelier')
- const t=types[fitTone],view=bust?'34 0 252 298':fullFrame
+ const t=types[fitTone],view=bust?(category===10?'82 0 156 165':'34 0 252 298'):fullFrame
  target.innerHTML=`${paletteHeader(t.name)}
  <div class="studio"><div class="mirror">
  <div class="cabinet ${fit.scene===2?'':'theatre'}">${fit.scene===2?'':backdrop(fit.scene??0)}<div class="figure">${plate(visible,view)}</div>
@@ -361,13 +417,13 @@ function refreshFit(){
  ${fit.scene===2?tool('closet','옷장 닫기','wardrobeDoor()','doorSwitch'):''}${tool(bust?'shrink':'zoom',bust?'전신 보기':'상반신 보기','bust=!bust;refreshFit()','zoom')}
  <div class="shelfActions">${tool('heart','보관','keepLook()')}${tool('closet','내 옷장 '+outfits.length,'shelf()')}${tool('undo','처음 옷','resetFit()')}${tool('print','인쇄','printDoll()','printDoll')}${tool('save','저장','exportFit(this)','downloadFit')}</div>
  <div id="kept" role="status"></div>
- </div><div class="wardrobe">${menu([8,0,1,2,3,4])}${menu([6,5,7])}${closetControls()}</div></div>`
+ </div><div class="wardrobe">${menu([8,0,1,2,3,4])}${menu([6,5,7,9,10])}${closetControls()}</div></div>`
  bindDoll(target)
 }
 
 async function exportFit(btn){
- const svg=document.querySelector('.figure svg'),name=types[fitTone].name
- const url=URL.createObjectURL(new Blob([svg.outerHTML.replace('<svg ','<svg width="'+(bust?1260:1520)+'" height="'+(bust?1490:3400)+'" ')],{type:'image/svg+xml'}))
+ const svg=category===10&&bust?new DOMParser().parseFromString(plate({...fit,cut:fit.cut.map((v,i)=>i===1&&hideCoat?0:v)},fullFrame),'image/svg+xml').documentElement:document.querySelector('.figure svg'),name=types[fitTone].name
+ const url=URL.createObjectURL(new Blob([svg.outerHTML.replace('<svg ','<svg width="'+(bust&&category!==10?1260:1520)+'" height="'+(bust&&category!==10?1490:3400)+'" ')],{type:'image/svg+xml'}))
  try{
  const img=new Image();img.src=url;await img.decode()
  const c=document.createElement('canvas');c.width=1080;c.height=1440
@@ -433,7 +489,7 @@ function wear(i){
 function printDoll(){
  const sheet=document.createElement('section')
  sheet.id='paperSheet'
- const base={...fit,paperBase:true,cut:[6,0,3,fit.cut[3],0,fit.cut[5]],hues:fit.hues.slice()}
+ const base={...fit,pose:0,paperBase:true,cut:[6,0,3,fit.cut[3],0,fit.cut[5]],hues:fit.hues.slice()}
  base.hues[0]=0;base.hues[2]=0
  const design=(part,n,color,idx)=>{
   const state={...fit,cut:fit.cut.slice(),hues:fit.hues.slice()}
@@ -458,7 +514,7 @@ const looksKey='kfta-paper-closet-v1'
 let outfits=[],shut=false
 function validLook(o){
  const f=o?.fit,valid=(i,n)=>Number.isInteger(i)&&i>=0&&i<n
- return f&&valid(o.type,8)&&valid(o.sex,2)&&valid(f.shape,6)&&valid(f.cm,206)&&f.cm>=140&&valid(f.print??0,4)
+ return f&&valid(o.type,8)&&valid(o.sex,2)&&valid(f.shape,6)&&valid(f.cm,206)&&f.cm>=140&&valid(f.print??0,4)&&valid(f.pose??0,poses.length)&&valid(f.makeup??0,makeupLooks.length)&&(!('baseLip' in f)||/^#[a-f0-9]{6}$/i.test(f.baseLip))
  &&[f.skin,f.hair,f.eye,f.lipColor].every(v=>typeof v==='string'&&/^#[a-f0-9]{6}$/i.test(v))
  &&Array.isArray(f.cut)&&f.cut.length===6&&f.cut.every((v,i)=>valid(v,collections[i].length))
  &&Array.isArray(f.hues)&&f.hues.length===5&&f.hues.every(v=>valid(v,6))

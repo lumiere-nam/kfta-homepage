@@ -269,6 +269,17 @@ main:has(.paperCover){padding:0 0 12px;max-width:850px}
 @media(hover:hover){.edition .sheet button:hover i{transform:translateY(-3px)}}
 @media(max-width:370px){.edition .sheet span{padding:5px 7px;font-size:12px}}
 @media(max-height:680px){.edition .sheet{height:47svh}.edition .sheet button{gap:0}.edition .go{padding:10px 15px}}
+
+.wardrobe .iconTabs+.iconTabs{grid-template-columns:repeat(5,minmax(0,1fr))}
+.wardrobe .iconTabs+.iconTabs button{flex-direction:column;gap:3px;font-size:13px}
+.wardrobe .sets.cosmetics{grid-template-columns:repeat(3,minmax(0,1fr))}
+.wardrobe .variations span{font-size:13px;display:block;margin:6px 0}
+.wardrobe .cosmetics svg{height:clamp(90px,15svh,156px)}
+@media(max-width:740px){
+ .wardrobe .variations span,.wardrobe .iconTabs+.iconTabs button{font-size:12px}
+ .wardrobe .cosmetics svg{height:90px}
+ .wardrobe .sets.variations{gap:7px}
+}
 </style>
 <header><div><b>KFTA</b> 한국패션테라피협회</div><button id="nav">8타입 보기 ↗</button></header>
 <main id="app" tabindex="-1"></main>
@@ -872,7 +883,7 @@ async function save(btn){
  }catch(e){btn.textContent='다시 저장하기'}finally{btn.disabled=false}
 }
 </script>
-<script src="assets/closet/fitting.js?v=6"></script>
+<script src="assets/closet/fitting.js?v=7"></script>
 <script>
 filterPink(new URLSearchParams(location.search).get('pink')==='0')
 home()

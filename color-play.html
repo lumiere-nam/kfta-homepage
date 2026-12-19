@@ -53,12 +53,18 @@ canvas{width:100%;display:block}
 .pair canvas{margin:0 auto 10px;max-width:28svh}
 .swap{display:block;background:#e5ebe6;color:#273f34;border-radius:8px;width:100%;padding:14px;margin:18px auto 4px}
 .pair+.swap+.link{padding:14px 0}
+.beauty{padding:12px 14px 8px;background:white;margin:12px auto;border-radius:10px}
+.beauty .row{font-size:15px;margin-bottom:6px}.beauty .row button{font-weight:500;padding:6px;color:#555}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:13px}
+.products canvas{max-width:106px;margin:6px auto}.products b{font-size:13px}
+.profile{flex-wrap:wrap}
+.avoid{display:flex;align-items:center;justify-content:center;gap:7px;font-size:15px;cursor:pointer;padding:9px}.avoid input{accent-color:#263e30;width:19px;height:19px}
 </style>
 <header><div><b>KFTA</b> 한국패션테라피협회</div><button id="nav">8타입 보기 ↗</button></header>
 <main id="app" tabindex="-1"></main>
 <footer><span>COLOR CLOSET　/　KFTA</span><span>사진·이름 없이 참여</span></footer>
 <script>
-const types=[
+const originalTypes=[
  {
   "name": "봄 라이트",
   "en": "Spring Light",
@@ -300,6 +306,25 @@ const types=[
   ]
  }
 ]
+let types=originalTypes,noPink=false
+function filterPink(on){
+ noPink=on
+ types=JSON.parse(JSON.stringify(originalTypes))
+ if(on){
+  types[0].colors[1]=['버터 노랑','#FFE796']
+  types[1].colors[1]=['오렌지','#FF7024']
+  types[2].colors[1]=['연보라','#C5C7F7']
+  types[3].colors[1]=['회청색','#71859D']
+  types[3].colors[2]=['회보라','#9997AE']
+  types[6].colors[1]=['빨강','#CE1018']
+  types[6].colors[2]=['보라','#6535B2']
+  types[7].colors[1]=['짙은 보라','#402962']
+ }
+ lipPage=0;lip=null;useOwn=false
+}
+function pinkOption(){
+ return `<label class="avoid"><input type="checkbox" ${noPink?'checked':''} onchange="filterPink(this.checked);screen()"> 추천에서 분홍색 빼기</label>`
+}
 const traits=[
  [['검정','#24212a'],['짙은 갈색','#4f332b'],['갈색','#8b5334'],['밝은 갈색','#bb8550'],['금발','#f1cb76'],['회색·흰색','#c9c9d1']],
  [['검정','#27212b'],['짙은 갈색','#533629'],['갈색','#865532'],['밝은 갈색','#b48443'],['초록 계열','#629974'],['파랑·회색','#6494b3']]
@@ -322,7 +347,7 @@ function sample(cv,c,eye){
 function profile(){
  return me.map((v,j)=>v==null?'':`<span><i style="background:${traits[j][v][1]}"></i>${j?'눈동자':'머리'} · ${traits[j][v][0]}</span>`).join('')
 }
-const files={"active": "assets/closet/active.png", "cotton0": "assets/closet/cotton0.png", "cotton1": "assets/closet/cotton1.png", "edit0": "assets/closet/edit0.png", "hat": "assets/closet/hat.png", "inner": "assets/closet/inner.png", "mensbottom": "assets/closet/mensbottom.png", "mhat": "assets/closet/mhat.png", "neck": "assets/closet/neck.png", "paris": "assets/closet/paris.png", "scarf": "assets/closet/scarf.png", "season0": "assets/closet/season0.png", "season2": "assets/closet/season2.png", "season3": "assets/closet/season3.png", "season4": "assets/closet/season4.png", "separate": "assets/closet/separate.png", "street": "assets/closet/street.png", "suit": "assets/closet/suit.png", "ties": "assets/closet/ties.png", "yogamen": "assets/closet/yogamen.png", "old0": "assets/kfta-closet.png?v=8", "old1": "assets/closet-formal.png?v=8", "old2": "assets/closet-party.png?v=8", "old3": "assets/closet-sport.png?v=8", "old4": "assets/closet-studio.png?v=8"}
+const files={"powder": "assets/closet/powder.png", "lip": "assets/closet/lip.png", "active": "assets/closet/active.png", "cotton0": "assets/closet/cotton0.png", "cotton1": "assets/closet/cotton1.png", "edit0": "assets/closet/edit0.png", "hat": "assets/closet/hat.png", "inner": "assets/closet/inner.png", "mensbottom": "assets/closet/mensbottom.png", "mhat": "assets/closet/mhat.png", "neck": "assets/closet/neck.png", "paris": "assets/closet/paris.png", "scarf": "assets/closet/scarf.png", "season0": "assets/closet/season0.png", "season2": "assets/closet/season2.png", "season3": "assets/closet/season3.png", "season4": "assets/closet/season4.png", "separate": "assets/closet/separate.png", "street": "assets/closet/street.png", "suit": "assets/closet/suit.png", "ties": "assets/closet/ties.png", "yogamen": "assets/closet/yogamen.png", "old0": "assets/kfta-closet.png?v=8", "old1": "assets/closet-formal.png?v=8", "old2": "assets/closet-party.png?v=8", "old3": "assets/closet-sport.png?v=8", "old4": "assets/closet-studio.png?v=8"}
 const app=document.querySelector('#app'),nav=document.querySelector('#nav')
 const catalogs=[
  ['season0','edit0','season2','season3'],
@@ -342,7 +367,7 @@ function source(key){
 function pic(id){return '<canvas data-id="'+id+'"></canvas>'}
 async function render(cv){
  const [k,num,hex]=cv.dataset.id.split(':'),n=+num,img=await source(k)
- const cols=k.startsWith('old')?6:4,rows=['hat','neck','mhat'].includes(k)?1:k==='scarf'?2:3
+ const cols=k.startsWith('old')?6:4,rows=['hat','neck','mhat'].includes(k)?1:k==='powder'?4:['scarf','lip'].includes(k)?2:3
  const w=img.width/cols,r=Math.floor(n/cols),cuts=({street:[0,420,814,1086],ties:[0,375,724,1086]})[k]
  const y=cuts?cuts[r]:r*img.height/rows,h=cuts?cuts[r+1]-y:img.height/rows
  const scale=360/Math.max(w,h)
@@ -383,13 +408,13 @@ function gender(i){male=i;style=catalogs[i][0];home()}
 function choose(k){style=k;home();if(names[k]==="스포티")document.querySelector(".go").scrollIntoView({block:"nearest"})}
 function sport(i){choose((male?['active','yogamen']:['season3','season4'])[i])}
 function home(){
- screen=home;alternate=false;examples=[];step=0;answers=[];me=[]
+ screen=home;lipPage=0;lip=null;useOwn=false;beauty=false;alternate=false;examples=[];step=0;answers=[];me=[]
  const sportOn=['season3','season4','active','yogamen'].includes(style)
  show(`<span class="tag">KFTA　/　COLOR CLOSET</span><h1>오늘 뭐 입지?</h1><p>스타일을 고르고 나에게 어울리는 색을 찾아보세요.</p>
  ${tabs(['여성복','남성복'],male,'gender')}
  <div class="display grid ${male?'men':'women'}">${catalogs[male].filter(k=>!['season4','yogamen'].includes(k)).map((k,i)=>`<button aria-pressed="${style===k||sportOn&&names[k]==='스포티'}" onclick="choose('${k}')">${pic(({season0:male?'season0:1':'separate:0',season3:'old3:1',edit0:'edit0:1',season2:'season2:6',cotton1:'cotton1:10'})[k]||k+':'+i%4)}${names[k]}${!male&&names[k]==='스포티'?'<em>요가 · 필라테스</em>':''}</button>`).join('')}</div>
  ${sportOn?tabs(['데일리 스포츠','요가·필라테스'],+['season4','yogamen'].includes(style),'sport'):''}
- <button class="go" onclick="play()">${names[style]} 코디 만들기 <span>→</span></button><small>머리카락과 눈동자 색　·　옷 두 벌씩 비교　·　자유 코디</small>`)
+ ${pinkOption()}<button class="go" onclick="play()">${names[style]} 코디 만들기 <span>→</span></button><small>머리카락 · 눈동자 · 립스틱　／　옷 두 벌씩 비교</small>`)
 }
 function item(k,i,t){return k+':'+i+(t?':'+t.slice(1):'')}
 function topId(r,i){return item(style,r*4+(i>>1),types[i].colors[[1,3,4][r]][1])}
@@ -398,21 +423,53 @@ const pairs=[
  [[['밝은 베이지','#E8D7BA'],['진한 갈색','#542F26']],[['연한 초록','#9DE3C2'],['짙은 초록','#354D2E']]],
  [[['연한 파랑','#A9D3FC'],['남색','#18294A']],[['밝은 회색','#CED7E4'],['짙은 회색','#302F3A']]],
  [[['연한 살구색','#FFCE8E'],['선명한 주황','#FF922B']],[['연한 노랑','#FFE488'],['진한 노랑','#FFCA31']]],
- [[['연한 분홍','#F8C7DB'],['차분한 분홍','#C58B9D']],[['하늘색','#A9D3FC'],['회색빛 파랑','#879EB5']]],
+ [[['하늘색','#A9D3FC'],['회색빛 파랑','#879EB5']],[['밝은 민트','#A2E2E3'],['차분한 청록','#799E98']]],
  [[['연한 갈색','#BF9464'],['진한 갈색','#542F26']],[['부드러운 초록','#96945F'],['짙은 초록','#354D2E']]],
  [[['선명한 빨강','#E41248'],['짙은 빨강','#86183E']],[['선명한 파랑','#214AEC'],['남색','#18294A']]]
 ]
+const makeup=[
+ ['살구빛','연한 살구','샴페인 베이지'],
+ ['주황빛 빨강','산호색','복숭아빛 금색'],
+ ['연한 분홍','벚꽃색','연보라'],
+ ['차분한 장미','말린 장미','회갈색'],
+ ['분홍빛 베이지','살구 베이지','연한 갈색'],
+ ['벽돌색','진한 살구','구릿빛 갈색'],
+ ['체리색','선명한 분홍','은회색'],
+ ['와인색','자줏빛 분홍','자줏빛 갈색']
+]
+const allLipPairs=[[0,2],[1,6],[4,3],[5,7]]
+let lipPage=0,lip=null,useOwn=false,beauty=false
+function chooseLip(i){
+ lip=i;beauty=i!==null;useOwn=beauty
+ step++;play()
+}
+function changeBeauty(action){
+ if(action==='lip')useOwn=!useOwn
+ else beauty=!beauty
+ result(true)
+ app.querySelector('.board').scrollIntoView({block:'start'})
+}
+function beautyPanel(){
+ if(!beauty)return '<button class="link" onclick="changeBeauty()">＋ 추천 화장품 보기</button>'
+ const recommended=noPink?[1,1,6,7,5,5,6,7][tone]:tone
+ const blush=noPink?[0,1,0,4,4,5,1,5][tone]:tone
+ const current=useOwn&&lip!=null?lip:recommended
+ const items=[['립스틱','lip:'+current,makeup[current][0]],['블러셔','powder:'+blush,makeup[blush][1]],['아이섀도','powder:'+(tone+8),makeup[tone][2]]]
+ return `<section class="beauty"><div class="row"><b>코디에 어울리는 화장품</b><button onclick="changeBeauty()">빼기</button></div>
+ <div class="products">${items.map(([label,id,name],i)=>`<div><b>${!i&&useOwn?'내 ':''}${label}</b>${pic(id)}${name}</div>`).join('')}</div>
+ ${lip!=null&&lip!==recommended?`<button class="link" onclick="changeBeauty('lip')" >${useOwn?'추천 립스틱으로 보기':'내 립스틱으로 보기'}</button>`:''}</section>`
+}
 let alternate=false,examples=[]
 function pick(i){
  if(step<2)me[step]=i
- else answers[step-2]=i
+ else answers[step-3]=i
  alternate=false
  step++;play()
 }
 function previous(){
  alternate=false
  if(--step<0)return home()
- answers.length=Math.max(0,step-2)
+ answers.length=Math.max(0,step-3)
  play()
 }
 function suggest(){
@@ -421,17 +478,24 @@ function suggest(){
 }
 function play(){
  screen=play
- const r=step-2
- const head=`<div class="row"><button onclick="previous()">← 이전</button><b class="num">${names[style]}　${Math.min(5,step+1)} / 5</b><span></span></div><div class="track">${[0,1,2,3,4].map(i=>'<i class="'+(i<=step?'active':'')+'"></i>').join('')}</div>`
+ const r=step-3
+ const head=`<div class="row"><button onclick="previous()">← 이전</button><b class="num">${names[style]}　${Math.min(6,step+1)} / 6</b><span></span></div><div class="track">${[0,1,2,3,4,5].map(i=>'<i class="'+(i<=step?'active':'')+'"></i>').join('')}</div>`
  if(step<2){
  show(head+`<h2>내 ${step?'눈동자':'머리카락'} 색은?</h2><p>옷과 함께 볼 색을 골라 주세요.</p><div class="grid traits">${traits[step].map(([name],i)=>`<button onclick="pick(${i})"><canvas></canvas>${name}</button>`).join('')}</div><button class="link" onclick="pick(null)">다른 색이거나 잘 모르겠어요</button>`,home,"처음으로")
  app.querySelectorAll('canvas').forEach((cv,j)=>sample(cv,traits[step][j][1],step));return
  }
- if(step===5)return suggest()
+ if(step===2){
+  const lipPairs=noPink?[[1,5],[6,7]]:allLipPairs
+  return show(head+`<h2>자주 바르는 립스틱은?</h2><p>평소 쓰는 색과 가까운 쪽을 골라 주세요.</p>
+  <div class="grid pair">${lipPairs[lipPage].map(i=>`<button aria-pressed="${lip===i}" onclick="chooseLip(${i})">${pic('lip:'+i)}${makeup[i][0]}</button>`).join('')}</div>
+  <button class="swap" onclick="lipPage=(lipPage+1)%${lipPairs.length};play()">다른 색 보기　${lipPage+1} / ${lipPairs.length}</button>
+  ${pinkOption()}<button class="link" onclick="chooseLip(null)">쓰지 않거나 잘 모르겠어요 · 건너뛰기</button>`,home,'처음으로')
+ }
+ if(step===6)return suggest()
  const warmCool=answers[0]??0, depth=answers[1]??0
  const index=r===0?0:r===1?1+warmCool:3+warmCool+2*depth
  const pair=r===2&&answers.includes(null)
- ?[[['부드러운 초록','#99B6B3'],['선명한 초록','#009B79']],[['연한 분홍','#F8C7DB'],['진한 분홍','#E11C99']]][+alternate]
+ ?[[['부드러운 초록','#99B6B3'],['선명한 초록','#009B79']],[['연한 파랑','#A9D3FC'],['진한 파랑','#214AEC']]][+alternate]
  :pairs[index][+alternate]
  show(head+`<h2>둘 중 어떤 옷을 입었을 때<br>얼굴이 더 환해 보였나요?</h2>
  <p>평소 입어 본 옷을 떠올려 보세요.</p>
@@ -502,9 +566,10 @@ function result(stay=false){
  show(`<span class="tag">MY CLOSET　/　${names[style]}</span><h2>${t.name}</h2>
  ${examples.length>1?`<small>건너뛴 질문이 있어요. 코디 예시 ${examples.indexOf(tone)+1} / ${examples.length}</small><button class="link" onclick="start(examples[(examples.indexOf(tone)+1)%examples.length])">다른 예시 보기 →</button>`:''}
  <div class="profile">${profile()}</div>
- <p>${['크림색 하의에 밝은 상의를 매치해 보세요.','선명한 상의에는 밝은 베이지를 곁들이세요.','소라색과 밝은 회색을 가볍게 겹쳐 보세요.','부드러운 회색과 말린 장미색을 조합해 보세요.','카멜과 올리브를 겹쳐 입어 보세요.','초콜릿색 하의에 깊은 청록을 더해 보세요.','검은색 하의에 선명한 색 하나를 더해 보세요.','짙은 네이비와 와인색을 함께 입어 보세요.'][tone]}</p>
+ <p>${['크림색 하의에 밝은 상의를 매치해 보세요.','선명한 상의에는 밝은 베이지를 곁들이세요.','소라색과 밝은 회색을 가볍게 겹쳐 보세요.','회색과 차분한 파랑을 조합해 보세요.','카멜과 올리브를 겹쳐 입어 보세요.','초콜릿색 하의에 깊은 청록을 더해 보세요.','검은색 하의에 선명한 색 하나를 더해 보세요.','짙은 네이비와 자주색을 함께 입어 보세요.'][tone]}</p>
  ${tabs(['LOOK 01','LOOK 02','LOOK 03'],look,'switchLook')}
  <div class="board" style="--n:${Math.min(selected.length,selected.length>6?4:3)}">${selected.map(k=>`<button onclick="switchPart(${keys.indexOf(k)})">${pic(s[k])}${k}</button>`).join('')}</div>
+ ${beautyPanel()}
  ${tabs(keys,keys.indexOf(part),'switchPart')}
  <div class="grid eight options">${o[part].map((v,i)=>`<button aria-label="${part} ${i+1}" aria-pressed="${v===base}" onclick="update('${v}')">${pic(v)}</button>`).join('')}</div>
  ${id?`<div class="colors"><button onclick="update('${base}')">원래 색</button>${t.colors.map(([name,c])=>`<button aria-pressed="${id.endsWith(':'+c.slice(1))}" onclick="update('${base}:${c.slice(1)}')"><i style="background:${c}"></i>${name}</button>`).join('')}</div>`:''}
@@ -513,22 +578,29 @@ function result(stay=false){
  <small>색 선택을 돕는 참고용 팔레트예요. 코디는 자유롭게 바꿔 보세요.</small>
  <div class="pills">${catalogs[male].map(k=>`<button aria-pressed="${style===k||k==='active'&&style==='yogamen'||k==='season3'&&style==='season4'}" onclick="style='${k}';start(tone)">${names[k]}</button>`).join('')}</div>
  ${['active','yogamen','season3','season4'].includes(style)?tabs(['데일리 스포츠','요가·필라테스'],+['season4','yogamen'].includes(style),'changeSport'):''}
- ${step===5?'<button class="link" onclick="previous()">← 마지막 비교로 돌아가기</button>　':''}<button class="link" onclick="home()">처음으로</button>`,gallery,'8타입 보기 ↗',stay)
+ ${step===6?'<button class="link" onclick="previous()">← 마지막 비교로 돌아가기</button>　':''}<button class="link" onclick="home()">처음으로</button>`,gallery,'8타입 보기 ↗',stay)
 }
 async function save(btn){
  const cvs=[...app.querySelectorAll('.board canvas')],t=types[tone],title=t.name+' · '+names[style]+' 0'+(look+1)
  btn.disabled=true
  try{
- await Promise.all(cvs.map(render))
+ const products=[...app.querySelectorAll('.products canvas')]
+ const labels=products.map(v=>v.previousElementSibling.textContent+' · '+v.nextSibling.textContent)
+ await Promise.all([...cvs,...products].map(render))
  const c=document.createElement('canvas'),cols=Math.min(3,cvs.length),size=960/cols,y=180+Math.ceil(cvs.length/cols)*size
- c.width=1080;c.height=y+180
+ c.width=1080;c.height=y+180+(products.length?300:0)
  const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height)
  g.fillStyle='#252422';g.font='bold 28px sans-serif';g.fillText('KFTA    /    한국패션테라피협회',60,60)
  g.font='bold 50px sans-serif';g.fillText(title,60,137)
  cvs.forEach((v,i)=>g.drawImage(v,70+i%cols*size,180+Math.floor(i/cols)*size,size-20,size-20))
  t.colors.forEach(([n,h],i)=>{g.fillStyle=h;g.fillRect(60+160*i,y+35,160,54);g.fillStyle='#333';g.font='22px sans-serif';g.fillText(n,60+i*160,y+126)})
+ products.forEach((v,i)=>{
+  g.drawImage(v,120+320*i,y+170,200,200)
+  g.textAlign='center';g.font='24px sans-serif';g.fillText(labels[i],220+320*i,y+420)
+ })
  const a=document.createElement('a');a.href=c.toDataURL();a.download=title+'.png';a.click()
  }catch(e){btn.textContent='다시 저장하기'}finally{btn.disabled=false}
 }
+filterPink(new URLSearchParams(location.search).get('pink')==='0')
 home()
 </script></html>

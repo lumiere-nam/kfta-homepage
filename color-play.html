@@ -49,6 +49,10 @@ canvas{width:100%;display:block}
 .colors [aria-pressed=true] i{outline:2px solid #212121;outline-offset:1px}
 .options{margin:12px 0}
 @media(max-width:500px){.eight:not(.options){grid-template-columns:repeat(2,1fr)}.eight:not(.options) canvas{width:min(100%,12svh);margin:auto}.display button{padding:6px 2px;font-size:14px}.pills button{padding:7px 11px;font-size:13px}}
+.display.women{grid-template-columns:repeat(2,minmax(0,1fr));max-width:425px}.pair button{font-size:17px;padding:12px 8px 16px;border-radius:12px}
+.pair canvas{margin:0 auto 10px;max-width:28svh}
+.swap{display:block;background:#e5ebe6;color:#273f34;border-radius:8px;width:100%;padding:14px;margin:18px auto 4px}
+.pair+.swap+.link{padding:14px 0}
 </style>
 <header><div><b>KFTA</b> 한국패션테라피협회</div><button id="nav">8타입 보기 ↗</button></header>
 <main id="app" tabindex="-1"></main>
@@ -318,14 +322,14 @@ function sample(cv,c,eye){
 function profile(){
  return me.map((v,j)=>v==null?'':`<span><i style="background:${traits[j][v][1]}"></i>${j?'눈동자':'머리'} · ${traits[j][v][0]}</span>`).join('')
 }
-const files={"active": "assets/closet/active.png", "cotton0": "assets/closet/cotton0.png", "cotton1": "assets/closet/cotton1.png", "edit0": "assets/closet/edit0.png", "hat": "assets/closet/hat.png", "inner": "assets/closet/inner.png", "mensbottom": "assets/closet/mensbottom.png", "mhat": "assets/closet/mhat.png", "neck": "assets/closet/neck.png", "outer": "assets/closet/outer.png", "paris": "assets/closet/paris.png", "scarf": "assets/closet/scarf.png", "season0": "assets/closet/season0.png", "season2": "assets/closet/season2.png", "season3": "assets/closet/season3.png", "season4": "assets/closet/season4.png", "separate": "assets/closet/separate.png", "street": "assets/closet/street.png", "suit": "assets/closet/suit.png", "ties": "assets/closet/ties.png", "yogamen": "assets/closet/yogamen.png", "old0": "assets/kfta-closet.png?v=8", "old1": "assets/closet-formal.png?v=8", "old2": "assets/closet-party.png?v=8", "old3": "assets/closet-sport.png?v=8", "old4": "assets/closet-studio.png?v=8"}
+const files={"active": "assets/closet/active.png", "cotton0": "assets/closet/cotton0.png", "cotton1": "assets/closet/cotton1.png", "edit0": "assets/closet/edit0.png", "hat": "assets/closet/hat.png", "inner": "assets/closet/inner.png", "mensbottom": "assets/closet/mensbottom.png", "mhat": "assets/closet/mhat.png", "neck": "assets/closet/neck.png", "paris": "assets/closet/paris.png", "scarf": "assets/closet/scarf.png", "season0": "assets/closet/season0.png", "season2": "assets/closet/season2.png", "season3": "assets/closet/season3.png", "season4": "assets/closet/season4.png", "separate": "assets/closet/separate.png", "street": "assets/closet/street.png", "suit": "assets/closet/suit.png", "ties": "assets/closet/ties.png", "yogamen": "assets/closet/yogamen.png", "old0": "assets/kfta-closet.png?v=8", "old1": "assets/closet-formal.png?v=8", "old2": "assets/closet-party.png?v=8", "old3": "assets/closet-sport.png?v=8", "old4": "assets/closet-studio.png?v=8"}
 const app=document.querySelector('#app'),nav=document.querySelector('#nav')
 const catalogs=[
- ['inner','season0','edit0','season2','season3','season4','outer'],
- ['season0','suit','cotton0','active','yogamen','cotton1']]
-const names={inner:'레이어드',season0:'캐주얼',edit0:'정장',suit:'정장',season2:'파티복',cotton0:'파티복',season3:'스포티',active:'스포티',season4:'요가·필라테스',yogamen:'요가·필라테스',outer:'모피·가죽',cotton1:'캐시미어'}
-const pieces={inner:'셔츠 니트 리본블라우스',season0:'티셔츠 하프집업 셔츠',edit0:'벨티드재킷 블라우스 트위드재킷',season2:'원숄더 벨벳재킷 블라우스',season3:'집업 폴로니트 셔링톱',season4:'브라탑 랩톱 집업',outer:'퍼재킷 가죽재킷 무스탕',suit:'재킷 셔츠 재킷',cotton0:'면셔츠 벨벳재킷 터틀넥',active:'집업 폴로셔츠 긴팔티',yogamen:'티셔츠 탱크톱 집업',cotton1:'라운드니트 카디건 터틀넥'}
-let male=0,style='inner',me=[],step=0,answers=[],tone=0,look=0,sets=[],part='하의',screen
+ ['season0','edit0','season2','season3'],
+ ['suit','season0','active']]
+const names={season0:'캐주얼',edit0:'정장',suit:'정장',season2:'파티복',cotton0:'파티복',season3:'스포티',active:'스포티',season4:'요가·필라테스',yogamen:'요가·필라테스',cotton1:'캐시미어'}
+
+let male=0,style='season0',me=[],step=0,answers=[],tone=0,look=0,sets=[],part='하의',screen
 const cache={}
 function source(key){
  if(!cache[key]){
@@ -339,7 +343,7 @@ function pic(id){return '<canvas data-id="'+id+'"></canvas>'}
 async function render(cv){
  const [k,num,hex]=cv.dataset.id.split(':'),n=+num,img=await source(k)
  const cols=k.startsWith('old')?6:4,rows=['hat','neck','mhat'].includes(k)?1:k==='scarf'?2:3
- const w=img.width/cols,r=Math.floor(n/cols),cuts=({outer:[0,346,664,1077],street:[0,420,814,1086],ties:[0,375,724,1086]})[k]
+ const w=img.width/cols,r=Math.floor(n/cols),cuts=({street:[0,420,814,1086],ties:[0,375,724,1086]})[k]
  const y=cuts?cuts[r]:r*img.height/rows,h=cuts?cuts[r+1]-y:img.height/rows
  const scale=360/Math.max(w,h)
  cv.width=cv.height=360
@@ -379,41 +383,64 @@ function gender(i){male=i;style=catalogs[i][0];home()}
 function choose(k){style=k;home();if(names[k]==="스포티")document.querySelector(".go").scrollIntoView({block:"nearest"})}
 function sport(i){choose((male?['active','yogamen']:['season3','season4'])[i])}
 function home(){
- screen=home;step=0;answers=[];me=[]
+ screen=home;alternate=false;examples=[];step=0;answers=[];me=[]
  const sportOn=['season3','season4','active','yogamen'].includes(style)
- show(`<span class="tag">KFTA　/　COLOR CLOSET</span><h1>오늘 뭐 입지?</h1><p>스타일을 고르고, 나에게 어울리는 컬러를 선택해 보세요.</p>
+ show(`<span class="tag">KFTA　/　COLOR CLOSET</span><h1>오늘 뭐 입지?</h1><p>스타일을 고르고 나에게 어울리는 색을 찾아보세요.</p>
  ${tabs(['여성복','남성복'],male,'gender')}
- <div class="display grid">${catalogs[male].filter(k=>!['season4','yogamen'].includes(k)).map((k,i)=>`<button aria-pressed="${style===k||sportOn&&names[k]==='스포티'}" onclick="choose('${k}')">${pic(({inner:'separate:0',season3:'old3:1',edit0:'edit0:1',season2:'season2:6',cotton1:'cotton1:10'})[k]||k+':'+i%4)}${names[k]}${names[k]==='스포티'?'<em>요가 · 필라테스</em>':''}</button>`).join('')}</div>
+ <div class="display grid ${male?'men':'women'}">${catalogs[male].filter(k=>!['season4','yogamen'].includes(k)).map((k,i)=>`<button aria-pressed="${style===k||sportOn&&names[k]==='스포티'}" onclick="choose('${k}')">${pic(({season0:male?'season0:1':'separate:0',season3:'old3:1',edit0:'edit0:1',season2:'season2:6',cotton1:'cotton1:10'})[k]||k+':'+i%4)}${names[k]}${!male&&names[k]==='스포티'?'<em>요가 · 필라테스</em>':''}</button>`).join('')}</div>
  ${sportOn?tabs(['데일리 스포츠','요가·필라테스'],+['season4','yogamen'].includes(style),'sport'):''}
- <button class="go" onclick="play()">${names[style]} 코디 만들기 <span>→</span></button><small>머리카락과 눈동자 색　·　상의 3벌　·　자유 코디</small>`)
+ <button class="go" onclick="play()">${names[style]} 코디 만들기 <span>→</span></button><small>머리카락과 눈동자 색　·　옷 두 벌씩 비교　·　자유 코디</small>`)
 }
 function item(k,i,t){return k+':'+i+(t?':'+t.slice(1):'')}
 function topId(r,i){return item(style,r*4+(i>>1),types[i].colors[[1,3,4][r]][1])}
+const pairs=[
+ [[['살구색','#FFCE8E'],['하늘색','#A9D3FC']],[['크림색','#FFF0CA'],['밝은 회색','#CED7E4']]],
+ [[['밝은 베이지','#E8D7BA'],['진한 갈색','#542F26']],[['연한 초록','#9DE3C2'],['짙은 초록','#354D2E']]],
+ [[['연한 파랑','#A9D3FC'],['남색','#18294A']],[['밝은 회색','#CED7E4'],['짙은 회색','#302F3A']]],
+ [[['연한 살구색','#FFCE8E'],['선명한 주황','#FF922B']],[['연한 노랑','#FFE488'],['진한 노랑','#FFCA31']]],
+ [[['연한 분홍','#F8C7DB'],['차분한 분홍','#C58B9D']],[['하늘색','#A9D3FC'],['회색빛 파랑','#879EB5']]],
+ [[['연한 갈색','#BF9464'],['진한 갈색','#542F26']],[['부드러운 초록','#96945F'],['짙은 초록','#354D2E']]],
+ [[['선명한 빨강','#E41248'],['짙은 빨강','#86183E']],[['선명한 파랑','#214AEC'],['남색','#18294A']]]
+]
+let alternate=false,examples=[]
 function pick(i){
  if(step<2)me[step]=i
  else answers[step-2]=i
+ alternate=false
  step++;play()
+}
+function previous(){
+ alternate=false
+ if(--step<0)return home()
+ answers.length=Math.max(0,step-2)
+ play()
+}
+function suggest(){
+ examples=types.map((_,i)=>i).filter(i=>answers.every((v,j)=>v==null||v===((i>>[1,2,0][j])&1)))
+ start(examples[0])
 }
 function play(){
  screen=play
  const r=step-2
- const head=`<div class="row"><button onclick="step-- ;step<0?home():play()">← 이전</button><b class="num">${names[style]}　${Math.min(5,step+1)} / 5</b><button onclick="home()">처음으로</button></div><div class="track">${[0,1,2,3,4].map(i=>'<i class="'+(i<=step?'active':'')+'"></i>').join('')}</div>`
+ const head=`<div class="row"><button onclick="previous()">← 이전</button><b class="num">${names[style]}　${Math.min(5,step+1)} / 5</b><span></span></div><div class="track">${[0,1,2,3,4].map(i=>'<i class="'+(i<=step?'active':'')+'"></i>').join('')}</div>`
  if(step<2){
- show(head+`<h2>내 ${step?'눈동자':'머리카락'} 색은?</h2><p>옷과 함께 볼 색을 골라 주세요.</p><div class="grid traits">${traits[step].map(([name],i)=>`<button onclick="pick(${i})"><canvas></canvas>${name}</button>`).join('')}</div><button class="link" onclick="pick(null)">다른 색이거나 잘 모르겠어요</button>`)
+ show(head+`<h2>내 ${step?'눈동자':'머리카락'} 색은?</h2><p>옷과 함께 볼 색을 골라 주세요.</p><div class="grid traits">${traits[step].map(([name],i)=>`<button onclick="pick(${i})"><canvas></canvas>${name}</button>`).join('')}</div><button class="link" onclick="pick(null)">다른 색이거나 잘 모르겠어요</button>`,home,"처음으로")
  app.querySelectorAll('canvas').forEach((cv,j)=>sample(cv,traits[step][j][1],step));return
  }
- if(step===5){
- const scores=types.map((_,i)=>answers.filter(v=>v===i).length)
- const ids=types.map((_,i)=>i).filter(i=>scores[i]===Math.max(...scores))
- if(ids.length===1)return start(ids[0])
- return show(head+'<h2>어떤 색으로 코디할까요?</h2><p>'+(scores[ids[0]]?'같은 횟수로 선택한 팔레트예요.':'선택한 상의가 없어 모든 팔레트를 보여 드려요.')+'</p>'+palettes(ids))
- }
- show(head+`<span class="tag">LOOK 0${r+1}　/　${pieces[style].split(' ')[r]}</span><h2>나에게 어울리는 컬러는?</h2><div class="profile">${profile()}</div>
- <div class="grid eight">${types.map((t,i)=>`<button aria-pressed="${answers[r]===i}" onclick="pick(${i})">${pic(topId(r,i))}${t.colors[[1,3,4][r]][0]}</button>`).join('')}</div>
- <button class="link" onclick="pick(null)">어울리는 색이 없거나 잘 모르겠어요</button>`)
+ if(step===5)return suggest()
+ const warmCool=answers[0]??0, depth=answers[1]??0
+ const index=r===0?0:r===1?1+warmCool:3+warmCool+2*depth
+ const pair=r===2&&answers.includes(null)
+ ?[[['부드러운 초록','#99B6B3'],['선명한 초록','#009B79']],[['연한 분홍','#F8C7DB'],['진한 분홍','#E11C99']]][+alternate]
+ :pairs[index][+alternate]
+ show(head+`<h2>둘 중 어떤 옷을 입었을 때<br>얼굴이 더 환해 보였나요?</h2>
+ <p>평소 입어 본 옷을 떠올려 보세요.</p>
+ <div class="grid pair">${pair.map(([label,color],i)=>`<button onclick="pick(${i})">${pic(item(style,r*4+1,color))}${label}</button>`).join('')}</div>
+ <button class="swap" onclick="alternate=!alternate;play()">다른 색으로 비교하기</button>
+ <button class="link" onclick="pick(null)">둘 다 별로거나 잘 모르겠어요 · 건너뛰기</button>`,home,'처음으로')
 }
 function palettes(ids){
- return '<div class="grid">'+ids.map(i=>`<button onclick="start(${i})">${types[i].name}<div class="strip">${types[i].colors.map(c=>'<i style="background:'+c[1]+'"></i>').join('')}</div></button>`).join('')+'</div>'
+ return '<div class="grid">'+ids.map(i=>`<button onclick="examples=[];start(${i})">${types[i].name}<div class="strip">${types[i].colors.map(c=>'<i style="background:'+c[1]+'"></i>').join('')}</div></button>`).join('')+'</div>'
 }
 function gallery(){
  const prev=screen
@@ -423,14 +450,18 @@ const ids=(key,start=0,count=4)=>Array.from({length:count},(_,j)=>key+':'+(j+sta
 function options(r){
  const studio=['season4','yogamen'].includes(style),sport=studio||['active','season3'].includes(style)
  const base=({season0:0,edit0:1,season2:2,season3:3,season4:4})[style]??1
- const street=ids('street'),casual=['inner','season0'].includes(style)
+ const street=ids('street'),casual=style==='season0'
  const bottom=male?ids('mensbottom',sport?4:casual?8:0):[...casual?street:[],...ids('old'+base,6*r+2,2),...ids('old'+base,6*((r+1)%3)+2,2),...ids('old'+base,6*((r+2)%3)+2,2)]
  const o={상의:ids(style,4*r)}
+ if(male&&casual){
+ o.상의.push(...ids('cotton0',0,4))
+ o.캐시미어=ids('cotton1',0,12)
+ }
  if(!male&&sport)o.상의.push(...ids('old'+base,r*6,2))
  if(!male&&!sport){
- o.상의.push('separate:8','separate:9','separate:11','season0:0')
+ o.상의.push(...ids('inner',r*4),'separate:8','separate:9','separate:11','season0:0')
  o.니트=ids('separate',8,2).concat(ids('inner',4))
- o.겉옷=ids('separate',0,8).concat('separate:10',ids('outer',0,12))
+ o.겉옷=ids('separate',0,8).concat('separate:10')
  }
  o.하의=bottom.concat(male?ids('mensbottom',0,12):street)
  o.가방=male?ids('paris',8):casual?ids('street',4).concat(ids('paris')):ids('paris').concat(ids('street',4))
@@ -446,17 +477,18 @@ function options(r){
  return o
 }
 function start(i){
- tone=i;look=0;part=style==='inner'?'겉옷':'하의'
+ tone=i;look=0;part=!male&&style==='season0'?'겉옷':'하의'
  sets=[0,1,2].map(r=>{
- const o=options(r),s={상의:topId(r,i),하의:o.하의[style==='inner'?[2,3,0][r]:male?r:0]}
- if(style==='inner'){
- if(r===2)s.니트='separate:8';else s.겉옷='separate:'+(r?4:0)
+ const o=options(r),s={상의:topId(r,i),하의:o.하의[!male&&style==='season0'?[2,3,0][r]:male?r:0]}
+ if(!male&&style==='season0'){
+ s.겉옷='separate:'+([0,4,10][r])
  s.가방=o.가방[r];s.신발=o.신발[[2,3,0][r]]
  }
  return s
  })
  result()
 }
+function changeSport(i){style=(male?['active','yogamen']:['season3','season4'])[i];start(tone)}
 function switchLook(i){look=i;result()}
 function switchPart(i){part=Object.keys(options(look))[i];result(true);app.querySelector(".options").scrollIntoView({block:"nearest"})}
 function update(id){
@@ -468,6 +500,8 @@ function result(stay=false){
  const t=types[tone],o=options(look),s=sets[look],keys=Object.keys(o),id=s[part],base=id?.split(':').slice(0,2).join(':')
  const selected=keys.filter(k=>s[k])
  show(`<span class="tag">MY CLOSET　/　${names[style]}</span><h2>${t.name}</h2>
+ ${examples.length>1?`<small>건너뛴 질문이 있어요. 코디 예시 ${examples.indexOf(tone)+1} / ${examples.length}</small><button class="link" onclick="start(examples[(examples.indexOf(tone)+1)%examples.length])">다른 예시 보기 →</button>`:''}
+ <div class="profile">${profile()}</div>
  <p>${['크림색 하의에 밝은 상의를 매치해 보세요.','선명한 상의에는 밝은 베이지를 곁들이세요.','소라색과 밝은 회색을 가볍게 겹쳐 보세요.','부드러운 회색과 말린 장미색을 조합해 보세요.','카멜과 올리브를 겹쳐 입어 보세요.','초콜릿색 하의에 깊은 청록을 더해 보세요.','검은색 하의에 선명한 색 하나를 더해 보세요.','짙은 네이비와 와인색을 함께 입어 보세요.'][tone]}</p>
  ${tabs(['LOOK 01','LOOK 02','LOOK 03'],look,'switchLook')}
  <div class="board" style="--n:${Math.min(selected.length,selected.length>6?4:3)}">${selected.map(k=>`<button onclick="switchPart(${keys.indexOf(k)})">${pic(s[k])}${k}</button>`).join('')}</div>
@@ -477,8 +511,9 @@ function result(stay=false){
  ${id&&!['상의','하의'].includes(part)?`<button class="link" onclick="update(null)">${part} 빼기</button>`:''}
  <button class="go" onclick="save(this)">이 코디 이미지 저장 <span>↓</span></button>
  <small>색 선택을 돕는 참고용 팔레트예요. 코디는 자유롭게 바꿔 보세요.</small>
- <div class="pills">${catalogs[male].map(k=>`<button aria-pressed="${style===k}" onclick="style='${k}';start(tone)">${names[k]}</button>`).join('')}</div>
- <button class="link" onclick="home()">처음으로</button>`,gallery,'8타입 보기 ↗',stay)
+ <div class="pills">${catalogs[male].map(k=>`<button aria-pressed="${style===k||k==='active'&&style==='yogamen'||k==='season3'&&style==='season4'}" onclick="style='${k}';start(tone)">${names[k]}</button>`).join('')}</div>
+ ${['active','yogamen','season3','season4'].includes(style)?tabs(['데일리 스포츠','요가·필라테스'],+['season4','yogamen'].includes(style),'changeSport'):''}
+ ${step===5?'<button class="link" onclick="previous()">← 마지막 비교로 돌아가기</button>　':''}<button class="link" onclick="home()">처음으로</button>`,gallery,'8타입 보기 ↗',stay)
 }
 async function save(btn){
  const cvs=[...app.querySelectorAll('.board canvas')],t=types[tone],title=t.name+' · '+names[style]+' 0'+(look+1)

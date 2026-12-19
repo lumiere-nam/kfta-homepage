@@ -438,7 +438,7 @@ async function exportFit(btn){
  g.fillStyle='#252727';g.font='bold 33px sans-serif';g.fillText('KFTA    /    '+name,65,78)
  const width=1210*svg.viewBox.baseVal.width/svg.viewBox.baseVal.height
  g.drawImage(img,(1080-width)/2,100,width,1210)
- types[fitTone].colors.forEach(([,v],i)=>{g.fillStyle=v;g.fillRect(60+160*i,1340,160,40)})
+ types[fitTone].colors.forEach(([,v],i)=>{g.fillStyle=v;g.fillRect(60+160*(i%6),1340+Math.floor(i/6)*39,160,36)})
  const a=document.createElement('a');a.href=c.toDataURL();a.download=name+'-아바타.png';a.click()
  }catch(err){btn.textContent='다시 저장하기'}finally{URL.revokeObjectURL(url)}
 }
@@ -502,8 +502,8 @@ function printDoll(){
  const [a,b,c]=fit.cut,[x,y,z]=fit.hues
  sheet.innerHTML=`<header><b>한국패션테라피협회</b> ${types[fitTone].name}　/　종이인형 옷장</header>
  <div class="sheetGrid"><div>${plate(base,'0 0 320 710').replaceAll('f0x0z','printedDoll')}</div>
- <div>${design(0,a,x,0)}${design(0,a===10?11:10,(x+2)%6,1)}${design(1,b||10,y,2)}</div>
- <div>${design(2,c,z,3)}${design(2,c===9?10:9,(z+2)%6,4)}</div></div>
+ <div>${design(0,a,x,0)}${design(0,a===10?11:10,(x+2)%types[fitTone].colors.length,1)}${design(1,b||10,y,2)}</div>
+ <div>${design(2,c,z,3)}${design(2,c===9?10:9,(z+2)%types[fitTone].colors.length,4)}</div></div>
  <p>점선 날개까지 함께 오린 뒤 어깨와 허리 뒤로 접어 주세요.　·　 A4 실제 크기 인쇄</p>`
  document.body.append(sheet)
  window.addEventListener('afterprint',()=>sheet.remove(),{once:true})
@@ -517,7 +517,7 @@ function validLook(o){
  return f&&valid(o.type,8)&&valid(o.sex,2)&&valid(f.shape,6)&&valid(f.cm,206)&&f.cm>=140&&valid(f.print??0,4)&&valid(f.pose??0,poses.length)&&valid(f.makeup??0,makeupLooks.length)&&(!('baseLip' in f)||/^#[a-f0-9]{6}$/i.test(f.baseLip))
  &&[f.skin,f.hair,f.eye,f.lipColor].every(v=>typeof v==='string'&&/^#[a-f0-9]{6}$/i.test(v))
  &&Array.isArray(f.cut)&&f.cut.length===6&&f.cut.every((v,i)=>valid(v,collections[i].length))
- &&Array.isArray(f.hues)&&f.hues.length===5&&f.hues.every(v=>valid(v,6))
+ &&Array.isArray(f.hues)&&f.hues.length===5&&f.hues.every(v=>valid(v,types[o.type].colors.length))
 }
 try{outfits=JSON.parse(localStorage.getItem(looksKey)||'[]').filter(validLook).slice(0,8)}catch{}
 function storeLooks(){

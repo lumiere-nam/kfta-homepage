@@ -280,6 +280,12 @@ main:has(.paperCover){padding:0 0 12px;max-width:850px}
  .wardrobe .cosmetics svg{height:90px}
  .wardrobe .sets.variations{gap:7px}
 }
+
+.miniColors,.strip,.colors{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.colors button:first-child{grid-column:1/-1;justify-self:center;padding:6px 14px}
+.miniColors,.strip{row-gap:2px}
+.wardrobe .fcolors button{height:clamp(35px,5svh,46px)}
+@media(max-width:740px){.colors{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 <header><div><b>KFTA</b> 한국패션테라피협회</div><button id="nav">8타입 보기 ↗</button></header>
 <main id="app" tabindex="-1"></main>
@@ -313,6 +319,30 @@ const originalTypes=[
    [
     "하늘",
     "#9FDCE9"
+   ],
+   [
+    "아이보리",
+    "#FFF9E9"
+   ],
+   [
+    "샌드베이지",
+    "#E9CDA4"
+   ],
+   [
+    "밀크티",
+    "#CDA47B"
+   ],
+   [
+    "연두",
+    "#C9E88B"
+   ],
+   [
+    "라군",
+    "#54C8BD"
+   ],
+   [
+    "맑은블루",
+    "#70B6E2"
    ]
   ]
  },
@@ -343,6 +373,30 @@ const originalTypes=[
    [
     "터쿼이즈",
     "#11BEB1"
+   ],
+   [
+    "허니베이지",
+    "#F6D69F"
+   ],
+   [
+    "캐러멜",
+    "#BC7336"
+   ],
+   [
+    "마린네이비",
+    "#234975"
+   ],
+   [
+    "토마토",
+    "#E93D26"
+   ],
+   [
+    "애플그린",
+    "#57BF38"
+   ],
+   [
+    "오션블루",
+    "#008BCF"
    ]
   ]
  },
@@ -373,6 +427,30 @@ const originalTypes=[
    [
     "실버",
     "#CED7E4"
+   ],
+   [
+    "진주빛",
+    "#ECEAF4"
+   ],
+   [
+    "포그그레이",
+    "#B4BDCC"
+   ],
+   [
+    "데님블루",
+    "#7E9FC8"
+   ],
+   [
+    "라벤더",
+    "#B0B4EF"
+   ],
+   [
+    "물빛",
+    "#BBE9F1"
+   ],
+   [
+    "페리윙클",
+    "#8C9DE1"
    ]
   ]
  },
@@ -403,6 +481,30 @@ const originalTypes=[
    [
     "슬레이트",
     "#616F88"
+   ],
+   [
+    "그레이지",
+    "#C7BCC0"
+   ],
+   [
+    "코코아",
+    "#907A80"
+   ],
+   [
+    "소프트네이비",
+    "#465571"
+   ],
+   [
+    "플럼",
+    "#79566F"
+   ],
+   [
+    "안개보라",
+    "#ACA6C0"
+   ],
+   [
+    "더스티틸",
+    "#56858D"
    ]
   ]
  },
@@ -433,6 +535,30 @@ const originalTypes=[
    [
     "카키",
     "#777855"
+   ],
+   [
+    "린넨",
+    "#F4E7CF"
+   ],
+   [
+    "토프",
+    "#A98D76"
+   ],
+   [
+    "모카",
+    "#775B48"
+   ],
+   [
+    "허니골드",
+    "#C7A45D"
+   ],
+   [
+    "유칼립투스",
+    "#82977C"
+   ],
+   [
+    "페트롤",
+    "#4C7573"
    ]
   ]
  },
@@ -463,6 +589,30 @@ const originalTypes=[
    [
     "초콜릿",
     "#542F26"
+   ],
+   [
+    "버터크림",
+    "#F7E2B5"
+   ],
+   [
+    "코냑",
+    "#8B4825"
+   ],
+   [
+    "에스프레소",
+    "#35231B"
+   ],
+   [
+    "마호가니",
+    "#792D20"
+   ],
+   [
+    "머스터드",
+    "#B4881C"
+   ],
+   [
+    "다크올리브",
+    "#50531F"
    ]
   ]
  },
@@ -493,6 +643,30 @@ const originalTypes=[
    [
     "블랙",
     "#161723"
+   ],
+   [
+    "아이스블루",
+    "#D5F3FF"
+   ],
+   [
+    "스틸그레이",
+    "#76839B"
+   ],
+   [
+    "잉크네이비",
+    "#101E54"
+   ],
+   [
+    "루비",
+    "#D30029"
+   ],
+   [
+    "바이올렛",
+    "#7024EC"
+   ],
+   [
+    "일렉트릭블루",
+    "#008EFF"
    ]
   ]
  },
@@ -523,6 +697,30 @@ const originalTypes=[
    [
     "차콜",
     "#302F3A"
+   ],
+   [
+    "퓨어화이트",
+    "#FAFAFF"
+   ],
+   [
+    "건메탈",
+    "#515966"
+   ],
+   [
+    "블랙",
+    "#100F17"
+   ],
+   [
+    "가넷",
+    "#690E27"
+   ],
+   [
+    "사파이어",
+    "#153E8C"
+   ],
+   [
+    "딥에메랄드",
+    "#005444"
    ]
   ]
  }
@@ -869,21 +1067,21 @@ async function save(btn){
  const labels=products.map(v=>v.previousElementSibling.textContent+' · '+v.nextSibling.textContent)
  await Promise.all([...cvs,...products].map(render))
  const c=document.createElement('canvas'),cols=Math.min(3,cvs.length),size=960/cols,y=180+Math.ceil(cvs.length/cols)*size
- c.width=1080;c.height=y+180+(products.length?300:0)
+ c.width=1080;c.height=y+300+(products.length?300:0)
  const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height)
  g.fillStyle='#252422';g.font='bold 28px sans-serif';g.fillText('KFTA    /    한국패션테라피협회',60,60)
  g.font='bold 50px sans-serif';g.fillText(title,60,137)
  cvs.forEach((v,i)=>g.drawImage(v,70+i%cols*size,180+Math.floor(i/cols)*size,size-20,size-20))
- t.colors.forEach(([n,h],i)=>{g.fillStyle=h;g.fillRect(60+160*i,y+35,160,54);g.fillStyle='#333';g.font='22px sans-serif';g.fillText(n,60+i*160,y+126)})
+ t.colors.forEach(([n,h],i)=>{g.fillStyle=h;g.fillRect(60+160*(i%6),y+35+120*Math.floor(i/6),160,54);g.fillStyle='#333';g.font='22px sans-serif';g.fillText(n,60+(i%6)*160,y+126+120*Math.floor(i/6),155)})
  products.forEach((v,i)=>{
-  g.drawImage(v,120+320*i,y+170,200,200)
-  g.textAlign='center';g.font='24px sans-serif';g.fillText(labels[i],220+320*i,y+420)
+  g.drawImage(v,120+320*i,y+290,200,200)
+  g.textAlign='center';g.font='24px sans-serif';g.fillText(labels[i],220+320*i,y+540)
  })
  const a=document.createElement('a');a.href=c.toDataURL();a.download=title+'.png';a.click()
  }catch(e){btn.textContent='다시 저장하기'}finally{btn.disabled=false}
 }
 </script>
-<script src="assets/closet/fitting.js?v=7"></script>
+<script src="assets/closet/fitting.js?v=8"></script>
 <script>
 filterPink(new URLSearchParams(location.search).get('pink')==='0')
 home()

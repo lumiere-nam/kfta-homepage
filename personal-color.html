@@ -83,6 +83,19 @@ footer{font-size:11px;flex-wrap:wrap}progress{margin-bottom:20px}
 .answer[aria-pressed=true]{background:#edf3ef;border-color:#1e332c}
 .skip,.alternate{margin-top:9px;font-weight:500;color:#52645a;text-decoration:underline;text-underline-offset:4px}
 .skip[aria-pressed=true]{font-weight:bold}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.compare .answer{display:block;text-align:center;font-size:15px;padding:4px 4px 18px}
+.compare i{display:block;width:100%;aspect-ratio:1;background-size:400% 400%;mix-blend-mode:multiply;margin-bottom:10px}
+.swatches i{height:clamp(22px,3.28vh,34px)}
+.mood{margin-top:8px;font-size:15px}
+.advice{text-align:left;margin:24px 0;font-size:15px}
+.advice h3{margin:0 0 7px}
+.advice details{margin-top:12px}
+.advice dl{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0;background:#f6f6f2;padding:16px}
+.advice dt{color:#59675c;font-size:12px}.advice dd{margin:2px 0;font-weight:bold}
+.combo{display:flex;align-items:center;margin:16px 0;font-size:13px;gap:20px}
+.combo strong{font:600 14px sans-serif}
+.combo>div{flex:1}.combo .strip{max-width:none;margin:0 0 4px}.combo i{height:32px}.combo i:first-child{flex:2}
 </style>
 <header><div><strong>KFTA</strong> 한국패션테라피협회</div><button class="link" id="nav"></button></header>
 <main id="app" tabindex="-1" style="outline:none"></main>
@@ -101,6 +114,35 @@ const types=[
 ['겨울 브라이트','Winter Bright','시선을 모으는 또렷한 대비','코발트 셔츠에 검정 팬츠를 입어 보세요.|모임에는 작은 체리색 가방으로 색 대비를 살려 보세요.','스노우 F5F8FF|체리 E41248|푸시아 E11C99|코발트 214AEC|에메랄드 009B79|블랙 161723'],
 ['겨울 딥','Winter Deep','밤하늘을 닮은 짙은 색','아이스 블루 니트와 네이비 스커트를 입어 보세요.|와인색 가죽 가방을 더해 깊은 색감을 살려 주세요.','아이스 E0E9F3|와인 86183E|자두 532655|딥 틸 004754|미드나이트 18294A|차콜 302F3A']
 ].map(([name,en,mood,tip,s])=>({name,en,mood,tip:tip.split('|')[0],detail:tip.split('|')[1],colors:s.split('|').map(v=>[v.slice(0,-7),'#'+v.slice(-6)])}))
+const extra=[
+ ['버터 FFE9A3|연베이지 E1C8AA|연두 CDE69E|살몬 FF977E','샴페인 골드','피치 코랄','허니 브라운','쉬폰 · 얇은 코튼','피치와 크림 사이에 연베이지를 더해 색의 경계를 부드럽게 연결해 보세요.'],
+ ['아이보리 FFF8E4|수박 FF4767|애플 그린 99DE32|캐멀 BE7740','옐로 골드','맑은 코랄','캐러멜 브라운','코튼 포플린 · 새틴','코랄을 얼굴 가까이 두고 나머지는 밝은 기본색으로 정리해 보세요.'],
+ ['아이스 블루 DCECF8|수국 B5BEF3|연민트 C4F0E4|로즈 핑크 F6A7C7','밝은 실버','밀키 핑크','애쉬 베이지','시어서커 · 얇은 실크','밝기가 비슷한 하늘색과 회색을 이어 입고 가방만 흰색으로 밝혀 보세요.'],
+ ['그레이지 C4B9B9|안개 블루 A4B4C7|더스티 핑크 D8A9B4|플럼 856780','무광 실버','로즈 모브','애쉬 브라운','스웨이드 · 소프트 울','블루 그레이와 말린 장미처럼 회색 기가 섞인 두 색을 함께 써 보세요.'],
+ ['밀크티 D4B99A|테라코타 BA7051|이끼 818165|월넛 835740','앤티크 골드','살구 베이지','밀크 브라운','리넨 · 부드러운 가죽','오트밀과 카멜을 바탕으로 올리브를 더하면 자연스럽게 색이 이어져요.'],
+ ['브론즈 91602F|오베르진 592F40|다크 올리브 50512B|크림 EDDCB7','브론즈','브릭 레드','초콜릿 브라운','울 · 결이 있는 가죽','청록과 초콜릿 사이에 따뜻한 벽돌색을 소량 더해 보세요.'],
+ ['아이스 핑크 FFDAF0|바이올렛 7426DD|블루 레드 C90931|청록 00AEC0','폴리시드 실버','체리 레드','블루 블랙','광택 새틴 · 매끈한 가죽','코발트와 검정을 크게 쓰고 체리색은 작은 가방에만 담아 보세요.'],
+ ['버건디 611328|딥 블루 203A74|스틸 65758D|블랙 141823','건메탈 실버','딥 베리','다크 애쉬 브라운','벨벳 · 촘촘한 울','짙은 남색을 중심으로 얼굴 가까이에 아이스 블루를 한 겹 더해 보세요.']
+]
+types.forEach((t,i)=>{
+ const [more,metal,lip,hair,texture,guide]=extra[i]
+ t.colors.push(...more.split('|').map(c=>[c.slice(0,-7),'#'+c.slice(-6)]))
+ Object.assign(t,{metal,lip,hair,texture,guide,tone:i%4<2?'웜톤':'쿨톤'})
+})
+const combinations=[
+ [[0,7,9],[1,0,4]],[[6,9,1],[1,0,5]],[[3,5,0],[2,0,9]],[[3,0,1],[1,3,9]],
+ [[0,4,3],[6,5,7]],[[0,5,4],[4,5,1]],[[0,5,3],[3,5,1]],[[0,4,5],[4,9,1]]
+]
+function styling(i){
+ const t=types[i]
+ return `<div class="advice">
+ <h3>색을 맞추는 법</h3><p>${t.guide}</p>
+ ${combinations[i].map((ids,k)=>`<div class="combo"><strong>${k?'모임':'출근'}</strong><div><div class="strip">${ids.map(j=>`<i style="background:${t.colors[j][1]}"></i>`).join('')}</div>${ids.map(j=>t.colors[j][0]).join(' · ')}</div></div>`).join('')}
+ <details open><summary>주얼리 · 뷰티 · 소재</summary><dl>${['주얼리','립 컬러','헤어 컬러','추천 소재'].map((n,j)=>`<div><dt>${n}</dt><dd>${[t.metal,t.lip,t.hair,t.texture][j]}</dd></div>`).join('')}</dl></details>
+ <details><summary>패션 스타일링 팁</summary><p>${t.tip} ${t.detail}</p></details>
+ <details><summary>옷장에서 직접 확인하기</summary><p>자연광에서 ${t.colors[1][0]} 계열과 ${types[i^1].colors[1][0]} 계열을 번갈아 턱 아래에 대 보세요. 눈 밑 그늘이 덜 보이는 쪽을 찾아보세요.</p></details>
+ </div>`
+}
 const $=id=>document.getElementById(id), app=$('app'), viewer=$('viewer')
 let easy=true,answers=[],step=0,pair,screen=home
 function render(html,nav,fn){
@@ -119,8 +161,8 @@ function home(){
  render(`<section class="hero"><div class="copy"><div class="eyebrow">PERSONAL COLOR</div>
  <h1>퍼스널컬러 찾기</h1>
  <p>그림을 보고 평소 내 모습을 떠올려 보세요.</p>
- <button class="primary" onclick="start(true)">그림으로 시작하기 <span>9문항 &nbsp; →</span></button>
- <button class="link alternate" onclick="start(false)">거울로 두 색 직접 비교하기 ↗</button></div>${collection()}</section>`,'8타입 보기 ↗',gallery)
+ <button class="primary" onclick="start(true)">그림으로 시작하기 <span>15문항 &nbsp; →</span></button>
+ <button class="link alternate" onclick="start(false)">거울로 두 색 비교하기 · 9문항 ↗</button></div>${collection()}</section>`,'8타입 보기 ↗',gallery)
 }
 const looks=[
  ['#ffedc9','#d5b892','#ff977e','크림 블라우스 · 베이지 팬츠 · 피치 백'],
@@ -158,35 +200,48 @@ const rounds=[
  ['체리 E41248|와인 86183E','코발트 214AEC|미드나이트 18294A','푸시아 E11C99|자두 532655']
 ]
 const items='assets/kfta-color-items.png'
-// Three votes per dimension: warm/cool, light/deep, soft/clear. Null is an abstention.
+const pairedArt="assets/kfta-color-pairs.png"
+// Five votes per dimension: warm/cool, light/deep, soft/clear. Null is an abstention.
 const prompts=[
- ['더 잘 어울렸던 주얼리는?','골드','실버',0],
+ ['더 잘 어울렸던 주얼리는?','골드','실버',0,0],
  ['검은 목폴라를 입으면?','얼굴이 또렷해 보여요','얼굴이 그늘져 보여요',1],
  ['빨간 스카프를 두르면?','스카프만 눈에 띄어요','얼굴에 생기가 돌아요',0],
  ['크림색 셔츠를 입으면?','얼굴이 노랗게 보여요','얼굴빛이 편안해 보여요',1],
- ['연분홍 니트를 입으면?','얼굴이 환해 보여요','얼굴이 흐릿해 보여요',0],
+ ['잘 어울린다고 들었던 니트는?','연분홍','와인',0,1],
  ['흑백 줄무늬를 입으면?','인상이 또렷해 보여요','무늬만 눈에 띄어요',1],
  ['카멜색 코트를 입으면?','혈색이 좋아 보여요','얼굴이 칙칙해 보여요',0],
  ['짙은 남색 재킷을 입으면?','얼굴이 또렷해 보여요','색이 무겁게 느껴져요',1],
- ['선명한 핑크 립을 바르면?','입술만 도드라져요','얼굴 전체가 생기 있어요',0]
+ ['선명한 핑크 립을 바르면?','입술만 도드라져요','얼굴 전체가 생기 있어요',0],
+ ['더 잘 어울리는 빨간 셔츠는?','토마토 레드','라즈베리',0,2],
+ ['얼굴이 더 환해 보이는 목도리는?','하늘색','남색',0,4],
+ ['더 잘 어울리는 초록 티셔츠는?','차분한 세이지','선명한 초록',0,6],
+ ['입었을 때 칭찬받은 코트는?','베이지','회색',0,3],
+ ['더 잘 어울리는 재킷은?','짙은 갈색','크림색',1,5],
+ ['더 자연스럽게 어울리는 모자는?','선명한 보라','부드러운 모브',1,7]
 ]
 function start(mode){
  easy=mode;answers=[];step=0;quiz()
 }
 function simpleQuiz(){
- const [q,a,b,first]=prompts[step]
- render(`<section class="panel easy"><div class="row"><button class="link" onclick="if(step){step--;quiz()}else home()">← 이전</button><span>0${step+1} / 09</span></div>
- <progress value="${step+1}" max="9" aria-label="진행도"></progress>
- <div class="item" style="background-image:url('${items}');background-position:${step%3*50}% ${Math.floor(step/3)*50}%" aria-hidden="true"></div>
+ const [q,a,b,first,index]=prompts[step]
+ const compare=index!==undefined
+ const cards=[a,b].map((text,j)=>{
+  const pos=index*2+j
+  const pic=compare?`<i style="background-image:url('${pairedArt}');background-position:${pos%4*100/3}% ${Math.floor(pos/4)*100/3}%"></i>`:''
+  return `<button class="answer" aria-pressed="${answers[step]===(first^j)}" onclick="pick(${first^j})">${pic}${text}${compare?'':'<span>›</span>'}</button>`
+ }).join('')
+ render(`<section class="panel easy"><div class="row"><button class="link" onclick="if(step){step--;quiz()}else home()">← 이전</button><span>${String(step+1).padStart(2,'0')} / ${prompts.length}</span></div>
+ <progress value="${step+1}" max="${prompts.length}" aria-label="진행도"></progress>
+ ${compare?'':`<div class="item" style="background-image:url('${items}');background-position:${step%3*50}% ${Math.floor(step/3)*50}%" aria-hidden="true"></div>`}
  <h2>${q}</h2>
- ${[a,b].map((v,j)=>`<button class="answer" aria-pressed="${answers[step]===(first^j)}" onclick="pick(${first^j})">${v}<span>›</span></button>`).join('')}
+ <div class="${compare?'compare':''}">${cards}</div>
  <button class="link skip" aria-pressed="${answers[step]===null}" onclick="pick(null)">잘 모르겠어요</button></section>`,'8타입 보기 ↗',gallery)
 }
 function pick(v){
  answers[step]=v
  step++
  if(!easy)answers.length=step
- if(step===9)finish()
+ if(step===(easy?prompts.length:9))finish()
  else quiz()
 }
 function candidates(votes){
@@ -196,7 +251,7 @@ function candidates(votes){
  return [[0,0,0],[0,0,1],[1,0,1],[1,0,0],[0,1,0],[0,1,1],[1,1,1],[1,1,0]]
  .flatMap((bits,i)=>bits.every((v,j)=>!sums[j]||v===Number(sums[j]>0))?[i]:[])
 }
-function edit(){step=8;quiz()}
+function edit(){step=easy?prompts.length-1:8;quiz()}
 function finish(){
  screen=finish
  if(!easy)return result(2*season()+majority(6),true)
@@ -231,15 +286,16 @@ function result(i,personal,fromList=false){
  const t=types[i]
  render(`<section class="panel"><div class="eyebrow">${personal?'MY PERSONAL COLOR':'COLOR LIBRARY'} · 0${i+1}</div>
  <div class="result"><h2>${t.name}</h2>
- <em>${t.en}</em><div class="duo">${outfit(i)}
+ <em>${t.tone} · ${t.en}</em><p class="mood">${t.mood}</p><div class="duo">${outfit(i)}
  <div class="swatches">${t.colors.map(([n,c])=>`<div><i style="background:${c}"></i>${n}</div>`).join('')}</div>
- </div><b class="caption">${looks[i][3]}</b><details><summary>패션 스타일링 팁</summary><p>${t.tip} ${t.detail}</p></details></div>
+ </div><b class="caption">${looks[i][3]}</b></div>
  <div class="test"><button onclick="saveCard(${i})">결과 카드 저장 ↓</button><button onclick="gallery()">8타입 보기</button></div>
+ ${styling(i)}
  <button class="primary" onclick="home()">${personal?'다시 하기':'처음으로'} <span>→</span></button><small>${personal&&easy?'평소 경험을 바탕으로 한 스타일링 추천이에요.':'조명과 화면에 따라 달라지는 참고 결과예요.'}</small></section>`,personal?'← 응답 수정':'← 목록으로',personal?edit:fromList?finish:gallery)
 }
 async function saveCard(i){
  const t=types[i],c=document.createElement('canvas'),x=c.getContext('2d')
- c.width=1080;c.height=1350
+ c.width=1080;c.height=1530
  const label=(s,y,size,left=65,font='bold ',face='sans-serif')=>{
   x.fillStyle='#202421';x.font=font+size+'px '+face;x.fillText(s,left,y,1015-left)
  }
@@ -247,7 +303,7 @@ async function saveCard(i){
  label('KFTA',94,56,65,'bold ','Georgia')
  label('한국패션테라피협회',90,27,240)
  x.fillStyle='#c7c7c7';x.fillRect(65,134,950,2)
- label(t.name,260,78)
+ label(t.name+"  ·  "+t.tone,260,68)
  label(t.en,322,44,68,'italic ','Georgia')
  const img=new Image()
  img.src=art
@@ -255,10 +311,12 @@ async function saveCard(i){
  const [sx,sy,w,h]=bounds(i),scale=img.naturalWidth/1000
  x.drawImage(img,sx*scale,sy*scale,w*scale,h*scale,95,375,w*1.62,810)
  t.colors.forEach(([n,h],k)=>{
- const y=402+125*k
- x.fillStyle=h;x.fillRect(590,y,176,109);label(n,y+68,33,795,'')
+ const y=385+80*k
+ x.fillStyle=h;x.fillRect(590,y,176,68);label(n,y+45,31,795,'')
  })
  label(looks[i][3],1280,39,65,'')
+ label('주얼리  '+t.metal+'    /    립  '+t.lip,1370,33,65,'')
+ label('헤어  '+t.hair+'    /    소재  '+t.texture,1440,33,65,'')
  const a=document.createElement('a');a.href=c.toDataURL();a.download='KFTA-'+t.name+'.png';a.click()
 }
 home()

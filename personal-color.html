@@ -3,76 +3,78 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>나의 퍼스널컬러 | 한국패션테라피협회</title>
+<title>나의 퍼스널컬러 찾기 | 한국패션테라피협회</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;color:#233e34;background:#faf8f2;font:16px/1.65 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;letter-spacing:-.03em}
-header,main,footer{width:min(91%,1040px);margin:auto}
-header,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
-header{padding:23px 0;border-bottom:1px solid #dcdcd2;font-weight:700;font-size:14px}
-strong{font: bold 27px Georgia;letter-spacing:-.06em;margin-right:9px;vertical-align:middle}
-button{font:inherit;color:inherit;background:none;border:1px solid #c8cfc5;border-radius:14px;padding:13px 18px;cursor:pointer;font-weight:700;transition:background .2s}
-button:hover{background:#edeee6}
+body{margin:0;color:#202421;background:#fff;font:16px/1.55 'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all;letter-spacing:-.035em}
+header,main,footer{width:min(90%,1080px);margin:auto}
+header,footer,.row,.primary{display:flex;justify-content:space-between;align-items:center;gap:8px}
+header{padding:20px 0;border-bottom:1px solid #dedfdd;font-weight:700;font-size:14px}
+strong{font:bold 29px Georgia;letter-spacing:-.06em;margin-right:10px;vertical-align:middle}
+button{font:inherit;color:inherit;background:white;border:1px solid #c8ccc9;border-radius:5px;padding:13px 18px;cursor:pointer;font-weight:600}
+button:hover{background:#f5f6f5}
 button:focus-visible{outline:3px solid #b95928;outline-offset:3px}
-.link{font-size:14px;border:0;padding:10px 5px}
-.primary{background:#214639;color:white;width:100%;padding:17px 24px;display:flex;justify-content:space-between;align-items:center}
-.primary:hover{background:#326452}
-.hero{display:grid;grid-template-columns:45% 55%;align-items:center;min-height:min(74vh,780px);padding:50px 0}
-.copy{max-width:400px}
-h1,h2,h3,p{margin:0}
-h1{font-size:clamp(42px,5vw,68px);line-height:1.21;letter-spacing:-.075em;margin:18px 0 22px}
-h2{font-size:clamp(25px,4vw,36px);line-height:1.36;letter-spacing:-.06em;margin:15px 0}
-p,small,footer{color:#59685f}
-.eyebrow{font:bold 12px/1.6 Arial;letter-spacing:.16em;color:#8d4934}
-.hero p{font-size:18px;margin-bottom:30px}
+.link{font-size:14px;border:0;padding:10px 0}
+.primary{background:#1e332c;color:white;width:100%;padding:17px 22px}
+.primary:hover{background:#345446}
+.hero{display:grid;grid-template-columns:46% 54%;align-items:center;min-height:76vh;padding:50px 0}
+.collection{display:flex;align-items:end;justify-content:center;width:100%}
+.look{display:block;overflow:hidden;mix-blend-mode:multiply}
+.collection svg{width:33%;height:auto}
+.collection svg:nth-child(2){width:31%;margin:0 -1% 3%}
+.copy{max-width:425px}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(32px,4vw,47px);line-height:1.25;letter-spacing:-.075em;margin:16px 0 19px}
+h2{font-size:clamp(23px,4vw,34px);line-height:1.36;letter-spacing:-.06em;margin:15px 0}
+p,small,footer{color:#626963}
+.eyebrow{font:600 11px/1.6 Arial;letter-spacing:.24em;color:#58665f}
+.hero p{font-size:17px;margin-bottom:32px}
 small{display:block;font-size:13px;margin-top:12px}
-footer{border-top:1px solid #dcdcd2;padding:19px 0 30px;font-size:12px}
-svg{width:100%;display:block}
-.panel{max-width:620px;margin:36px auto 54px;text-align:center}
-progress{width:100%;height:6px;border:0;accent-color:#345944;display:block;margin:9px 0 30px;border-radius:5px;overflow:hidden}
+footer{border-top:1px solid #dedfdd;padding:18px 0 26px;font-size:12px}
+.panel{max-width:610px;margin:32px auto 45px;text-align:center}
+progress{width:100%;height:3px;border:0;accent-color:#345944;display:block;margin:9px 0 30px;overflow:hidden}
 progress::-webkit-progress-bar{background:#e5e6de}
 progress::-webkit-progress-value{background:#345944}
 .pair,.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0 15px}
-.choice{background:white;padding:6px;border:2px solid transparent;box-shadow:0 3px 14px #3628120c}
-.choice[aria-pressed=true]{border-color:#214639}
-.chip{display:block;border-radius:9px;height:clamp(120px,22vh,205px);margin-bottom:8px}
+.choice{padding:0;border:0;overflow:hidden}
+.choice[aria-pressed=true]{outline:2px solid #214639;outline-offset:3px}
+.chip{display:block;height:clamp(175px,34vh,350px);margin-bottom:8px}
 .choice b{display:block;padding-bottom:6px}
 .test{display:flex;gap:10px;margin:14px 0}
-.test button{flex:1;font-size:14px;padding:10px 3px}
-dialog{width:min(94%,600px);padding:0;border:0;border-radius:20px;color:inherit}
+.test button{flex:1;font-size:14px;padding:12px 2px}
+dialog{width:min(94%,600px);padding:0;border:0;border-radius:8px;color:inherit}
 dialog::backdrop{background:#19291fe0}
-#field{height:48vh;display:grid;place-items:center}
+#field{height:48vh}
 .pad{padding:16px}
-.strip{display:flex;overflow:hidden;border-radius:8px;margin:12px 0}
-.strip i{flex:1;height:62px}
-.grid button{background:#fff;border:1px solid #e8e6dc;text-align:left;padding:14px}
+.strip{display:flex;margin:10px auto 0;max-width:185px}
+.strip i{flex:1;height:18px}
+.grid button{border:1px solid #e7e7e7;padding:14px}
 .grid button:hover{border-color:#214639}
-.grid small{margin:0;font:italic 15px Georgia}
-.result{background:#fff;border-radius:20px;padding:24px;margin:14px 0;text-align:left}
-.result h2{margin:6px 0}
-.swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:13px 8px;font-size:13px;text-align:center;margin:18px 0}
-.swatches i{display:block;height:76px;border-radius:8px;margin-bottom:4px}
-.note{padding:17px;background:#eeefe6;border-radius:12px;text-align:left;font-size:15px}
-.note b{display:block;margin-bottom:5px}
+.grid svg{width:100%;height:260px;margin:0 auto 12px}
+.result{max-width:480px;margin:12px auto}
+.result h2{margin:0}
+em{font:italic 19px Georgia;color:#55665e}
+.duo{display:flex;align-items:center;justify-content:space-evenly;margin:16px 0}
+.duo svg{width:53%;height:clamp(260px,40vh,410px)}
+.swatches{width:39%;font-size:14px;text-align:left}
+.swatches div{display:flex;align-items:center;gap:12px;margin:5px 0}
+.swatches i{width:44%;height:clamp(36px,5.4vh,56px)}
+.caption{display:block;font-size:clamp(12px,3.6vw,16px);margin:10px 0 16px}
+details{text-align:left;font-size:14px;border-top:1px solid #ddd}
+summary{cursor:pointer;font-weight:bold;padding:12px 0;list-style:none}
+summary:after{content:'＋';float:right}details[open] summary:after{content:'−'}
+.panel:has(.result){max-width:480px}
 @media(max-width:760px){
-header{padding:12px 0;font-size:12px}strong{font-size:22px;margin-right:5px}.link{font-size:13px}
-.hero{display:flex;flex-direction:column-reverse;text-align:center;padding:12px 0 28px;min-height:0}
-svg{max-height:32vh;margin:0 auto 10px}
-h1{font-size:clamp(34px,9vw,44px);margin:10px 0 14px}.hero p{font-size:15px;margin-bottom:20px}
-.copy{width:100%}.panel{margin:16px auto 30px}.panel p{font-size:15px}
-.grid,.pair{gap:9px}.grid button{padding:10px;font-size:15px}.result{padding:16px}
+header{padding:10px 0;font-size:12px}strong{font-size:22px;margin-right:5px}.link{font-size:13px}
+.hero{display:flex;flex-direction:column-reverse;text-align:center;padding:26px 0 32px;min-height:calc(100svh - 132px);justify-content:center}
+.collection{width:min(100%,60vh);margin-bottom:26px}
+h1{font-size:clamp(26px,7.8vw,39px);margin:8px 0 12px}.hero p{font-size:15px;margin-bottom:20px}
+.copy{width:100%}.panel{margin:18px auto 28px}.panel p{font-size:15px}
+.grid,.pair{gap:10px}.grid button{padding:10px;font-size:15px}.grid svg{height:205px}
 footer{font-size:11px;flex-wrap:wrap}progress{margin-bottom:20px}
+.swatches{font-size:12px}.swatches div{gap:7px}.swatches i{width:40%}
 }
-@media(print){header,footer,button,.test,.primary{display:none}*{print-color-adjust:exact}}
-.result{text-align:center;margin:8px 0}.result h2{margin:0 0 14px}
-.caption{display:block;font-size:clamp(12px,3.6vw,17px);margin-top:10px}
-.swatches{grid-template-columns:repeat(6,1fr);gap:3px;font-size:clamp(10px,2.65vw,13px);letter-spacing:-.06em}
-.swatches i{height:clamp(45px,8vh,85px);border-radius:4px}
-.chip{height:clamp(175px,34vh,350px)}
-.strip i{height:26px}.strip{margin:8px 0 0}
-.grid svg{margin:0 0 8px;max-height:none}
-details{text-align:left;font-size:14px}summary{cursor:pointer;font-weight:bold;padding:6px 0}
-@media(max-width:760px){.result svg{max-height:none;margin:0}.result{padding:12px}.grid button{padding:7px}}
+@media print{header,footer,.test,.primary{display:none}*{print-color-adjust:exact}}
 </style>
 <header><div><strong>KFTA</strong> 한국패션테라피협회</div><button class="link" id="nav"></button></header>
 <main id="app" tabindex="-1" style="outline:none"></main>
@@ -100,24 +102,17 @@ function render(html,nav,fn){
  app.focus({preventScroll:true})
  window.scrollTo(0,0)
 }
-function fan(){
- return `<svg viewBox="0 0 560 440" aria-hidden="true">
- <defs><filter id="shade" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="2" dy="6" stdDeviation="5" flood-color="#533622" flood-opacity=".2"/></filter></defs>
- <circle cx="280" cy="220" r="208" fill="#efeade"/>
- ${[5,4,1,0,2,3,6,7].map((n,i)=>`<g transform="rotate(${i*18-63} 280 328)" filter="url(#shade)">
- <rect x="238" y="46" width="84" height="324" rx="8" fill="#fffefa"/>
- ${[4,3,2,1,0].map((k,j)=>`<rect x="243" y="${52+49*j}" width="74" height="48" fill="${types[n].colors[k][1]}"/>`).join('')}
- <text x="280" y="311" text-anchor="middle" font-family="Georgia" font-size="10" fill="#354a3e">K F T A</text></g>`).join('')}
- <circle cx="280" cy="328" r="11" fill="#b99a5d" stroke="#f1d8a3" stroke-width="4"/><circle cx="280" cy="328" r="4" fill="#776746"/>
- </svg>`
+const art='assets/kfta-color-looks.png'
+function collection(){
+ return '<div class="collection">'+[1,6,3].map(outfit).join('')+'</div>'
 }
 function home(){
  screen=home
- render(`<section class="hero"><div class="copy"><div class="eyebrow">PERSONAL COLOR · 8 TYPES</div>
- <h1>나를 비추는<br>퍼스널컬러 찾기</h1>
+ render(`<section class="hero"><div class="copy"><div class="eyebrow">PERSONAL COLOR</div>
+ <h1>나의 퍼스널컬러 찾기</h1>
  <p>거울 앞에서 두 색을 비교해 보세요.</p>
- <button class="primary" onclick="answers=[];step=0;quiz()">자가진단 시작하기 <span>9문항 &nbsp; →</span></button>
- <small>사진 촬영 없이 바로 시작</small></div>${fan()}</section>`,'8타입 보기 ↗',gallery)
+ <button class="primary" onclick="answers=[];step=0;quiz()">시작하기 <span>9문항 &nbsp; →</span></button>
+ </div>${collection()}</section>`,'8타입 보기 ↗',gallery)
 }
 const looks=[
  ['#ffedc9','#d5b892','#ff977e','크림 블라우스 · 베이지 팬츠 · 피치 백'],
@@ -129,33 +124,14 @@ const looks=[
  ['#214aec','#171927','#e41248','코발트 셔츠 · 블랙 팬츠 · 체리 백'],
  ['#e0e9f3','#18294a','#86183e','아이스 니트 · 네이비 스커트 · 와인 백']
 ]
+// Editorial sheet: normalized crop boundaries including the skirts at column edges.
+function bounds(i){
+ const edges=[0,245,500,741,1000], k=i%4
+ return [edges[k],i<4?0:500,edges[k+1]-edges[k],500]
+}
 function outfit(i){
- const [top,bottom,bag,desc]=looks[i],shirt=i%2===0
- const metal=[0,1,4,5].includes(i)?'#cc9742':'#96a3b2'
- const lower=shirt?'M219 26H303Q313 56 312 89L319 220L269 221L261 92L253 221L203 220L210 89Q210 58 219 26Z':'M219 26H303Q307 72 338 209Q262 231 184 209Q209 93 219 26Z'
- const upper='M73 36L94 26Q111 40 129 26L151 36Q161 39 165 56L189 163L165 170L144 91L149 190Q110 199 74 190L78 91L58 170L34 163L58 56Q62 40 73 36Z'
- return `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="248" viewBox="0 0 480 248" role="img" aria-label="${desc}" style="width:100%;height:auto">
- <defs>
- <linearGradient id="fold${i}"><stop stop-opacity=".13"/><stop offset=".14" stop-color="white" stop-opacity=".13"/><stop offset=".26" stop-opacity=".09"/><stop offset=".44" stop-color="white" stop-opacity=".12"/><stop offset=".53" stop-opacity=".12"/><stop offset=".68" stop-color="white" stop-opacity=".12"/><stop offset=".82" stop-opacity=".07"/><stop offset=".92" stop-color="white" stop-opacity=".1"/><stop offset="1" stop-opacity=".14"/></linearGradient>
- <filter id="shadow${i}" x="-30%" width="160%" y="-30%" height="180%"><feDropShadow dx="2" dy="5" stdDeviation="4" flood-color="#392c1b" flood-opacity=".18"/></filter>
- </defs>
- <rect width="480" height="248" rx="14" fill="#f6f3ed"/>
- <g filter="url(#shadow${i})" stroke="#282423" stroke-opacity=".22" stroke-linejoin="round">
- <path fill="${bottom}" d="${lower}"/><path fill="url(#fold${i})" d="${lower}"/>
- <path d="M217 36H305M261 36V69Q270 68 270 56V36M214 60L232 37M308 60L290 37" fill="none"/>
- <path d="${shirt?'M238 70L229 219M284 70L294 219':'M237 42L216 216M284 42L306 216M261 77V217'}" fill="none" stroke="white" stroke-opacity=".28"/>
- <circle cx="261" cy="31" r="2.6" fill="${metal}"/>
- <path fill="${top}" d="${upper}"/><path fill="url(#fold${i})" d="${upper}"/>
- <path d="M72 37Q82 59 78 91M151 37Q141 59 144 91M37 151L60 158M163 158L186 151M75 181Q111 189 148 181" fill="none"/>
- ${shirt?`<path d="M109 43V193H115V43M94 26L88 40L98 62L112 43L125 62L135 40L129 26Q112 39 94 26L112 43L129 26" fill="${top}"/>${Array.from({length:7},(_,k)=>`<circle cx="112" cy="${54+k*20}" r="2" fill="#fffdf3"/>`).join('')}`:`<path d="M92 26Q112 68 131 26L129 20Q112 35 94 20Z" fill="${top}"/><path d="M88 34Q112 82 135 34" fill="none" stroke="${metal}" stroke-opacity="1" stroke-width="1.6"/><circle cx="112" cy="59" r="3" fill="${metal}"/>`}
- <path d="M375 144C375 92 425 92 425 144" fill="none" stroke="${bag}" stroke-opacity="1" stroke-width="6"/>
- <path fill="${bag}" d="M358 137H442L452 206Q400 213 348 206Z"/>
- <path fill="url(#fold${i})" d="M358 137H442L452 206Q400 213 348 206Z"/>
- <path fill="${bag}" d="M358 137H442L437 167L400 177L363 167Z"/>
- <rect x="393" y="167" width="14" height="11" rx="2" fill="${metal}"/>
- <g stroke="${metal}" stroke-opacity="1" stroke-width="4" fill="none">
- <ellipse cx="382" cy="63" rx="10" ry="14"/><ellipse cx="419" cy="63" rx="10" ry="14"/></g>
- <g fill="#fffdf4"><circle cx="382" cy="48" r="5"/><circle cx="419" cy="48" r="5"/></g></g></svg>`
+ const [left,top,w,h]=bounds(i)
+ return `<svg class="look" viewBox="${left} ${top} ${w} ${h}" role="img" aria-label="${looks[i][3]}"><defs><clipPath id="look${i}"><rect x="${left}" y="${top}" width="${w}" height="${h}"/></clipPath></defs><image clip-path="url(#look${i})" href="${art}" width="1000" height="1000"/></svg>`
 }
 function gallery(){
  render(`<section class="panel"><div class="eyebrow">COLOR LIBRARY</div><h2>8가지 컬러 팔레트</h2><p>눌러서 스타일링 보기</p>
@@ -201,28 +177,34 @@ function result(i,personal){
  const t=types[i]
  render(`<section class="panel"><div class="eyebrow">${personal?'MY PERSONAL COLOR':'COLOR LIBRARY'} · 0${i+1}</div>
  <div class="result"><h2>${t.name}</h2>
- ${outfit(i)}<b class="caption">${looks[i][3]}</b>
+ <em>${t.en}</em><div class="duo">${outfit(i)}
  <div class="swatches">${t.colors.map(([n,c])=>`<div><i style="background:${c}"></i>${n}</div>`).join('')}</div>
- <details><summary>패션 스타일링 팁</summary><p>${t.tip} ${t.detail}</p></details></div>
+ </div><b class="caption">${looks[i][3]}</b><details><summary>패션 스타일링 팁</summary><p>${t.tip} ${t.detail}</p></details></div>
  <div class="test"><button onclick="saveCard(${i})">결과 카드 저장 ↓</button><button onclick="gallery()">8타입 보기</button></div>
  <button class="primary" onclick="home()">${personal?'다시 하기':'처음으로'} <span>→</span></button><small>조명과 화면에 따라 달라지는 참고 결과예요.</small></section>`,personal?'← 응답 수정':'← 목록으로',personal?()=>{step=8;quiz()}:gallery)
 }
 async function saveCard(i){
  const t=types[i],c=document.createElement('canvas'),x=c.getContext('2d')
  c.width=1080;c.height=1350
- const label=(s,y,size,left=75)=>{x.fillStyle='#214639';x.font='bold '+size+'px sans-serif';x.fillText(s,left,y,930)}
- x.fillStyle='#faf8f2';x.fillRect(0,0,1080,1350)
- label('KFTA   한국패션테라피협회',110,36)
- label(t.name,245,88)
+ const label=(s,y,size,left=65,font='bold ',face='sans-serif')=>{
+  x.fillStyle='#202421';x.font=font+size+'px '+face;x.fillText(s,left,y,1015-left)
+ }
+ x.fillStyle='#fff';x.fillRect(0,0,1080,1350)
+ label('KFTA',94,56,65,'bold ','Georgia')
+ label('한국패션테라피협회',90,27,240)
+ x.fillStyle='#c7c7c7';x.fillRect(65,134,950,2)
+ label(t.name,260,78)
+ label(t.en,322,44,68,'italic ','Georgia')
  const img=new Image()
- img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(outfit(i).replace('width="480" height="248"','width="1920" height="992"'))
+ img.src=art
  await img.decode()
- x.drawImage(img,60,300,960,496)
- label(looks[i][3],865,39)
+ const [sx,sy,w,h]=bounds(i),scale=img.naturalWidth/1000
+ x.drawImage(img,sx*scale,sy*scale,w*scale,h*scale,95,375,w*1.62,810)
  t.colors.forEach(([n,h],k)=>{
- const l=75+155*k
- x.fillStyle=h;x.fillRect(l,960,150,190);label(n,1200,25,l)
+ const y=402+125*k
+ x.fillStyle=h;x.fillRect(590,y,176,109);label(n,y+68,33,795,'')
  })
+ label(looks[i][3],1280,39,65,'')
  const a=document.createElement('a');a.href=c.toDataURL();a.download='KFTA-'+t.name+'.png';a.click()
 }
 home()

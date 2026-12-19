@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>컬러 트랙 | 한국패션테라피협회</title>
+<title>컬러 클로젯 | 한국패션테라피협회</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f5f2;color:#1d1d22;font:16px/1.55 'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;letter-spacing:-.035em;word-break:keep-all}
 header,main,footer{width:min(90%,900px);margin:auto}header,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -18,9 +18,6 @@ p{font-size:15px;color:#535259;margin:10px auto}
 .go:hover{background:#503bbf}
 small{display:block;color:#646268;margin:14px auto 0;font-size:13px}
 canvas{width:100%;display:block}
-.vinyl{width:min(92%,440px);margin:0 auto 32px;position:relative}
-.vinyl canvas{width:77%;position:relative;box-shadow:0 13px 22px #20162b24}
-.disc{width:74%;aspect-ratio:1;position:absolute;right:0;top:2%;background:repeating-radial-gradient(circle,#0000 0px 2px,#fff1 3px 4px),conic-gradient(#111,#444550,#121212,#262633,#111,#444550,#111,#303039,#111);border-radius:50%;box-shadow:0 8px 20px #0002}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0 10px}
 .grid button{border:1px solid #d9d8d4;border-radius:6px;background:white;padding:7px 7px 12px;overflow:hidden}
 .grid button:hover,.grid button[aria-pressed=true]{outline:2px solid #5845ce;outline-offset:1px}
@@ -32,13 +29,30 @@ canvas{width:100%;display:block}
 .tips{padding:16px 0;margin:auto;max-width:425px}
 .tips p{color:#222}.swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px;font-size:13px}
 .swatches i{display:block;height:42px;margin-bottom:4px}
-@media(max-width:500px){main{padding:24px 0}header{padding:10px 0;font-size:12px}header b{font-size:21px}.grid{gap:10px}.traits button{font-size:13px;padding:5px 3px 10px}.vinyl{margin:6px auto 26px}footer{font-size:11px}.grid button{font-size:14px}}
-@media(prefers-reduced-motion:no-preference){main>*{animation:fade .26s ease-out}.disc{animation:spin 12s linear infinite}}
-@keyframes spin{to{transform:rotate(360deg)}}@keyframes fade{from{opacity:.35;transform:translateY(4px)}}
+@media(max-width:500px){main{padding:24px 0}header{padding:10px 0;font-size:12px}header b{font-size:21px}.grid{gap:10px}.traits button{font-size:13px;padding:5px 3px 10px}footer{font-size:11px}.grid button{font-size:14px}}
+@media(prefers-reduced-motion:no-preference){main>*{animation:fade .26s ease-out}}
+@keyframes fade{from{opacity:.35;transform:translateY(4px)}}
+.garment{display:block;aspect-ratio:1;background:var(--sheet) no-repeat;background-size:600% 300%;mix-blend-mode:multiply}
+.display,.flat{position:relative;width:100%;aspect-ratio:1.47;margin:14px auto}
+.display i,.flat i{position:absolute}
+.display i:nth-child(1){width:53%;left:0;top:6%;transform:rotate(-7deg)}
+.display i:nth-child(2){width:62%;right:-3%;top:2%;transform:rotate(5deg)}
+.display i:nth-child(3){width:21%;top:0;right:0}
+.display i:nth-child(4){width:31%;bottom:-5%;left:25%;transform:rotate(-8deg)}
+.pick i{margin:8px 0 14px}
+.rack,.tabs,.profile{display:flex;justify-content:center;align-items:center;gap:12px;margin:17px auto}
+.profile span{font-size:13px;color:#454448}.profile i{display:inline-block;vertical-align:middle;margin-right:5px;width:15px;height:15px;border-radius:50%}
+.rack div{width:24%;aspect-ratio:1;display:grid;place-items:center;font-size:13px;color:#63636a;border:1px dashed #bbb;border-radius:6px}
+.rack i{width:86%}.rack .now{border:2px solid #5648b0;color:#5648b0}
+.tabs button{padding:8px 22px;border-bottom:2px solid transparent;color:#767579}
+.tabs button[aria-pressed=true]{border-color:#222;color:#141414}
+.outfit{background:white;border-radius:8px;padding:16px 12px;font-size:14px;max-width:425px;margin:auto}
+.flat{aspect-ratio:1.25}.flat i:first-child{width:48%;left:0;top:0}.flat i:nth-child(2){width:59%;right:0;top:5%}.flat i:last-child{width:29%;bottom:0;left:10%}
+.outfit .profile{margin-bottom:0}.strip i{height:45px}
 </style>
-<header><div><b>KFTA</b> 한국패션테라피협회</div><button id="nav">앨범 둘러보기 ↗</button></header>
+<header><div><b>KFTA</b> 한국패션테라피협회</div><button id="nav">8타입 보기 ↗</button></header>
 <main id="app" tabindex="-1"></main>
-<footer><span>COLOR TRACK　/　KFTA</span><span>사진·이름 없이 참여</span></footer>
+<footer><span>COLOR CLOSET　/　KFTA</span><span>사진·이름 없이 참여</span></footer>
 <script>
 const types=[
  {
@@ -287,76 +301,29 @@ const traits=[
  [['검정','#27212b'],['짙은 갈색','#533629'],['갈색','#865532'],['밝은 갈색','#b48443'],['초록 계열','#629974'],['파랑·회색','#6494b3']]
 ]
 
-const names=['Daybreak','Vitamin','Blue Hour','Slow Fade','Analog','Low Tide','High Voltage','Midnight']
 const tips=['크림 셔츠에 피치색 가방으로 가볍게.','코랄 티셔츠에 밝은 데님, 터쿼이즈 키링 하나.','소라색 셔츠와 연회색 팬츠로 맑고 시원하게.','말린 장미색 니트에 블루 그레이 데님을 더해요.','오트밀 맨투맨과 올리브 팬츠를 매치해요.','짙은 청록색 니트에 브라운 재킷을 걸쳐요.','검은 재킷에 코발트 블루로 강한 대비를 줘요.','짙은 네이비에 와인색 가방으로 포인트를 줘요.']
-const music=['어쿠스틱 팝','댄스 팝','드림 팝','로파이','인디 포크','소울','일렉트로닉','재즈']
-const rounds=[
- ['공연 포스터의 메인 컬러는?','오렌지','#ef773b','라즈베리','#d62a68',0],
- ['이어폰 케이스를 고른다면?','딥 네이비','#24355a','스카이 블루','#a0d4f1',1],
- ['야외 페스티벌의 초록은?','세이지','#93aa93','일렉트릭 그린','#52d33d',0],
- ['헤드폰에 포인트를 준다면?','실버','#b0c1d0','골드','#dca442',1],
- ['오늘 입을 니트의 색은?','밝은 회색','#d5d5d5','짙은 회색','#454545',0],
- ['무대 조명으로 쓸 보라는?','바이올렛','#8945ee','모브','#a896ae',1],
- ['사진에 입힐 필터는?','피치','#ffb580','로즈','#e897bc',0],
- ['레코드숍의 벽 색을 고른다면?','에스프레소','#59392d','크림','#ffe7b9',1],
- ['마지막 트랙의 바다는?','안개빛 바다','#7196a5','선명한 바다','#00bfdb',0]
+const asset='assets/kfta-closet.png'
+const photo=new Image()
+photo.src=asset
+const sets=['친구와 카페 가는 날','편하게 산책하는 날','전시 보러 가는 날']
+const steps=[
+ ['어떤 티셔츠를 입을까요?','피치','로즈'],
+ ['티셔츠에 맞출 데님은?','연청','진청'],
+ ['마지막으로 가방을 골라요','세이지','에메랄드'],
+ ['오늘의 맨투맨은?','베이지','쿨 그레이'],
+ ['함께 입을 바지는?','라이트 그레이','차콜'],
+ ['어떤 모자를 쓸까요?','퍼플','모브'],
+ ['어떤 셔츠를 입을까요?','아이보리','소라'],
+ ['셔츠에 어울리는 팬츠는?','브라운','샌드 베이지'],
+ ['마지막으로 신발을 골라요','블루 그레이','코발트']
 ]
+const flip=[0,0,0,0,0,1,0,1,0]
 const app=document.getElementById('app'),nav=document.getElementById('nav')
-let me,answers,step,screen
-const tee=(i)=>types[i].colors.map(c=>c[1])
-function paint(canvas,colors,i,title='',sub='',personal=false){
- const size=canvas.width,ctx=canvas.getContext('2d')
- canvas.height=size;ctx.scale(size/600,size/600)
- let seed=7321+i
- const rand=()=>((seed=seed*16807%2147483647)/2147483647)
- const rect=(c,x,y,w,h)=>{ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
- function circle(c,x,y,r){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=c;ctx.fill()}
- function grad(a,b,top=0,bot=600){let g=ctx.createLinearGradient(0,top,0,bot);g.addColorStop(0,a);g.addColorStop(1,b);return g}
- const [a,b,c,d,e,f]=colors
- rect(grad(d,a,0,410),0,0,600,600)
- if(i%4===0||i%4===2){
-  circle(grad(a,b,125,406),i%4?200:375,268,141)
-  for(let l=0;l<3;l++){
-   ctx.beginPath();ctx.moveTo(0,600)
-   for(let x=0;x<=600;x+=2){
-    let y=326+l*65+Math.sin(x/94+l*1.7)*53+Math.cos(x/45+i+l)*13+rand()*4
-    ctx.lineTo(x,y)
-   }
-   ctx.lineTo(600,600);ctx.fillStyle=grad([e,c,f][l],l===2?'#201c34':b,270,620);ctx.fill()
-  }
-  if(i%4===2){
-   rect(grad(e,f,410,600),0,410,600,190)
-   for(let j=0;j<650;j++)rect('#ffffff59',rand()*600,410+rand()*190,rand()*45,rand()*2)
-  }
- }else if(i%4===1){
-  for(let j=0;j<10;j++){
-   ctx.save();ctx.translate(285,310);ctx.rotate(j*.48+i);ctx.fillStyle=grad([b,c,d,e,f][j%5],a,-225,205)
-   ctx.beginPath();ctx.ellipse(125,0,222,72,0,0,Math.PI*2);ctx.fill();ctx.restore()
-  }
-  circle(f,285,310,67);circle(a,285,310,17)
- }else{
-  circle(a,430,225,95)
-  for(let j=0;j<3;j++){
-   for(let x=-5;x<600;){
-    let w=24+rand()*85,y=195+j*108+rand()*158
-    rect(grad([c,e,f][j],'#1b1b34',y,610),x,y,w,610-y)
-    for(let r=y+12;r<600;r+=13)for(let u=x+6;u<x+w-7;u+=10)if(rand()>.7)rect('#fff2bcad',u,r,4,5)
-    x+=w+1
-   }
-  }
- }
- const data=ctx.getImageData(0,0,size,size)
- for(let j=0;j<data.data.length;j+=4){let v=(rand()-.5)*29;for(let k=0;k<3;k++)data.data[j+k]+=v}
- ctx.putImageData(data,0,0)
- if(!title)return
- rect(grad('#100c319e','#100c3100',0,255),0,0,600,255)
- rect(grad('#0f0b2000','#100d2dc9',430,600),0,430,600,170)
- ctx.fillStyle='white';ctx.font='bold 16px Arial';ctx.fillText('KFTA    /    COLOR TRACK',31,44)
- ctx.font='italic 72px Georgia';ctx.fillText(title,27,126,540)
- ctx.font='bold 21px sans-serif';ctx.fillText(sub,31,549,430)
- ctx.font='15px sans-serif';ctx.fillText('한국패션테라피협회',31,576)
- if(personal)me.forEach((v,j)=>{if(v!==null){circle('#fff',489+57*j,538,25);circle(traits[j][v][1],489+57*j,538,22);circle('#222',489+57*j,538,6)}})
+let me,answers,step,screen,editing=null,selectedSet=0
+function garment(n){
+ return `<i class="garment" style="background-image:var(--sheet);background-position:${n%6*20}% ${Math.floor(n/6)*50}%" role="img" aria-label="${steps[Math.floor(n/2)][1+n%2]}"></i>`
 }
+document.documentElement.style.setProperty('--sheet',`url("${asset}")`)
 function sample(cv,c,eye){
  const g=cv.getContext('2d');cv.height=200;cv.width=200
  if(eye){
@@ -370,100 +337,109 @@ function sample(cv,c,eye){
  let r=g.createLinearGradient(0,0,30,200);['#0004','#fff3','#fff0','#0005','#fff1'].forEach((v,i)=>r.addColorStop(i/4,v));g.fillStyle=r;g.fillRect(0,0,200,200)
  }
 }
-function show(html,fn=gallery,label='앨범 둘러보기 ↗'){
+
+const bits=[[0,0,0],[0,0,1],[1,0,1],[1,0,0],[0,1,0],[0,1,1],[1,1,1],[1,1,0]]
+function matches(){
+ const score=[0,0,0]
+ answers.forEach((v,i)=>{if(v!=null)score[i%3]+=(flip[i]^v)?1:-1})
+ return bits
+ .flatMap((bits,i)=>bits.every((v,j)=>!score[j]||v===Number(score[j]>0))?[i]:[])
+}
+
+
+function show(html,fn=gallery,label='8타입 보기 ↗'){
  app.innerHTML=html;nav.textContent=label;nav.onclick=fn
  app.focus({preventScroll:true});window.scrollTo(0,0)
 }
 function home(){
- me=[null,null];answers=[];step=0;screen=home
- show(`<div class="vinyl"><div class="disc"></div><canvas width="820"></canvas></div>
- <span class="tag">COLOR TRACK　/　01 — 08</span>
- <h1>내 취향이 앨범이 된다면?</h1>
- <p>색을 고르고 나만의 앨범 커버를 완성해 보세요.</p>
- <button class="go" onclick="play()">내 앨범 만들기 <span>→</span></button>
- <small>나의 색 2개　·　취향 선택 9번　·　커버 저장</small>`)
- paint(app.querySelector('canvas'),['#ffdeae','#ff552d','#ff7043','#6251bd','#db506e','#423298'],0,'Color Track','THE COLOR COLLECTION   /   VOL. 01')
+ me=[null,null];answers=[];step=0;editing=null;selectedSet=0;screen=home
+ show(`<span class="tag">KFTA　/　COLOR CLOSET</span>
+ <h1>오늘 뭐 입지?</h1><p>옷을 골라 세 가지 코디를 완성해 보세요.</p>
+ <div class="display">${[13,3,10,17].map(garment).join('')}</div>
+ <button class="go" onclick="play()">내 코디 만들기 <span>→</span></button>
+ <small>머리카락과 눈동자 색　·　옷과 소품 9번 선택</small>`)
 }
-function back(){if(step===0)return home();step--;play()}
+function back(){if(editing!==null&&step===editing*3+2){editing=null;step=11;return finish()}if(step===0)return home();step--;play()}
 function pick(v){
  if(step<2)me[step]=v
  else answers[step-2]=v
  step++
- if(step===11)finish()
+ if(editing!==null&&step===editing*3+5){editing=null;step=11} if(step===11)finish()
  else play()
+}
+function profile(){
+ return me.map((v,j)=>v==null?'':`<span><i style="background:${traits[j][v][1]}"></i>${j?'눈동자':'머리'} · ${traits[j][v][0]}</span>`).join('')
 }
 function play(){
  screen=play
- const k=step-2,trait=k<0
- const top=`<div class="row"><button onclick="back()">← 이전</button><b class="num">${trait?'PROFILE':'TRACK'}　${trait?step+1:k+1} / ${trait?2:9}</b><button onclick="home()">처음으로</button></div>
- <div class="track">${Array.from({length:trait?2:9},(_,j)=>{
- const c=trait?traits[j][me[j]]?.[1]:rounds[j][answers[j]===0?2:answers[j]===1?4:99]
- return `<i class="${j===(trait?step:k)?'active':''}" style="background:${c||''}"></i>`
- }).join('')}</div>`
+ const k=step-2,trait=k<0,set=Math.floor(k/3)
+ const top=`<div class="row"><button onclick="back()">← 이전</button><b class="num">${trait?'PROFILE':'LOOK 0'+(set+1)}　${trait?step+1:k+1} / ${trait?2:9}</b><button onclick="home()">처음으로</button></div>
+ <div class="track">${Array.from({length:trait?2:9},(_,j)=>`<i class="${j<=(trait?step:k)?'active':''}"></i>`).join('')}</div>`
  if(trait){
  show(top+`<h2>${step?'내 눈동자 색은?':'내 머리카락 색은?'}</h2>
- <p>가까운 색을 고르면 커버에 작은 레코드로 담겨요.</p>
+ <p>옷과 함께 볼 수 있게 가까운 색을 골라 주세요.</p>
  <div class="grid traits">${traits[step].map(([name],j)=>`<button aria-pressed="${me[step]===j}" onclick="pick(${j})"><canvas></canvas>${name}</button>`).join('')}</div>
  <button class="link" onclick="pick(null)">다른 색이거나 잘 모르겠어요</button>`)
  app.querySelectorAll('canvas').forEach((cv,j)=>sample(cv,traits[step][j][1],step))
  return
  }
- const [q,a,c,b,d]=rounds[k]
- show(top+`<h2>${q}</h2><p>지금 더 끌리는 쪽을 선택하세요.</p>
- <div class="grid pick">${[[a,c],[b,d]].map(([name,color],j)=>`<button aria-pressed="${answers[k]===j}" onclick="pick(${j})"><canvas width="350"></canvas>${name}</button>`).join('')}</div>
- <button class="link" onclick="pick(null)">이 질문은 건너뛸게요</button>`)
- app.querySelectorAll('canvas').forEach((cv,j)=>{
- const g=cv.getContext('2d');cv.height=350;g.fillStyle=j?d:c;g.fillRect(0,0,350,350)
- g.translate(175,175);g.rotate(-.2)
- for(let n=0;n<19;n++){
- g.beginPath();g.arc(0,0,53+n*5,0,Math.PI*2)
- g.strokeStyle=n%2?'#ffffff48':'#00000013';g.stroke()
- }
- g.fillStyle='#fff8';g.beginPath();g.arc(0,0,32,0,7);g.fill()
- g.fillStyle='#211e2c';g.beginPath();g.arc(0,0,7,0,7);g.fill()
- })
+ show(top+`<span class="tag">${sets[set]}</span><h2>${steps[k][0]}</h2><div class="profile">${profile()}</div>
+ <div class="grid pick">${[0,1].map(j=>`<button aria-pressed="${answers[k]===j}" onclick="pick(${j})">${garment(k*2+j)}${steps[k][j+1]}</button>`).join('')}</div>
+ <div class="rack">${['상의','하의','소품'].map((n,j)=>{
+ const idx=set*3+j
+ return `<div class="${idx===k?'now':''}">${answers[idx]!=null?garment(idx*2+answers[idx]):n}</div>`
+ }).join('')}</div>
+ <button class="link" onclick="pick(null)">둘 다 별로예요 · 추천받기</button>`)
 }
-function matches(){
- const score=[0,0,0]
- answers.forEach((v,i)=>{if(v!=null)score[i%3]+=(rounds[i][5]^v)?1:-1})
- return [[0,0,0],[0,0,1],[1,0,1],[1,0,0],[0,1,0],[0,1,1],[1,1,1],[1,1,0]]
- .flatMap((bits,i)=>bits.every((v,j)=>!score[j]||v===Number(score[j]>0))?[i]:[])
-}
-
 function finish(){
  screen=finish
  const ids=matches()
  if(ids.length===1)return result(ids[0],true)
- show(`<h2>마지막 선택은 앨범 커버</h2><p>취향이 한쪽으로 모이지 않았어요. 마음에 드는 커버를 골라 보세요.</p>${tiles(ids,false)}<button class="link" onclick="home()">처음으로</button>`,back,'← 답 바꾸기')
- drawTiles(ids)
+ show(`<h2>마음에 드는 팔레트를 골라요</h2><p>선택한 옷과 함께 볼 색을 직접 골라 보세요.</p>${tiles(ids,false)}<button class="link" onclick="home()">처음으로</button>`,back,'← 답 바꾸기')
 }
 function tiles(ids,all){
- return `<div class="grid collection">${ids.map(i=>`<button onclick="result(${i},false,${all?'gallery':'finish'})"><canvas width="420"></canvas>${types[i].name}<div class="strip">${tee(i).map(c=>`<i style="background:${c}"></i>`).join('')}</div></button>`).join('')}</div>`
-}
-function drawTiles(ids){
- app.querySelectorAll('canvas').forEach((cv,j)=>{const i=ids[j];paint(cv,tee(i),i,names[i],types[i].en)})
+ return `<div class="grid collection">${ids.map(i=>`<button onclick="result(${i},false,${all?'gallery':'finish'})">${types[i].name}<div class="strip">${types[i].colors.map(c=>`<i style="background:${c[1]}"></i>`).join('')}</div></button>`).join('')}</div>`
 }
 function gallery(){
- const ids=types.map((_,i)=>i)
- show(`<span class="tag">ALBUM COLLECTION</span><h2>8가지 컬러 앨범</h2><p>커버를 눌러 팔레트와 스타일링을 확인하세요.</p>${tiles(ids,true)}`,screen,'← 돌아가기')
- drawTiles(ids)
+ show(`<span class="tag">COLOR CLOSET</span><h2>8가지 컬러 팔레트</h2><p>팔레트를 눌러 추천 코디를 살펴보세요.</p>${tiles(types.map((_,i)=>i),true)}`,screen,'← 돌아가기')
 }
-function result(i,own,origin){
+function result(i,own,origin,set=null){
  const t=types[i],custom=own||origin===finish
- show(`<span class="tag">${custom?'MY COLOR TRACK':'ALBUM COLLECTION'}　/　0${i+1}</span>
- <h2>${t.name} · ${names[i]}</h2>
- <canvas class="cover" width="1200"></canvas>
- ${custom&&me.some(v=>v!==null)?`<small>커버에 담긴 내 색　${me.map((v,j)=>v===null?'':(j?'눈동자 ':'머리 ')+traits[j][v][0]).filter(Boolean).join('　·　')}</small>`:''}
- <button class="go" onclick="save(${i})">앨범 커버 저장 <span>↓</span></button>
+ if(set===null)set=custom?selectedSet:0; if(custom)selectedSet=set; const items=steps.map((_,j)=>j*2+((custom?answers[j]:null)??(bits[i][j%3]^flip[j])))
+ const selected=items.slice(set*3,set*3+3)
+ const labels=selected.map((v,j)=>steps[set*3+j][1+v%2])
+ const tabs=sets.map((s,j)=>`<button aria-pressed="${set===j}">${['카페','산책','전시'][j]}</button>`).join('')
+ show(`<span class="tag">${custom?'MY LOOKBOOK':'STYLE GUIDE'}</span>
+ <h2>${t.name}</h2>
+ <div class="tabs">${tabs}</div>
+ <section class="outfit"><b>${sets[set]}</b><div class="flat">${selected.map(garment).join('')}</div>
+ ${labels.join(' · ')}
+ ${custom?`<div class="profile">${profile()}</div>`:''}</section>
+ ${custom&&answers.slice(set*3,set*3+3).includes(null)?'<small>건너뛴 자리는 추천 아이템으로 채웠어요.</small>':''}
+ <button class="go" id="save">이 코디 저장 <span>↓</span></button>
+ ${custom?'<button class="link" id="change">이 코디 다시 고르기</button>':''}
  <div class="tips"><span class="tag">STYLE NOTE</span><p>${tips[i]}</p>
  <div class="swatches">${t.colors.map(([n,c])=>`<div><i style="background:${c}"></i>${n}</div>`).join('')}</div></div>
- <p>친구와 커버를 바꿔 보고 어울리는 곡을 한 곡씩 추천해 보세요.</p>
- <div class="row"><button onclick="home()">처음으로</button><button onclick="gallery()">전체 앨범 보기 ↗</button></div>
- <small>색 취향을 바탕으로 만든 팔레트예요. 실제 퍼스널컬러와 다를 수 있어요.</small>`,own?back:origin,own?'← 답 바꾸기':'← 목록으로')
- paint(app.querySelector('.cover'),tee(i),i,names[i],t.en+'   /   '+music[i],custom)
+ <div class="row"><button onclick="home()">처음으로</button><button onclick="gallery()">8타입 보기 ↗</button></div>
+ <small>옷과 소품으로 알아본 색 취향이에요. 실제 퍼스널컬러와 다를 수 있어요.</small>`,own?back:origin,own?'← 답 바꾸기':'← 목록으로')
+ document.querySelectorAll('.tabs button').forEach((btn,j)=>btn.onclick=()=>result(i,own,origin,j))
+ document.getElementById('save').onclick=()=>save(i,set,selected,labels,custom)
+ if(custom)document.getElementById('change').onclick=()=>{editing=set;step=2+set*3;play()}
 }
-function save(i){
- const a=document.createElement('a');a.download='KFTA-ColorTrack-'+names[i]+'.png';a.href=app.querySelector('.cover').toDataURL();a.click()
+async function save(i,set,items,labels,custom){
+ await photo.decode()
+ const cv=document.createElement('canvas'),x=cv.getContext('2d')
+ cv.width=1080;cv.height=1350
+ const text=(s,y,size)=>{x.font='bold '+size+'px sans-serif';x.fillStyle='#232628';x.fillText(s,65,y,950)}
+ x.fillStyle='white';x.fillRect(0,0,1080,1350)
+ text('KFTA　한국패션테라피협회',80,31)
+ text(types[i].name+'   /   '+sets[set],186,54)
+ const w=photo.naturalWidth/6,h=photo.naturalHeight/3
+ items.forEach((n,j)=>{const [l,y,d]=[[54,236,480],[507,231,565],[140,720,270]][j];x.drawImage(photo,n%6*w,Math.floor(n/6)*h,w,h,l,y,d,d)})
+ text(labels.join('  ·  '),1040,38)
+ types[i].colors.forEach((c,j)=>{x.fillStyle=c[1];x.fillRect(65+j*158,1095,158,101)})
+ if(custom)text(me.map((v,j)=>v==null?'':(j?'눈동자  ':'머리  ')+traits[j][v][0]).join('     '),1280,30)
+ const a=document.createElement('a');a.download='KFTA-'+types[i].name+'-'+sets[set]+'.png';a.href=cv.toDataURL();a.click()
 }
 home()
 </script></html>

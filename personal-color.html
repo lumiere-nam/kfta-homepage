@@ -98,7 +98,7 @@ footer{font-size:11px;flex-wrap:wrap}progress{margin-bottom:20px}
 .combo{display:flex;align-items:center;margin:16px 0;font-size:13px;gap:20px}
 .combo strong{font:600 14px sans-serif}
 .combo>div{flex:1}.combo .strip{max-width:none;margin:0 0 4px}.combo i{height:32px}.combo i:first-child{flex:2}
-</style>
+.continue{margin-top:18px;text-decoration:none;font-size:clamp(15px,4vw,18px);font-weight:bold;border-radius:6px}.panel>.primary:last-of-type:is(button){background:transparent;color:#314a40;border:1px solid #bec8c1}</style>
 <header><div><strong>KFTA</strong> 한국패션테라피협회</div><button class="link" id="nav"></button></header>
 <main id="app" tabindex="-1" style="outline:none"></main>
 <footer><span>© 한국패션테라피협회</span><span>퍼스널컬러 스타일링 자가진단</span></footer>
@@ -295,6 +295,7 @@ function result(i,personal,fromList=false){
  <em>${t.tone} · ${t.en}</em><p class="mood">${t.mood}</p><div class="duo">${outfit(i)}
  <div class="swatches">${t.colors.map(([n,c])=>`<div><i style="background:${c}"></i>${n}</div>`).join('')}</div>
  </div><b class="caption">${looks[i][3]}</b></div>
+ <a class="primary continue" href="color-play.html?palette=${t.en.toLowerCase().replace(' ','-')}">${personal?'내 퍼스널컬러로 코디 완성하기':'이 색으로 코디 완성하기'} <span>→</span></a>
  <div class="test"><button onclick="saveCard(${i})">결과 카드 저장 ↓</button><button onclick="gallery()">8타입 보기</button></div>
  ${styling(i)}
  <button class="primary" onclick="home()">${personal?'다시 하기':'처음으로'} <span>→</span></button><small>${personal&&easy?'평소 경험을 바탕으로 한 스타일링 추천이에요.':'조명과 화면에 따라 달라지는 참고 결과예요.'}</small></section>`,personal?'← 응답 수정':'← 목록으로',personal?edit:fromList?finish:gallery)

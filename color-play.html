@@ -1,63 +1,44 @@
 <!doctype html>
-<html lang="ko">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>나의 컬러 젤리 | 한국패션테라피협회</title>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>컬러 트랙 | 한국패션테라피협회</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#fffaed;color:#2c2443;font:16px/1.5 'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;letter-spacing:-.04em;word-break:keep-all}
-header,main,footer{width:min(92%,740px);margin:auto}
-header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:6px}
-header{padding:18px 0;font-size:14px;font-weight:800}header b{font:1000 22px Georgia;letter-spacing:-1.5px;margin-right:6px;vertical-align:middle}
-main{outline:none;text-align:center;padding:18px 0 30px;max-width:550px}
-footer{justify-content:center;color:#6b6177;font-size:12px;padding:0 0 24px;text-align:center}
-button{font:inherit;letter-spacing:inherit;color:inherit;font-weight:800;cursor:pointer;touch-action:manipulation;background:#fff;border:2px solid #302642;border-radius:21px;padding:13px;box-shadow:0 4px #302642;transition:transform .12s}
-button:active{transform:translateY(3px);box-shadow:none}
-button:focus-visible{outline:4px solid #7b51ff;outline-offset:4px}
-@media(hover:hover){button:hover{transform:translateY(-2px)}}
-.link{font-size:14px;background:none;border:0;box-shadow:none;padding:10px 5px}
-.pill{border-radius:50px;padding:8px 15px;font-size:13px;background:#fff;box-shadow:0 2px}
-.go{background:#613cdd;color:white;font-size:19px;width:min(100%,400px);padding:17px;border-radius:40px}
-h1,h2,p{margin:0}h1{font-size:clamp(38px,9vw,61px);line-height:1.16;letter-spacing:-.075em;font-weight:1000}h1 span{color:#6842db}
-h2{font-size:clamp(23px,5vw,34px);line-height:1.28;letter-spacing:-.06em}
-p{margin:10px auto;color:#5c5069;font-size:16px}
-.tag{display:inline-block;font:bold 12px Arial;letter-spacing:.13em;color:#6444b3;margin-bottom:12px}
-svg{display:block;width:100%;overflow:visible}
-.stage{position:relative;margin:12px auto 22px;height:clamp(210px,32svh,355px);isolation:isolate}
-.stage .pal{position:absolute;width:54%;left:23%;top:3%;height:94%;animation:bob 3s ease-in-out infinite}
-.stage .side{width:33%;left:0;top:30%;height:64%;z-index:-1;animation-delay:-1s}
-.stage .right{left:67%;animation-delay:-2s}
-.spark{position:absolute;color:#ffb600;font-size:42px;left:9%;top:2%;transform:rotate(-12deg)}
-.spark.last{left:auto;right:11%;color:#ed6899;top:6%}
-@keyframes bob{50%{transform:translateY(-7px) rotate(3deg)}}
-@keyframes pop{from{opacity:.3;transform:scale(.96)}}
-main>*{animation:pop .22s ease-out}
-@media(prefers-reduced-motion:reduce){*,.stage .pal{animation:none!important;transition:none!important}}
-.track{display:flex;gap:5px;margin:6px 0 25px}
-.track i{height:10px;flex:1;border-radius:15px;background:#e8dfd5}
-.track .active{outline:2px solid #35294d}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px auto}
-.grid button{padding:10px 5px 13px;font-size:17px}
-.grid button[aria-pressed=true]{outline:4px solid #906cfb;outline-offset:2px}
-.traits{grid-template-columns:repeat(3,1fr);gap:12px}
-.traits button{font-size:14px;padding:8px 1px}
-.traits svg{max-height:90px;margin:auto}
-.hero{height:clamp(115px,20svh,185px);margin:8px auto}
-.pick svg{height:clamp(143px,27svh,236px)}
-.collection svg{height:145px}
-.sw{display:flex;height:22px;border-radius:10px;overflow:hidden;margin:10px auto 0;width:89%}.sw i{flex:1}
-.card{background:white;border:2px solid;border-radius:32px;padding:22px 16px;box-shadow:0 5px;margin:12px auto 23px}
-.card .hero{height:clamp(150px,26svh,245px)}
-.colors{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font-size:13px;font-weight:bold}
-.colors i{display:block;height:40px;border-radius:12px;margin-bottom:4px}
-.tip{padding:14px;font-size:15px;border-radius:16px;margin-top:15px}
-small{display:block;margin-top:15px;font-size:13px;color:#685e74}
-@media(max-width:460px){header{padding:12px 0;font-size:12px}header b{font-size:19px}main{padding-top:10px}p{font-size:14px}.grid{gap:11px}.grid button{font-size:15px}.traits button{font-size:13px}.pill{font-size:12px;padding:7px 10px}.collection svg{height:114px}}
-@keyframes shower{from{transform:translateY(-30px) rotate(0deg)}to{transform:translateY(75vh) rotate(380deg);opacity:0}}
-@media(prefers-reduced-motion:no-preference){.confetti{position:fixed;pointer-events:none;inset:0;overflow:hidden}.confetti i{position:absolute;width:9px;height:15px;top:-16px;animation:shower 1.5s ease-out both}}
+*{box-sizing:border-box}body{margin:0;background:#f6f5f2;color:#1d1d22;font:16px/1.55 'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;letter-spacing:-.035em;word-break:keep-all}
+header,main,footer{width:min(90%,900px);margin:auto}header,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+header{padding:18px 0;border-bottom:1px solid #d7d6d2;font-size:13px;font-weight:bold}header b{font:900 24px Georgia;letter-spacing:-1.5px;vertical-align:middle;margin-right:7px}
+main{outline:none;text-align:center;padding:36px 0;max-width:560px}
+footer{border-top:1px solid #d7d6d2;padding:18px 0;font-size:12px;color:#58585e}
+button{border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;font-weight:700;cursor:pointer;padding:10px 0}
+button:focus-visible{outline:3px solid #5444ed;outline-offset:3px}button:active{transform:scale(.98)}
+header button,.row button{font-size:14px}
+h1,h2,p{margin:0}h1,h2{font-size:clamp(25px,5vw,36px);line-height:1.3;letter-spacing:-.06em}
+p{font-size:15px;color:#535259;margin:10px auto}
+.tag,.num{font:700 12px/1.5 Arial;letter-spacing:.12em;color:#5241c4}
+.tag{display:block;margin-bottom:12px}
+.go{width:100%;max-width:425px;padding:17px 22px;background:#222126;color:white;border-radius:6px;margin:14px auto 0;display:flex;align-items:center;justify-content:space-between}
+.go:hover{background:#503bbf}
+small{display:block;color:#646268;margin:14px auto 0;font-size:13px}
+canvas{width:100%;display:block}
+.vinyl{width:min(92%,440px);margin:0 auto 32px;position:relative}
+.vinyl canvas{width:77%;position:relative;box-shadow:0 13px 22px #20162b24}
+.disc{width:74%;aspect-ratio:1;position:absolute;right:0;top:2%;background:repeating-radial-gradient(circle,#0000 0px 2px,#fff1 3px 4px),conic-gradient(#111,#444550,#121212,#262633,#111,#444550,#111,#303039,#111);border-radius:50%;box-shadow:0 8px 20px #0002}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0 10px}
+.grid button{border:1px solid #d9d8d4;border-radius:6px;background:white;padding:7px 7px 12px;overflow:hidden}
+.grid button:hover,.grid button[aria-pressed=true]{outline:2px solid #5845ce;outline-offset:1px}
+.grid canvas{margin-bottom:10px}.traits{grid-template-columns:repeat(3,1fr);gap:12px}.traits button{font-size:14px}
+.track{display:flex;gap:4px;margin:5px 0 32px}.track i{height:6px;flex:1;background:#dcdad5}.track .active{background:#5845ce}
+.link{font-size:14px;text-decoration:underline;text-underline-offset:5px;color:#5b5963}
+.cover{width:min(100%,370px);margin:18px auto;box-shadow:0 12px 22px #29193417}
+.strip{display:flex;margin:12px 0 3px}.strip i{flex:1;height:19px}
+.tips{padding:16px 0;margin:auto;max-width:425px}
+.tips p{color:#222}.swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px;font-size:13px}
+.swatches i{display:block;height:42px;margin-bottom:4px}
+@media(max-width:500px){main{padding:24px 0}header{padding:10px 0;font-size:12px}header b{font-size:21px}.grid{gap:10px}.traits button{font-size:13px;padding:5px 3px 10px}.vinyl{margin:6px auto 26px}footer{font-size:11px}.grid button{font-size:14px}}
+@media(prefers-reduced-motion:no-preference){main>*{animation:fade .26s ease-out}.disc{animation:spin 12s linear infinite}}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes fade{from{opacity:.35;transform:translateY(4px)}}
 </style>
-<header><div><b>KFTA</b> 한국패션테라피협회</div><button class="pill" id="nav">젤리 도감</button></header>
+<header><div><b>KFTA</b> 한국패션테라피협회</div><button id="nav">앨범 둘러보기 ↗</button></header>
 <main id="app" tabindex="-1"></main>
-<footer>색 취향을 알아보는 놀이예요. 사진이나 이름은 필요 없어요.</footer>
+<footer><span>COLOR TRACK　/　KFTA</span><span>사진·이름 없이 참여</span></footer>
 <script>
 const types=[
  {
@@ -301,61 +282,108 @@ const types=[
   ]
  }
 ]
-const names=['복숭아','톡톡 오렌지','구름 소다','안개 베리','말랑 밤','메이플','체리 팝','달빛 포도']
-const mission=['오늘은 피치색 소품을 찾아 크림색 옆에 놓아 봐요.','코랄색과 터쿼이즈색 물건을 하나씩 찾아봐요.','하늘색과 연보라색으로 내일의 옷을 골라 봐요.','회색 옆에 말린 장미색을 더해 봐요.','카멜색과 올리브색이 함께 보이는 곳을 찾아봐요.','갈색 옷에 짙은 청록색 소품을 더해 봐요.','검은색 옆에 체리색으로 포인트를 줘 봐요.','남색 옆에 와인색 소품을 놓아 봐요.']
 const traits=[
  [['검정','#24212a'],['짙은 갈색','#4f332b'],['갈색','#8b5334'],['밝은 갈색','#bb8550'],['금발','#f1cb76'],['회색·흰색','#c9c9d1']],
- [['검정에 가까워요','#27212b'],['짙은 갈색','#533629'],['갈색','#865532'],['밝은 갈색','#b48443'],['초록 계열','#629974'],['파랑·회색','#6494b3']]
+ [['검정','#27212b'],['짙은 갈색','#533629'],['갈색','#865532'],['밝은 갈색','#b48443'],['초록 계열','#629974'],['파랑·회색','#6494b3']]
 ]
-// Each trio explores warmth, lightness and vividness in turn.
+
+const names=['Daybreak','Vitamin','Blue Hour','Slow Fade','Analog','Low Tide','High Voltage','Midnight']
+const tips=['크림 셔츠에 피치색 가방으로 가볍게.','코랄 티셔츠에 밝은 데님, 터쿼이즈 키링 하나.','소라색 셔츠와 연회색 팬츠로 맑고 시원하게.','말린 장미색 니트에 블루 그레이 데님을 더해요.','오트밀 맨투맨과 올리브 팬츠를 매치해요.','짙은 청록색 니트에 브라운 재킷을 걸쳐요.','검은 재킷에 코발트 블루로 강한 대비를 줘요.','짙은 네이비에 와인색 가방으로 포인트를 줘요.']
+const music=['어쿠스틱 팝','댄스 팝','드림 팝','로파이','인디 포크','소울','일렉트로닉','재즈']
 const rounds=[
- ['내 젤리의 첫 색은?','살구','#ffad77','딸기우유','#ef9fce',0],
- ['젤리랑 여행을 간다면?','밤바다','#203b73','하늘','#93d7fc',1],
- ['오늘의 초록은?','세이지','#9eb89c','청사과','#77d737',0],
- ['반짝이는 보물 하나를 고르면?','은빛','#b0c7df','금빛','#f4bc45',1],
- ['어떤 구름 젤리가 좋아요?','밝은 회색','#d5d5d5','짙은 회색','#454545',0],
- ['보라색 마법을 걸어 봐요!','포도 사탕','#9846ee','말린 라벤더','#ac97b4',1],
- ['젤리에게 꽃을 선물한다면?','오렌지꽃','#f67235','산딸기꽃','#ca296e',0],
- ['어떤 초콜릿이 더 끌리나요?','다크 초코','#583528','바닐라','#ffe8b8',1],
- ['마지막 한 방울은?','안개 바다','#749caa','반짝 바다','#00badc',0]
+ ['공연 포스터의 메인 컬러는?','오렌지','#ef773b','라즈베리','#d62a68',0],
+ ['이어폰 케이스를 고른다면?','딥 네이비','#24355a','스카이 블루','#a0d4f1',1],
+ ['야외 페스티벌의 초록은?','세이지','#93aa93','일렉트릭 그린','#52d33d',0],
+ ['헤드폰에 포인트를 준다면?','실버','#b0c1d0','골드','#dca442',1],
+ ['오늘 입을 니트의 색은?','밝은 회색','#d5d5d5','짙은 회색','#454545',0],
+ ['무대 조명으로 쓸 보라는?','바이올렛','#8945ee','모브','#a896ae',1],
+ ['사진에 입힐 필터는?','피치','#ffb580','로즈','#e897bc',0],
+ ['레코드숍의 벽 색을 고른다면?','에스프레소','#59392d','크림','#ffe7b9',1],
+ ['마지막 트랙의 바다는?','안개빛 바다','#7196a5','선명한 바다','#00bfdb',0]
 ]
 const app=document.getElementById('app'),nav=document.getElementById('nav')
-let me=[null,null],answers=[],step=0,uid=0,screen
-function hair(c){
- return c?`<path d="M69 56Q48 17 91 25Q97 6 125 17Q163 14 148 52Q130 63 119 44Q107 73 88 48Q81 60 69 56Z" fill="${c}" stroke="#392a40" stroke-width="3"/><path d="M76 36Q81 30 88 33M102 26Q110 21 118 25" fill="none" stroke="#fff" opacity=".5" stroke-width="5" stroke-linecap="round"/>`:''
+let me,answers,step,screen
+const tee=(i)=>types[i].colors.map(c=>c[1])
+function paint(canvas,colors,i,title='',sub='',personal=false){
+ const size=canvas.width,ctx=canvas.getContext('2d')
+ canvas.height=size;ctx.scale(size/600,size/600)
+ let seed=7321+i
+ const rand=()=>((seed=seed*16807%2147483647)/2147483647)
+ const rect=(c,x,y,w,h)=>{ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
+ function circle(c,x,y,r){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=c;ctx.fill()}
+ function grad(a,b,top=0,bot=600){let g=ctx.createLinearGradient(0,top,0,bot);g.addColorStop(0,a);g.addColorStop(1,b);return g}
+ const [a,b,c,d,e,f]=colors
+ rect(grad(d,a,0,410),0,0,600,600)
+ if(i%4===0||i%4===2){
+  circle(grad(a,b,125,406),i%4?200:375,268,141)
+  for(let l=0;l<3;l++){
+   ctx.beginPath();ctx.moveTo(0,600)
+   for(let x=0;x<=600;x+=2){
+    let y=326+l*65+Math.sin(x/94+l*1.7)*53+Math.cos(x/45+i+l)*13+rand()*4
+    ctx.lineTo(x,y)
+   }
+   ctx.lineTo(600,600);ctx.fillStyle=grad([e,c,f][l],l===2?'#201c34':b,270,620);ctx.fill()
+  }
+  if(i%4===2){
+   rect(grad(e,f,410,600),0,410,600,190)
+   for(let j=0;j<650;j++)rect('#ffffff59',rand()*600,410+rand()*190,rand()*45,rand()*2)
+  }
+ }else if(i%4===1){
+  for(let j=0;j<10;j++){
+   ctx.save();ctx.translate(285,310);ctx.rotate(j*.48+i);ctx.fillStyle=grad([b,c,d,e,f][j%5],a,-225,205)
+   ctx.beginPath();ctx.ellipse(125,0,222,72,0,0,Math.PI*2);ctx.fill();ctx.restore()
+  }
+  circle(f,285,310,67);circle(a,285,310,17)
+ }else{
+  circle(a,430,225,95)
+  for(let j=0;j<3;j++){
+   for(let x=-5;x<600;){
+    let w=24+rand()*85,y=195+j*108+rand()*158
+    rect(grad([c,e,f][j],'#1b1b34',y,610),x,y,w,610-y)
+    for(let r=y+12;r<600;r+=13)for(let u=x+6;u<x+w-7;u+=10)if(rand()>.7)rect('#fff2bcad',u,r,4,5)
+    x+=w+1
+   }
+  }
+ }
+ const data=ctx.getImageData(0,0,size,size)
+ for(let j=0;j<data.data.length;j+=4){let v=(rand()-.5)*29;for(let k=0;k<3;k++)data.data[j+k]+=v}
+ ctx.putImageData(data,0,0)
+ if(!title)return
+ rect(grad('#100c319e','#100c3100',0,255),0,0,600,255)
+ rect(grad('#0f0b2000','#100d2dc9',430,600),0,430,600,170)
+ ctx.fillStyle='white';ctx.font='bold 16px Arial';ctx.fillText('KFTA    /    COLOR TRACK',31,44)
+ ctx.font='italic 72px Georgia';ctx.fillText(title,27,126,540)
+ ctx.font='bold 21px sans-serif';ctx.fillText(sub,31,549,430)
+ ctx.font='15px sans-serif';ctx.fillText('한국패션테라피협회',31,576)
+ if(personal)me.forEach((v,j)=>{if(v!==null){circle('#fff',489+57*j,538,25);circle(traits[j][v][1],489+57*j,538,22);circle('#222',489+57*j,538,6)}})
 }
-function eye(x,y,c,r=1){
- return `<g transform="translate(${x} ${y}) scale(${r})"><ellipse rx="17" ry="21" fill="white" stroke="#33243e" stroke-width="2.6"/><ellipse cy="2" rx="13" ry="16" fill="${c}"/><ellipse cy="3" rx="7" ry="10" fill="#251f32"/><circle cx="-4" cy="-6" r="5" fill="white"/><circle cx="6" cy="7" r="2" fill="white"/></g>`
+function sample(cv,c,eye){
+ const g=cv.getContext('2d');cv.height=200;cv.width=200
+ if(eye){
+ const r=g.createRadialGradient(100,100,26,100,100,90);r.addColorStop(0,'#161317');r.addColorStop(.29,c);r.addColorStop(.86,c);r.addColorStop(1,'#19181b')
+ g.beginPath();g.arc(100,100,89,0,7);g.fillStyle=r;g.fill()
+ for(let j=0;j<300;j++){g.save();g.translate(100,100);g.rotate(j*.11);g.strokeStyle=j%3?'#fff2':'#0003';g.beginPath();g.moveTo(0,35+j%20);g.lineTo(0,70+j%13);g.stroke();g.restore()}
+ g.fillStyle='#131217';g.beginPath();g.arc(100,100,36,0,7);g.fill();g.fillStyle='#fffd';g.beginPath();g.arc(72,70,14,0,7);g.fill()
+ }else{
+ g.fillStyle=c;g.fillRect(0,0,200,200)
+ for(let j=-60;j<270;j++){g.strokeStyle=j%3?'#16101733':'#fff3';g.beginPath();g.moveTo(j,0);g.bezierCurveTo(j+30,80,j-65,114,j-39,200);g.stroke()}
+ let r=g.createLinearGradient(0,0,30,200);['#0004','#fff3','#fff0','#0005','#fff1'].forEach((v,i)=>r.addColorStop(i/4,v));g.fillStyle=r;g.fillRect(0,0,200,200)
+ }
 }
-function jelly(color,variant=0,cls='',custom=true){
- const id='j'+uid++,hc=custom&&traits[0][me[0]]?.[1],ec=(custom&&traits[1][me[1]]?.[1])||'#3d2944'
- const shapes=['M25 134Q27 32 109 32Q191 32 195 134Q205 197 110 189Q10 197 25 134Z','M28 115Q5 60 70 57Q102 3 146 49Q213 49 189 116Q221 166 156 178Q111 210 64 179Q1 173 28 115Z','M109 192Q8 193 29 119Q41 80 91 38Q110 19 129 38Q179 80 191 119Q212 193 109 192Z','M25 104Q17 38 77 38H143Q203 38 195 104L198 142Q198 193 142 188H78Q22 193 22 142Z']
- return `<svg class="${cls}" viewBox="0 0 220 220" aria-hidden="true"><defs>
- <radialGradient id="${id}" cx="38%" cy="28%" r="78%"><stop stop-color="white" stop-opacity=".46"/><stop offset=".58" stop-color="white" stop-opacity=".02"/><stop offset="1" stop-color="#280c49" stop-opacity=".2"/></radialGradient></defs>
- <ellipse cx="110" cy="204" rx="76" ry="9" fill="#371c48" opacity=".09"/>
- <g stroke="#352842" stroke-width="3.6" fill="${color}">
- <ellipse cx="73" cy="184" rx="22" ry="16"/><ellipse cx="147" cy="184" rx="22" ry="16"/>
- <path d="${shapes[variant%4]}"/><path d="${shapes[variant%4]}" fill="url(#${id})"/>
- <path d="M38 150Q10 160 14 128Q17 110 34 122M182 150Q210 160 206 128Q203 110 186 122"/></g>
- <path d="M50 91Q54 73 69 67" stroke="white" opacity=".66" fill="none" stroke-width="9" stroke-linecap="round"/>
- ${hair(hc)}${eye(77,111,ec)}${eye(143,111,ec)}
- <g fill="#ff7796" opacity=".72"><ellipse cx="58" cy="137" rx="13" ry="7"/><ellipse cx="162" cy="137" rx="13" ry="7"/></g>
- <path d="${variant%2?'M98 137Q110 151 122 137':'M99 136Q110 140 121 136Q111 164 99 136Z'}" fill="${variant%2?'none':'#ff8296'}" stroke="#352842" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
- ${variant>=4?'<path d="M169 43l5 12 13 4-13 5-5 13-5-13-13-5 13-4Z" fill="#ffda49" stroke="#362843" stroke-width="2.5"/>':''}</svg>`
-}
-function show(html,fn=gallery,label='젤리 도감'){
+function show(html,fn=gallery,label='앨범 둘러보기 ↗'){
  app.innerHTML=html;nav.textContent=label;nav.onclick=fn
  app.focus({preventScroll:true});window.scrollTo(0,0)
 }
 function home(){
- screen=home
- show(`<div class="tag">COLOR JELLY CLUB</div><h1>나의 <span>컬러 젤리</span></h1>
- <p>나를 닮은 젤리에 좋아하는 색을 입혀 봐요.</p>
- <div class="stage"><span class="spark">✦</span><span class="spark last">✧</span>${jelly('#ff9e72',2,'pal side',false)}${jelly('#8ce3ca',5,'pal side right',false)}${jelly('#bd9dff',0,'pal',false)}</div>
- <button class="go" onclick="start()">내 젤리 만들기　→</button>
- <small>머리와 눈 꾸미기　＋　색 고르기 9번</small>`)
+ me=[null,null];answers=[];step=0;screen=home
+ show(`<div class="vinyl"><div class="disc"></div><canvas width="820"></canvas></div>
+ <span class="tag">COLOR TRACK　/　01 — 08</span>
+ <h1>내 취향이 앨범이 된다면?</h1>
+ <p>색을 고르고 나만의 앨범 커버를 완성해 보세요.</p>
+ <button class="go" onclick="play()">내 앨범 만들기 <span>→</span></button>
+ <small>나의 색 2개　·　취향 선택 9번　·　커버 저장</small>`)
+ paint(app.querySelector('canvas'),['#ffdeae','#ff552d','#ff7043','#6251bd','#db506e','#423298'],0,'Color Track','THE COLOR COLLECTION   /   VOL. 01')
 }
-function start(){me=[null,null];answers=[];step=0;play()}
 function back(){if(step===0)return home();step--;play()}
 function pick(v){
  if(step<2)me[step]=v
@@ -367,23 +395,33 @@ function pick(v){
 function play(){
  screen=play
  const k=step-2,trait=k<0
- const top=`<div class="row"><button class="link" onclick="back()">← 이전</button><b>${trait?'꾸미기':'색 고르기'}　${trait?step+1:k+1} / ${trait?2:9}</b><button class="link" onclick="home()">처음으로</button></div>
- <div class="track">${Array.from({length:trait?2:9},(_,i)=>{
- const c=trait?traits[i][me[i]]?.[1]:rounds[i][answers[i]===0?2:answers[i]===1?4:99]
- return `<i class="${i===(trait?step:k)?'active':''}" style="background:${c||'#e8dfd5'}"></i>`
+ const top=`<div class="row"><button onclick="back()">← 이전</button><b class="num">${trait?'PROFILE':'TRACK'}　${trait?step+1:k+1} / ${trait?2:9}</b><button onclick="home()">처음으로</button></div>
+ <div class="track">${Array.from({length:trait?2:9},(_,j)=>{
+ const c=trait?traits[j][me[j]]?.[1]:rounds[j][answers[j]===0?2:answers[j]===1?4:99]
+ return `<i class="${j===(trait?step:k)?'active':''}" style="background:${c||''}"></i>`
  }).join('')}</div>`
  if(trait){
  show(top+`<h2>${step?'내 눈동자 색은?':'내 머리카락 색은?'}</h2>
- <p>가장 비슷한 색을 골라요. 젤리 꾸미기에만 써요.</p>
- ${jelly('#f9d994',0,'hero')}
- <div class="grid traits">${traits[step].map(([name,c],i)=>`<button aria-pressed="${me[step]===i}" onclick="pick(${i})"><svg viewBox="0 0 116 85" aria-hidden="true">${step?eye(58,42,c,1.65):`<g transform="translate(-53 6)">${hair(c)}</g>`}</svg>${name}</button>`).join('')}</div>
- <button class="link" onclick="pick(null)">다른 색이에요 · 건너뛰기 →</button>`)
+ <p>가까운 색을 고르면 커버에 작은 레코드로 담겨요.</p>
+ <div class="grid traits">${traits[step].map(([name],j)=>`<button aria-pressed="${me[step]===j}" onclick="pick(${j})"><canvas></canvas>${name}</button>`).join('')}</div>
+ <button class="link" onclick="pick(null)">다른 색이거나 잘 모르겠어요</button>`)
+ app.querySelectorAll('canvas').forEach((cv,j)=>sample(cv,traits[step][j][1],step))
  return
  }
  const [q,a,c,b,d]=rounds[k]
- show(top+`<h2>${q}</h2><p>더 끌리는 젤리를 톡 눌러요.</p>
- <div class="grid pick">${[[a,c],[b,d]].map(([name,color],i)=>`<button aria-pressed="${answers[k]===i}" onclick="pick(${i})">${jelly(color,k%4)}${name}</button>`).join('')}</div>
- <button class="link" onclick="pick(null)">고르기 어려워요 · 패스 →</button>`)
+ show(top+`<h2>${q}</h2><p>지금 더 끌리는 쪽을 선택하세요.</p>
+ <div class="grid pick">${[[a,c],[b,d]].map(([name,color],j)=>`<button aria-pressed="${answers[k]===j}" onclick="pick(${j})"><canvas width="350"></canvas>${name}</button>`).join('')}</div>
+ <button class="link" onclick="pick(null)">이 질문은 건너뛸게요</button>`)
+ app.querySelectorAll('canvas').forEach((cv,j)=>{
+ const g=cv.getContext('2d');cv.height=350;g.fillStyle=j?d:c;g.fillRect(0,0,350,350)
+ g.translate(175,175);g.rotate(-.2)
+ for(let n=0;n<19;n++){
+ g.beginPath();g.arc(0,0,53+n*5,0,Math.PI*2)
+ g.strokeStyle=n%2?'#ffffff48':'#00000013';g.stroke()
+ }
+ g.fillStyle='#fff8';g.beginPath();g.arc(0,0,32,0,7);g.fill()
+ g.fillStyle='#211e2c';g.beginPath();g.arc(0,0,7,0,7);g.fill()
+ })
 }
 function matches(){
  const score=[0,0,0]
@@ -391,54 +429,42 @@ function matches(){
  return [[0,0,0],[0,0,1],[1,0,1],[1,0,0],[0,1,0],[0,1,1],[1,1,1],[1,1,0]]
  .flatMap((bits,i)=>bits.every((v,j)=>!score[j]||v===Number(score[j]>0))?[i]:[])
 }
+
 function finish(){
  screen=finish
  const ids=matches()
  if(ids.length===1)return result(ids[0],true)
- show(`<h2>${ids.length===8?'마음에 드는 젤리를 골라요':'여러 젤리가 기다려요!'}</h2><p>색 선택만으로 하나를 정하기 어려워요.<br>친구를 직접 골라 카드를 만들어요.</p>${tiles(ids)}<button class="go" onclick="home()">처음으로</button>`,back,'← 답 바꾸기')
+ show(`<h2>마지막 선택은 앨범 커버</h2><p>취향이 한쪽으로 모이지 않았어요. 마음에 드는 커버를 골라 보세요.</p>${tiles(ids,false)}<button class="link" onclick="home()">처음으로</button>`,back,'← 답 바꾸기')
+ drawTiles(ids)
 }
-function tiles(ids,origin=finish){
- return `<div class="grid collection">${ids.map(i=>`<button onclick="result(${i},false,${origin===gallery?'gallery':'finish'})">${jelly(types[i].colors[1][1],i)}${names[i]}<small style="margin-top:2px">${types[i].name}</small><div class="sw">${types[i].colors.map(c=>`<i style="background:${c[1]}"></i>`).join('')}</div></button>`).join('')}</div>`
+function tiles(ids,all){
+ return `<div class="grid collection">${ids.map(i=>`<button onclick="result(${i},false,${all?'gallery':'finish'})"><canvas width="420"></canvas>${types[i].name}<div class="strip">${tee(i).map(c=>`<i style="background:${c}"></i>`).join('')}</div></button>`).join('')}</div>`
+}
+function drawTiles(ids){
+ app.querySelectorAll('canvas').forEach((cv,j)=>{const i=ids[j];paint(cv,tee(i),i,names[i],types[i].en)})
 }
 function gallery(){
- show(`<h2>컬러 젤리 도감</h2><p>젤리를 눌러 색과 미션을 만나 봐요.</p>${tiles(types.map((_,i)=>i),gallery)}`,screen,'← 돌아가기')
+ const ids=types.map((_,i)=>i)
+ show(`<span class="tag">ALBUM COLLECTION</span><h2>8가지 컬러 앨범</h2><p>커버를 눌러 팔레트와 스타일링을 확인하세요.</p>${tiles(ids,true)}`,screen,'← 돌아가기')
+ drawTiles(ids)
 }
 function result(i,own,origin){
- const t=types[i]
- show(`<div class="card"><div class="tag">${own?'MY COLOR JELLY':'COLOR JELLY CLUB'}　·　0${i+1}</div>
- <h2>${names[i]} 젤리</h2><p>${t.name}　·　${t.en}</p>
- ${jelly(t.colors[1][1],i,'hero')}
- <div class="colors">${t.colors.map(([n,c])=>`<div><i style="background:${c}"></i>${n}</div>`).join('')}</div>
- <div class="tip" style="background:${t.colors[0][1]}"><b>오늘의 색 미션</b><br>${mission[i]}</div></div>
- <button class="go" onclick="save(${i})">젤리 카드 저장 ↓</button>
- <div class="row"><button class="link" onclick="start()">다시 놀기</button><button class="link" onclick="gallery()">젤리 도감 →</button></div>
- <small>좋아하는 색으로 만든 놀이용 팔레트예요.<br>실제 퍼스널컬러 진단 결과와 다를 수 있어요.</small>`,own?back:origin,own?'← 답 바꾸기':'← 목록으로')
- if(own){
-  const box=document.createElement('div')
-  box.className='confetti'
-  box.setAttribute('aria-hidden','true')
-  box.innerHTML=Array.from({length:32},(_,k)=>`<i style="left:${Math.random()*98}%;animation-delay:${Math.random()*.5}s;background:${t.colors[k%6][1]}"></i>`).join('')
-  app.append(box)
-  setTimeout(()=>box.remove(),2100)
- }
+ const t=types[i],custom=own||origin===finish
+ show(`<span class="tag">${custom?'MY COLOR TRACK':'ALBUM COLLECTION'}　/　0${i+1}</span>
+ <h2>${t.name} · ${names[i]}</h2>
+ <canvas class="cover" width="1200"></canvas>
+ ${custom&&me.some(v=>v!==null)?`<small>커버에 담긴 내 색　${me.map((v,j)=>v===null?'':(j?'눈동자 ':'머리 ')+traits[j][v][0]).filter(Boolean).join('　·　')}</small>`:''}
+ <button class="go" onclick="save(${i})">앨범 커버 저장 <span>↓</span></button>
+ <div class="tips"><span class="tag">STYLE NOTE</span><p>${tips[i]}</p>
+ <div class="swatches">${t.colors.map(([n,c])=>`<div><i style="background:${c}"></i>${n}</div>`).join('')}</div></div>
+ <p>친구와 커버를 바꿔 보고 어울리는 곡을 한 곡씩 추천해 보세요.</p>
+ <div class="row"><button onclick="home()">처음으로</button><button onclick="gallery()">전체 앨범 보기 ↗</button></div>
+ <small>색 취향을 바탕으로 만든 팔레트예요. 실제 퍼스널컬러와 다를 수 있어요.</small>`,own?back:origin,own?'← 답 바꾸기':'← 목록으로')
+ paint(app.querySelector('.cover'),tee(i),i,names[i],t.en+'   /   '+music[i],custom)
 }
-async function save(i){
- const canvas=document.createElement('canvas'),x=canvas.getContext('2d'),t=types[i]
- canvas.width=1080;canvas.height=1350
- x.fillStyle='#fffaed';x.fillRect(0,0,1080,1350);x.textAlign='center'
- function text(s,y,size,cx=540,w=950){x.fillStyle='#302642';x.font='bold '+size+'px sans-serif';x.fillText(s,cx,y,w)}
- text('KFTA　한국패션테라피협회',92,36)
- text(names[i]+' 젤리',220,76);text(t.name+'　·　'+t.en,292,40)
- const img=new Image()
- img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(jelly(t.colors[1][1],i).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="650" height="650" '))
- await img.decode();x.drawImage(img,262,305,556,556)
- t.colors.forEach(([n,c],j)=>{
- const l=72+156*j;x.fillStyle=c;x.fillRect(l,894,148,122);text(n,1065,28,l+74,145)
- })
- text('오늘의 색 미션',1175,38);text(mission[i],1250,34)
- const link=document.createElement('a');link.download='KFTA-'+names[i]+'젤리.png';link.href=canvas.toDataURL();link.click()
+function save(i){
+ const a=document.createElement('a');a.download='KFTA-ColorTrack-'+names[i]+'.png';a.href=app.querySelector('.cover').toDataURL();a.click()
 }
 home()
-</script>
-</html>
+</script></html>
 

@@ -66,6 +66,38 @@ canvas{width:100%;display:block}
 .groupTitle{font-size:14px;font-weight:bold;color:#475d50;text-align:left}
 .family+.swap{margin-top:12px}
 @media(max-height:760px){.family .pair canvas{max-width:13svh}.track{margin-bottom:14px}.family p{margin:6px auto}.family h2{font-size:23px}}
+main:has(#atelier){max-width:930px;padding:20px 0}
+.fitHead,.ftitle{display:flex;align-items:center;justify-content:space-between;text-align:left}
+.fitHead .tag{margin:0 0 4px;font-size:10px}.fitHead select{border:1px solid #c7c6c0;border-radius:6px;padding:10px;background:white;font:inherit;font-size:14px}
+.studio{display:grid;grid-template-columns:45% 1fr;gap:26px;margin:18px 0}
+.mirror{position:relative;border-radius:14px;background:radial-gradient(ellipse at center,#fffaf4,#e5e0d8);overflow:hidden}
+.figure{height:clamp(510px,72svh,740px)}
+.figure svg{width:100%;height:100%;display:block}
+.zoom{position:absolute;right:10px;bottom:10px;background:#ffffffed;border:1px solid #0001;border-radius:30px;font-size:13px;padding:10px 14px}
+.ftabs,.fcolors,.dcuts{display:grid;gap:7px;grid-template-columns:repeat(6,minmax(0,1fr))}
+.ftabs button{font-size:14px;color:#545454;border-bottom:2px solid #deddd9}
+.ftabs button[aria-pressed=true]{color:#18271f;border-color:#18271f}
+.ftitle{font-size:14px;margin:19px 0 10px}
+.fcolors button,.fdots button{height:41px;border-radius:6px;border:1px solid #0001}
+.wardrobe :is(.fcolors,.dcuts,.fdots) button[aria-pressed=true]{outline:2px solid #263b33;outline-offset:2px}
+.dcuts{grid-template-columns:repeat(4,minmax(0,1fr));margin:18px 0 10px;gap:10px}
+.dcuts button{display:grid;justify-items:center;background:#fff;padding:6px 2px;border-radius:8px;font-size:12px;}
+.dcuts svg,.dcuts strong{display:block;width:100%;height:clamp(62px,10svh,96px);margin-bottom:3px}
+.dcuts strong{align-content:center;font-size:26px;color:#9e9e9e}
+.fdots{display:flex;gap:6px;align-items:center;margin-top:12px;font-size:13px}
+.fdots span{width:46px;text-align:left}.fdots button{flex:1;max-width:29px;height:auto;padding:0;aspect-ratio:1;border-radius:50%}
+.downloadFit{background:#222126;color:white;border-radius:6px;padding:13px 24px}
+@media(max-width:740px){
+ main:has(#atelier){padding:10px 0}.fitHead h2{font-size:20px}.fitHead .tag{display:none}.fitHead select{font-size:12px;padding:8px}
+ .studio{display:block;margin:10px auto}.figure{height:40svh;min-height:240px}.mirror{position:sticky;top:0;z-index:1}
+ .ftabs button{padding:8px 0;font-size:13px}.ftitle{margin:8px 0;font-size:13px}
+ .fcolors button{height:30px}.dcuts{margin:12px 0;gap:7px;grid-template-columns:repeat(4,minmax(0,1fr))}
+ .dcuts button{font-size:11px}.dcuts svg,.dcuts strong{height:54px}.zoom{font-size:11px;padding:7px}
+}
+@media(max-height:580px) and (max-width:740px){.mirror{position:relative}}
+.wardrobe>.link{padding:8px 0 0}.wardrobe>.link+.dcuts{margin-top:10px}
+@media(min-width:741px){.mirror{position:sticky;top:10px;align-self:start}}
+
 </style>
 <header><div><b>KFTA</b> 한국패션테라피협회</div><button id="nav">8타입 보기 ↗</button></header>
 <main id="app" tabindex="-1"></main>
@@ -417,7 +449,7 @@ function gender(i){male=i;style=catalogs[i][0];home()}
 function choose(k){style=k;home();if(names[k]==="스포티")document.querySelector(".go").scrollIntoView({block:"nearest"})}
 function sport(i){choose((male?['active','yogamen']:['season3','season4'])[i])}
 function home(){
- screen=home;lipPage=0;lip=null;useOwn=false;beauty=false;alternate=false;examples=[];step=0;answers=[];me=[]
+ fit=null;screen=home;lipPage=0;lip=null;useOwn=false;beauty=false;alternate=false;examples=[];step=0;answers=[];me=[]
  const sportOn=['season3','season4','active','yogamen'].includes(style)
  show(`<span class="tag">KFTA　/　COLOR CLOSET</span><h1>${carried<0?'오늘 뭐 입지?':types[carried].name+' 코디'}</h1>
  <p>${carried<0?'스타일을 고르고 나에게 어울리는 색을 찾아보세요.':'입고 싶은 스타일을 골라 주세요.'}</p>
@@ -425,7 +457,7 @@ function home(){
  ${tabs(['여성복','남성복'],male,'gender')}
  <div class="display grid ${male?'men':'women'}">${catalogs[male].filter(k=>!['season4','yogamen'].includes(k)).map((k,i)=>`<button aria-pressed="${style===k||sportOn&&names[k]==='스포티'}" onclick="choose('${k}')">${pic(({season0:male?'season0:1':'separate:0',season3:'old3:1',edit0:'edit0:1',season2:'season2:6',cotton1:'cotton1:10'})[k]||k+':'+i%4)}${names[k]}${!male&&names[k]==='스포티'?'<em>요가 · 필라테스</em>':''}</button>`).join('')}</div>
  ${sportOn?tabs(['데일리 스포츠','요가·필라테스'],+['season4','yogamen'].includes(style),'sport'):''}
- ${pinkOption()}<button class="go" onclick="carried<0?play():start(carried)">${names[style]} 코디 만들기 <span>→</span></button>
+ ${pinkOption()}<button class="go" onclick="if(carried<0)play();else{start(carried);fitting()}">${names[style]} 코디 만들기 <span>→</span></button>
  ${carried<0?'<small>머리카락 · 눈동자 · 립스틱　／　옷 색 두 번 선택</small>':'<button class="link" onclick="play()">머리카락 · 눈동자 · 립스틱도 선택하기</button>'}`)
 }
 function item(k,i,t){return k+':'+i+(t?':'+t.slice(1):'')}
@@ -562,6 +594,7 @@ function options(r){
  return o
 }
 function start(i){
+ fit=null
  tone=i;look=0;part=!male&&style==='season0'?'겉옷':'하의'
  sets=[0,1,2].map(r=>{
  const o=options(r),s={상의:topId(r,i),하의:o.하의[!male&&style==='season0'?[2,3,0][r]:male?r:0]}
@@ -588,6 +621,7 @@ function result(stay=false){
  ${examples.length>1?`<small>건너뛴 질문이 있어요. 코디 예시 ${examples.indexOf(tone)+1} / ${examples.length}</small><button class="link" onclick="start(examples[(examples.indexOf(tone)+1)%examples.length])">다른 예시 보기 →</button>`:''}
  <div class="profile">${profile()}</div>
  <p>${['크림색 하의에 밝은 상의를 매치해 보세요.','선명한 상의에는 밝은 베이지를 곁들이세요.','소라색과 밝은 회색을 가볍게 겹쳐 보세요.','회색과 차분한 파랑을 조합해 보세요.','카멜과 올리브를 겹쳐 입어 보세요.','초콜릿색 하의에 깊은 청록을 더해 보세요.','검은색 하의에 선명한 색 하나를 더해 보세요.','짙은 네이비와 자주색을 함께 입어 보세요.'][tone]}</p>
+ <button class="go" onclick="fitting()">아바타에 옷 입히기 <span>→</span></button>
  ${tabs(['LOOK 01','LOOK 02','LOOK 03'],look,'switchLook')}
  <div class="board" style="--n:${Math.min(selected.length,selected.length>6?4:3)}">${selected.map(k=>`<button onclick="switchPart(${keys.indexOf(k)})">${pic(s[k])}${k}</button>`).join('')}</div>
  ${beautyPanel()}
@@ -622,6 +656,9 @@ async function save(btn){
  const a=document.createElement('a');a.href=c.toDataURL();a.download=title+'.png';a.click()
  }catch(e){btn.textContent='다시 저장하기'}finally{btn.disabled=false}
 }
+</script>
+<script src="assets/closet/fitting.js?v=1"></script>
+<script>
 filterPink(new URLSearchParams(location.search).get('pink')==='0')
 home()
 </script></html>

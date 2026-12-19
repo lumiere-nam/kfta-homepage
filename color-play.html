@@ -59,6 +59,13 @@ canvas{width:100%;display:block}
 .products canvas{max-width:106px;margin:6px auto}.products b{font-size:13px}
 .profile{flex-wrap:wrap}
 .avoid{display:flex;align-items:center;justify-content:center;gap:7px;font-size:15px;cursor:pointer;padding:9px}.avoid input{accent-color:#263e30;width:19px;height:19px}
+.family{max-width:450px;margin:auto}
+.family .pair{margin:6px auto 10px;gap:12px}
+.family .pair button{padding:5px 6px 7px;font-size:15px}
+.family .pair canvas{max-width:min(16svh,145px);margin:0 auto 2px}
+.groupTitle{font-size:14px;font-weight:bold;color:#475d50;text-align:left}
+.family+.swap{margin-top:12px}
+@media(max-height:760px){.family .pair canvas{max-width:13svh}.track{margin-bottom:14px}.family p{margin:6px auto}.family h2{font-size:23px}}
 </style>
 <header><div><b>KFTA</b> 한국패션테라피협회</div><button id="nav">8타입 보기 ↗</button></header>
 <main id="app" tabindex="-1"></main>
@@ -414,19 +421,23 @@ function home(){
  ${tabs(['여성복','남성복'],male,'gender')}
  <div class="display grid ${male?'men':'women'}">${catalogs[male].filter(k=>!['season4','yogamen'].includes(k)).map((k,i)=>`<button aria-pressed="${style===k||sportOn&&names[k]==='스포티'}" onclick="choose('${k}')">${pic(({season0:male?'season0:1':'separate:0',season3:'old3:1',edit0:'edit0:1',season2:'season2:6',cotton1:'cotton1:10'})[k]||k+':'+i%4)}${names[k]}${!male&&names[k]==='스포티'?'<em>요가 · 필라테스</em>':''}</button>`).join('')}</div>
  ${sportOn?tabs(['데일리 스포츠','요가·필라테스'],+['season4','yogamen'].includes(style),'sport'):''}
- ${pinkOption()}<button class="go" onclick="play()">${names[style]} 코디 만들기 <span>→</span></button><small>머리카락 · 눈동자 · 립스틱　／　옷 두 벌씩 비교</small>`)
+ ${pinkOption()}<button class="go" onclick="play()">${names[style]} 코디 만들기 <span>→</span></button><small>머리카락 · 눈동자 · 립스틱　／　옷 색 두 번 선택</small>`)
 }
 function item(k,i,t){return k+':'+i+(t?':'+t.slice(1):'')}
 function topId(r,i){return item(style,r*4+(i>>1),types[i].colors[[1,3,4][r]][1])}
-const pairs=[
- [[['살구색','#FFCE8E'],['하늘색','#A9D3FC']],[['크림색','#FFF0CA'],['밝은 회색','#CED7E4']]],
- [[['밝은 베이지','#E8D7BA'],['진한 갈색','#542F26']],[['연한 초록','#9DE3C2'],['짙은 초록','#354D2E']]],
- [[['연한 파랑','#A9D3FC'],['남색','#18294A']],[['밝은 회색','#CED7E4'],['짙은 회색','#302F3A']]],
- [[['연한 살구색','#FFCE8E'],['선명한 주황','#FF922B']],[['연한 노랑','#FFE488'],['진한 노랑','#FFCA31']]],
- [[['하늘색','#A9D3FC'],['회색빛 파랑','#879EB5']],[['밝은 민트','#A2E2E3'],['차분한 청록','#799E98']]],
- [[['연한 갈색','#BF9464'],['진한 갈색','#542F26']],[['부드러운 초록','#96945F'],['짙은 초록','#354D2E']]],
- [[['선명한 빨강','#E41248'],['짙은 빨강','#86183E']],[['선명한 파랑','#214AEC'],['남색','#18294A']]]
+// Each row compares two hues at a similar depth. The selected garment
+// determines a season, then a different hue distinguishes its two palettes.
+const families=[
+ [['살구색','#FFCE8E'],['하늘색','#A9D3FC'],['진한 갈색','#653C29'],['남색','#18294A']],
+ [['크림색','#FFF0CA'],['밝은 회색','#CED7E4'],['짙은 올리브','#56552D'],['짙은 보라','#472E61']]
 ]
+const details=[
+ ['연한 색과 선명한 색 중<br>어느 쪽이 더 잘 어울려요?', [['연한 민트','#9DE3C2'],['선명한 초록','#54B940']], [['연한 노랑','#FFEE9D'],['선명한 노랑','#FFC411']]],
+ ['맑은 색과 차분한 색 중<br>어느 쪽이 더 잘 어울려요?', [['맑은 민트','#A2E2E3'],['차분한 청록','#799E98']], [['연보라','#CDC3FA'],['회색빛 보라','#9288A8']]],
+ ['부드러운 색과 깊은 색 중<br>어느 쪽이 더 잘 어울려요?', [['부드러운 녹색','#969C72'],['깊은 녹색','#284A36']], [['부드러운 주황','#D99C61'],['짙은 주황','#AE481C']]],
+ ['선명한 색과 짙은 색 중<br>어느 쪽이 더 잘 어울려요?', [['선명한 빨강','#E31B23'],['짙은 빨강','#761523']], [['선명한 초록','#009B79'],['짙은 청록','#004754']]]
+]
+const depthOnly=['밝은 옷과 짙은 옷 중<br>어느 쪽이 더 잘 어울려요?', [['밝은 민트','#A2E2E3'],['짙은 청록','#004754']], [['밝은 노랑','#FFE488'],['짙은 황토색','#975B20']]]
 const makeup=[
  ['살구빛','연한 살구','샴페인 베이지'],
  ['주황빛 빨강','산호색','복숭아빛 금색'],
@@ -473,13 +484,16 @@ function previous(){
  play()
 }
 function suggest(){
- examples=types.map((_,i)=>i).filter(i=>answers.every((v,j)=>v==null||v===((i>>[1,2,0][j])&1)))
+ const [family,choice]=answers
+ examples=types.map((_,i)=>i).filter(i=>family==null
+  ? choice==null || (i>>2)===choice
+  : (i>>1)===family && (choice==null || i%2===choice))
  start(examples[0])
 }
 function play(){
  screen=play
  const r=step-3
- const head=`<div class="row"><button onclick="previous()">← 이전</button><b class="num">${names[style]}　${Math.min(6,step+1)} / 6</b><span></span></div><div class="track">${[0,1,2,3,4,5].map(i=>'<i class="'+(i<=step?'active':'')+'"></i>').join('')}</div>`
+ const head=`<div class="row"><button onclick="previous()">← 이전</button><b class="num">${names[style]}　${Math.min(5,step+1)} / 5</b><span></span></div><div class="track">${[0,1,2,3,4].map(i=>'<i class="'+(i<=step?'active':'')+'"></i>').join('')}</div>`
  if(step<2){
  show(head+`<h2>내 ${step?'눈동자':'머리카락'} 색은?</h2><p>옷과 함께 볼 색을 골라 주세요.</p><div class="grid traits">${traits[step].map(([name],i)=>`<button onclick="pick(${i})"><canvas></canvas>${name}</button>`).join('')}</div><button class="link" onclick="pick(null)">다른 색이거나 잘 모르겠어요</button>`,home,"처음으로")
  app.querySelectorAll('canvas').forEach((cv,j)=>sample(cv,traits[step][j][1],step));return
@@ -491,17 +505,17 @@ function play(){
   <button class="swap" onclick="lipPage=(lipPage+1)%${lipPairs.length};play()">다른 색 보기　${lipPage+1} / ${lipPairs.length}</button>
   ${pinkOption()}<button class="link" onclick="chooseLip(null)">쓰지 않거나 잘 모르겠어요 · 건너뛰기</button>`,home,'처음으로')
  }
- if(step===6)return suggest()
- const warmCool=answers[0]??0, depth=answers[1]??0
- const index=r===0?0:r===1?1+warmCool:3+warmCool+2*depth
- const pair=r===2&&answers.includes(null)
- ?[[['부드러운 초록','#99B6B3'],['선명한 초록','#009B79']],[['연한 파랑','#A9D3FC'],['진한 파랑','#214AEC']]][+alternate]
- :pairs[index][+alternate]
- show(head+`<h2>둘 중 어떤 옷을 입었을 때<br>얼굴이 더 환해 보였나요?</h2>
- <p>평소 입어 본 옷을 떠올려 보세요.</p>
- <div class="grid pair">${pair.map(([label,color],i)=>`<button onclick="pick(${i})">${pic(item(style,r*4+1,color))}${label}</button>`).join('')}</div>
+ if(step===5)return suggest()
+ const family=answers[0]
+ const [question,primary,other]=details[family]||depthOnly
+ const choices=r===0?families[+alternate]:alternate?other:primary
+ const cards=(items,offset)=>`<div class="grid pair">${items.map(([label,color],i)=>`<button onclick="pick(${offset+i})">${pic(item(style,r*4+1,color))}${label}</button>`).join('')}</div>`
+ show(head+(r===0?`<section class="family"><h2>어떤 옷을 입었을 때<br>얼굴이 가장 환해 보였나요?</h2>
+ <p>평소 잘 어울렸던 한 벌을 골라 주세요.</p>
+ ${['밝은 옷','짙은 옷'].map((name,i)=>`<div class="groupTitle">${name}</div>${cards(choices.slice(2*i,2*i+2),2*i)}`).join('')}</section>`
+ :`<h2>${question}</h2><p>마지막으로 한 벌만 더 골라 주세요.</p>${cards(choices,0)}`)+`
  <button class="swap" onclick="alternate=!alternate;play()">다른 색으로 비교하기</button>
- <button class="link" onclick="pick(null)">둘 다 별로거나 잘 모르겠어요 · 건너뛰기</button>`,home,'처음으로')
+ <button class="link" onclick="pick(null)">잘 모르겠어요 · 건너뛰기</button>`,home,'처음으로')
 }
 function palettes(ids){
  return '<div class="grid">'+ids.map(i=>`<button onclick="examples=[];start(${i})">${types[i].name}<div class="strip">${types[i].colors.map(c=>'<i style="background:'+c[1]+'"></i>').join('')}</div></button>`).join('')+'</div>'
@@ -578,7 +592,7 @@ function result(stay=false){
  <small>색 선택을 돕는 참고용 팔레트예요. 코디는 자유롭게 바꿔 보세요.</small>
  <div class="pills">${catalogs[male].map(k=>`<button aria-pressed="${style===k||k==='active'&&style==='yogamen'||k==='season3'&&style==='season4'}" onclick="style='${k}';start(tone)">${names[k]}</button>`).join('')}</div>
  ${['active','yogamen','season3','season4'].includes(style)?tabs(['데일리 스포츠','요가·필라테스'],+['season4','yogamen'].includes(style),'changeSport'):''}
- ${step===6?'<button class="link" onclick="previous()">← 마지막 비교로 돌아가기</button>　':''}<button class="link" onclick="home()">처음으로</button>`,gallery,'8타입 보기 ↗',stay)
+ ${step===5?'<button class="link" onclick="previous()">← 마지막 비교로 돌아가기</button>　':''}<button class="link" onclick="home()">처음으로</button>`,gallery,'8타입 보기 ↗',stay)
 }
 async function save(btn){
  const cvs=[...app.querySelectorAll('.board canvas')],t=types[tone],title=t.name+' · '+names[style]+' 0'+(look+1)

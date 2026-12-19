@@ -37,7 +37,7 @@ function applyStyle(i){
 function plate(state,view='0 0 320 710',only=-1){
  const {cut,hues,skin,hair,eye,lipColor}=state
  const [top,jacket,bottom,shoes,accent,head]=cut
- const colors=state.fabrics??hues.map((i,j)=>j===0&&state.sampleColor?state.sampleColor:types[fitTone].colors[i][1])
+ const colors=state.fabrics??hues.map((i,j)=>state.legacy?.[j]!=null?legacyPalette[fitTone][state.legacy[j]]:j===0&&state.sampleColor?state.sampleColor:types[fitTone].colors[i][1])
  const id='f'+(only+1)+'x'+(cut[only]??0)+'z'
  const path=(d,c,s='#241b252e',w=.85)=>`<path d="${d}" fill="${c}" stroke="${s}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`
  const dot=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`
@@ -258,7 +258,7 @@ function styleCut(kind){
  return [...cut,head]
 }
 function newFit(kind=style){
- const plans=[[1,0,5,0,4],[3,4,0,1,5],[3,0,5,0,2],[0,3,5,2,1],[0,4,3,5,2],[0,5,3,5,1],[0,3,5,5,1],[0,4,5,5,2]]
+ const plans=[[2,4,7,4,6],[4,7,7,4,1],[2,1,7,1,5],[1,7,6,7,5],[4,5,6,3,7],[4,3,2,1,6],[6,4,4,6,2],[3,6,4,2,1]]
  return {shape:male?2:0,cm:male?175:165,cut:styleCut(kind),hues:[...plans[fitTone]],skin:skinTones[1],hair:traits[0][me[0]??0][1],eye:traits[1][me[1]??1][1],lipColor:lip==null?'#b66e60':lipTones[lip]}
 }
 const collections=[
@@ -294,8 +294,8 @@ function fitting(){
 }
 function fitSelect(i){category=i;bust=i===5||i===6||i===10;refreshFit()}
 function fitChange(i){if(category===6)fit.shape=i;else fit.cut[category]=i;if(category===1)hideCoat=false;refreshFit()}
-function fitColor(i){fit.hues[category]=i;if(category===0&&fit.cut[1])hideCoat=true;if(category===1){hideCoat=false;if(!fit.cut[1])fit.cut[1]=1}if(category===4&&!fit.cut[4])fit.cut[4]=1;refreshFit()}
-function fitPreset(i){if(screen===home){carried=i;return home()}fitTone=i;fit.hues=newFit().hues;refreshFit()}
+function fitColor(i){if(fit.legacy)fit.legacy[category]=null;fit.hues[category]=i;if(category===0&&fit.cut[1])hideCoat=true;if(category===1){hideCoat=false;if(!fit.cut[1])fit.cut[1]=1}if(category===4&&!fit.cut[4])fit.cut[4]=1;refreshFit()}
+function fitPreset(i){if(screen===home){carried=i;return home()}fitTone=i;delete fit.legacy;fit.hues=newFit().hues;refreshFit()}
 function resetFit(){hideCoat=false;fitTone=tone;fit=newFit();refreshFit()}
 function backdrop(mode){
  const [paper,rose,amber,sun,leaf,sky]=types[fitTone].colors.map(v=>v[1])
@@ -349,7 +349,7 @@ const symbols={
 }
 function icon(k){return `<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="${symbols[k]}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>`}
 function tool(key,label,cmd,cl=''){return `<button class="${cl}" aria-label="${label}" title="${label}" onclick="${cmd}">${icon(key)}<span>${label}</span></button>`}
-function swatchBar(t){return `<span class="miniColors">${t.colors.map(([,c])=>`<i style="background:${c}"></i>`).join('')}</span>`}
+function swatchBar(t){return `<span class="miniColors">${t.colors.slice(0,8).map(([,c])=>`<i style="background:${c}"></i>`).join('')}</span>`}
 function paletteHeader(name){return `<button class="paletteHero" aria-label="${name} 팔레트 변경" aria-haspopup="dialog" onclick="selectPalette()"><b>${name}</b>${swatchBar(types[fitTone])}${icon('next')}</button>`}
 function selectPalette(){
  const modal=document.createElement('dialog')
@@ -360,7 +360,7 @@ function selectPalette(){
 function styled(n){
  const cut=[[2,12,0,3,8],[12,0,male?1:9,0,6],[1,13,male?0:6,3,9],[male?1:13,15,male?13:5,3,1],[2,14,0,2,4],[15,0,15,0,7],[male?16:14,0,male?0:14,1,5],[1,16,13,2,6]][n]
  const hues=[[3,4,5,0,1],[3,0,5,0,1],[0,4,4,5,1],[0,1,0,5,3],[0,2,5,5,4],[4,0,5,0,3],[2,0,3,5,0],[0,5,3,5,1]][n]
- return {...fit,cut:cut.concat(fit.cut[5]),print:n<3?n+1:0,hues}
+ return {...fit,legacy:undefined,cut:cut.concat(fit.cut[5]),print:n<3?n+1:0,hues}
 }
 function ensemble(n){fit=styled(n);hideCoat=false;shut=false;bust=false;refreshFit()}
 function uniqueArt(f,frame,part,key){
@@ -393,7 +393,7 @@ function closetControls(){
  if(category===8)return lookCards()
  if(category===7)return bodyPanel()
  const dots=(label,key,list,glyph)=>`<div class="fdots"><span>${glyph?icon(glyph):categoryArt(key==='hair'?5:6)}</span>${list.map((v,i)=>`<button aria-label="${label} ${i+1}" aria-pressed="${fit[key]===v}" style="background:${v}" onclick="fit.${key}='${v}';${key==='lipColor'?'if(!fit.makeup)fit.baseLip=fit.lipColor;':''}refreshFit()"></button>`).join('')}</div>`
- const controls=category===5?dots('머리색','hair',traits[0].map(v=>v[1])):category===6?dots('피부','skin',skinTones)+dots('눈동자','eye',traits[1].map(v=>v[1]),'eye')+dots('입술','lipColor',noPink?['#b66e60',...[1,5,6,7].map(i=>lipTones[i])]:['#b66e60',...lipTones],'lip'):`<div class="fcolors">${t.colors.map(([n,v],i)=>`<button aria-label="${n}" title="${n}" aria-pressed="${fit.hues[category]===i}" style="background:${v}" onclick="fitColor(${i})"></button>`).join('')}</div>`
+ const controls=category===5?dots('머리색','hair',traits[0].map(v=>v[1])):category===6?dots('피부','skin',skinTones)+dots('눈동자','eye',traits[1].map(v=>v[1]),'eye')+dots('입술','lipColor',noPink?['#b66e60',...[1,5,6,7].map(i=>lipTones[i])]:['#b66e60',...lipTones],'lip'):`<div class="fcolors">${t.colors.map(([n,v],i)=>`${i===8?'<b>코디 보조색</b>':''}<button aria-label="${n}" title="${n}" aria-pressed="${fit.legacy?.[category]==null&&fit.hues[category]===i}" style="background:${v}" onclick="fitColor(${i})"></button>`).join('')}</div>`
  const order=collections[category].map((_,i)=>i)
  if(category<3)order.reverse()
  if(category===1)order.unshift(order.pop())
@@ -438,7 +438,9 @@ async function exportFit(btn){
  g.fillStyle='#252727';g.font='bold 33px sans-serif';g.fillText('KFTA    /    '+name,65,78)
  const width=1210*svg.viewBox.baseVal.width/svg.viewBox.baseVal.height
  g.drawImage(img,(1080-width)/2,100,width,1210)
- types[fitTone].colors.forEach(([,v],i)=>{g.fillStyle=v;g.fillRect(60+160*(i%6),1340+Math.floor(i/6)*39,160,36)})
+ types[fitTone].colors.forEach(([,v],i)=>{
+  g.fillStyle=v;g.fillRect(60+78*i+(i>=8?24:0),1340,78,58)
+ })
  const a=document.createElement('a');a.href=c.toDataURL();a.download=name+'-아바타.png';a.click()
  }catch(err){btn.textContent='다시 저장하기'}finally{URL.revokeObjectURL(url)}
 }
@@ -514,19 +516,22 @@ const looksKey='kfta-paper-closet-v1'
 let outfits=[],shut=false
 function validLook(o){
  const f=o?.fit,valid=(i,n)=>Number.isInteger(i)&&i>=0&&i<n
- return f&&valid(o.type,8)&&valid(o.sex,2)&&valid(f.shape,6)&&valid(f.cm,206)&&f.cm>=140&&valid(f.print??0,4)&&valid(f.pose??0,poses.length)&&valid(f.makeup??0,makeupLooks.length)&&(!('baseLip' in f)||/^#[a-f0-9]{6}$/i.test(f.baseLip))
+ return f&&(!f.legacy||Array.isArray(f.legacy)&&f.legacy.length===5&&f.legacy.every(v=>v===null||valid(v,12)))&&valid(o.type,8)&&valid(o.sex,2)&&valid(f.shape,6)&&valid(f.cm,206)&&f.cm>=140&&valid(f.print??0,4)&&valid(f.pose??0,poses.length)&&valid(f.makeup??0,makeupLooks.length)&&(!('baseLip' in f)||/^#[a-f0-9]{6}$/i.test(f.baseLip))
  &&[f.skin,f.hair,f.eye,f.lipColor].every(v=>typeof v==='string'&&/^#[a-f0-9]{6}$/i.test(v))
  &&Array.isArray(f.cut)&&f.cut.length===6&&f.cut.every((v,i)=>valid(v,collections[i].length))
  &&Array.isArray(f.hues)&&f.hues.length===5&&f.hues.every(v=>valid(v,types[o.type].colors.length))
 }
-try{outfits=JSON.parse(localStorage.getItem(looksKey)||'[]').filter(validLook).slice(0,8)}catch{}
+try{outfits=JSON.parse(localStorage.getItem(looksKey)||'[]').filter(validLook).slice(0,8).map(o=>{
+ if(o.board!==1){o.fit.legacy=o.fit.hues.slice();o.board=1}
+ return o
+})}catch{}
 function storeLooks(){
  try{localStorage.setItem(looksKey,JSON.stringify(outfits));return true}catch{return false}
 }
 function keepLook(){
  const copy=structuredClone(fit)
  if(hideCoat)copy.cut[1]=0
- const saved={fit:copy,type:fitTone,sex:male}
+ const saved={fit:copy,type:fitTone,sex:male,board:1}
  const note=document.getElementById('kept')
  if(outfits.some(o=>JSON.stringify(o)===JSON.stringify(saved))){note.textContent='이미 보관한 코디예요.';return}
  if(outfits.length>=8){note.textContent='옷장이 가득 찼어요. 한 벌을 지우면 새로 보관할 수 있어요.';return}

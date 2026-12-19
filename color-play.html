@@ -286,39 +286,52 @@ main:has(.paperCover){padding:0 0 12px;max-width:850px}
 .miniColors,.strip{row-gap:2px}
 .wardrobe .fcolors button{height:clamp(35px,5svh,46px)}
 @media(max-width:740px){.colors{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.miniColors,.strip,.colors,.wardrobe .fcolors{grid-template-columns:repeat(4,minmax(0,1fr))}
+.colors b,.fcolors b{grid-column:1/-1;text-align:left;font-size:12px;color:#4e5d56}
 </style>
 <header><div><b>KFTA</b> 한국패션테라피협회</div><button id="nav">8타입 보기 ↗</button></header>
 <main id="app" tabindex="-1"></main>
 <footer><span>COLOR CLOSET　/　KFTA</span><span>사진·이름 없이 참여</span></footer>
 <script>
+// Photo samples, top to bottom. Source https://itcolor.kr/shop/?idx=2
+// Columns 2,1,3,4,6,5,7,8 in app order. Last four entries are styling extras.
 const originalTypes=[
  {
   "name": "봄 라이트",
   "en": "Spring Light",
   "colors": [
    [
-    "크림",
-    "#FFF0CA"
+    "연분홍",
+    "#FDD1D3"
    ],
    [
     "피치",
-    "#FFB995"
+    "#FE9B70"
    ],
    [
     "살구",
-    "#FFCE8E"
+    "#FFAE79"
    ],
    [
-    "레몬",
-    "#FFE488"
+    "살구베이지",
+    "#FFC989"
    ],
    [
-    "민트",
-    "#9DE3C2"
+    "크림노랑",
+    "#FFE7AB"
    ],
    [
-    "하늘",
-    "#9FDCE9"
+    "연두",
+    "#E1E9AD"
+   ],
+   [
+    "연초록",
+    "#ADDDA6"
+   ],
+   [
+    "하늘색",
+    "#87D4F4"
    ],
    [
     "아이보리",
@@ -333,14 +346,6 @@ const originalTypes=[
     "#CDA47B"
    ],
    [
-    "연두",
-    "#C9E88B"
-   ],
-   [
-    "라군",
-    "#54C8BD"
-   ],
-   [
     "맑은블루",
     "#70B6E2"
    ]
@@ -351,28 +356,40 @@ const originalTypes=[
   "en": "Spring Bright",
   "colors": [
    [
+    "진분홍",
+    "#BD2185"
+   ],
+   [
+    "다홍",
+    "#FE381F"
+   ],
+   [
+    "주황",
+    "#FD5314"
+   ],
+   [
+    "오렌지",
+    "#FF9F1C"
+   ],
+   [
+    "노랑",
+    "#FFD930"
+   ],
+   [
+    "라임",
+    "#C6E03E"
+   ],
+   [
+    "초록",
+    "#24C55C"
+   ],
+   [
+    "파랑",
+    "#02B0ED"
+   ],
+   [
     "바닐라",
     "#FFEFCB"
-   ],
-   [
-    "코랄",
-    "#FF634E"
-   ],
-   [
-    "귤",
-    "#FF922B"
-   ],
-   [
-    "망고",
-    "#FFCA31"
-   ],
-   [
-    "잔디",
-    "#84C644"
-   ],
-   [
-    "터쿼이즈",
-    "#11BEB1"
    ],
    [
     "허니베이지",
@@ -385,18 +402,6 @@ const originalTypes=[
    [
     "마린네이비",
     "#234975"
-   ],
-   [
-    "토마토",
-    "#E93D26"
-   ],
-   [
-    "애플그린",
-    "#57BF38"
-   ],
-   [
-    "오션블루",
-    "#008BCF"
    ]
   ]
  },
@@ -405,24 +410,36 @@ const originalTypes=[
   "en": "Summer Light",
   "colors": [
    [
-    "우유빛",
-    "#F3F6FC"
-   ],
-   [
-    "벚꽃",
-    "#F8C7DB"
-   ],
-   [
     "라일락",
-    "#D6C7FB"
+    "#D4B3E8"
    ],
    [
-    "소라",
-    "#A9D3FC"
+    "우윳빛",
+    "#F4EFF3"
    ],
    [
-    "아쿠아",
-    "#A2E2E3"
+    "연한소라",
+    "#DEE3F6"
+   ],
+   [
+    "연분홍",
+    "#FFC4E2"
+   ],
+   [
+    "꽃분홍",
+    "#EEB5D6"
+   ],
+   [
+    "민트",
+    "#ABDBD3"
+   ],
+   [
+    "크림",
+    "#FAF5D8"
+   ],
+   [
+    "연보라",
+    "#C9ACDC"
    ],
    [
     "실버",
@@ -439,18 +456,6 @@ const originalTypes=[
    [
     "데님블루",
     "#7E9FC8"
-   ],
-   [
-    "라벤더",
-    "#B0B4EF"
-   ],
-   [
-    "물빛",
-    "#BBE9F1"
-   ],
-   [
-    "페리윙클",
-    "#8C9DE1"
    ]
   ]
  },
@@ -459,28 +464,40 @@ const originalTypes=[
   "en": "Summer Mute",
   "colors": [
    [
+    "보라",
+    "#9763BD"
+   ],
+   [
+    "회보라",
+    "#C4AFBA"
+   ],
+   [
+    "청보라",
+    "#6964B0"
+   ],
+   [
+    "진분홍",
+    "#EE64AF"
+   ],
+   [
+    "장미",
+    "#D061A5"
+   ],
+   [
+    "청록",
+    "#29A59D"
+   ],
+   [
+    "회색",
+    "#85828E"
+   ],
+   [
+    "포도",
+    "#855D97"
+   ],
+   [
     "펄 그레이",
     "#E1DEE3"
-   ],
-   [
-    "말린 장미",
-    "#C58B9D"
-   ],
-   [
-    "모브",
-    "#A688A6"
-   ],
-   [
-    "블루 그레이",
-    "#879EB5"
-   ],
-   [
-    "세이지",
-    "#99B6B3"
-   ],
-   [
-    "슬레이트",
-    "#616F88"
    ],
    [
     "그레이지",
@@ -493,18 +510,6 @@ const originalTypes=[
    [
     "소프트네이비",
     "#465571"
-   ],
-   [
-    "플럼",
-    "#79566F"
-   ],
-   [
-    "안개보라",
-    "#ACA6C0"
-   ],
-   [
-    "더스티틸",
-    "#56858D"
    ]
   ]
  },
@@ -513,32 +518,44 @@ const originalTypes=[
   "en": "Autumn Mute",
   "colors": [
    [
+    "로즈베이지",
+    "#DA969F"
+   ],
+   [
+    "벽돌",
+    "#CB4632"
+   ],
+   [
+    "적갈색",
+    "#CD5734"
+   ],
+   [
+    "황토",
+    "#D1823F"
+   ],
+   [
+    "머스터드",
+    "#DBB141"
+   ],
+   [
+    "연올리브",
+    "#A2B258"
+   ],
+   [
+    "풀색",
+    "#70A972"
+   ],
+   [
+    "청록블루",
+    "#0199D0"
+   ],
+   [
     "오트밀",
     "#E8D7BA"
    ],
    [
-    "살구 베이지",
-    "#DCA88A"
-   ],
-   [
-    "시나몬",
-    "#BC795D"
-   ],
-   [
     "카멜",
     "#BF9464"
-   ],
-   [
-    "올리브",
-    "#96945F"
-   ],
-   [
-    "카키",
-    "#777855"
-   ],
-   [
-    "린넨",
-    "#F4E7CF"
    ],
    [
     "토프",
@@ -547,18 +564,6 @@ const originalTypes=[
    [
     "모카",
     "#775B48"
-   ],
-   [
-    "허니골드",
-    "#C7A45D"
-   ],
-   [
-    "유칼립투스",
-    "#82977C"
-   ],
-   [
-    "페트롤",
-    "#4C7573"
    ]
   ]
  },
@@ -567,24 +572,40 @@ const originalTypes=[
   "en": "Autumn Deep",
   "colors": [
    [
+    "자두",
+    "#7C4966"
+   ],
+   [
+    "적갈색",
+    "#8D413B"
+   ],
+   [
+    "밤색",
+    "#8A4737"
+   ],
+   [
+    "갈색",
+    "#8D5C3C"
+   ],
+   [
+    "황갈색",
+    "#947945"
+   ],
+   [
+    "올리브",
+    "#6D7C50"
+   ],
+   [
+    "숲색",
+    "#4B7358"
+   ],
+   [
+    "딥블루",
+    "#227198"
+   ],
+   [
     "샌드",
     "#DFC39A"
-   ],
-   [
-    "벽돌",
-    "#A64327"
-   ],
-   [
-    "호박",
-    "#C27A22"
-   ],
-   [
-    "포레스트",
-    "#354D2E"
-   ],
-   [
-    "청록",
-    "#125758"
    ],
    [
     "초콜릿",
@@ -595,24 +616,8 @@ const originalTypes=[
     "#F7E2B5"
    ],
    [
-    "코냑",
-    "#8B4825"
-   ],
-   [
     "에스프레소",
     "#35231B"
-   ],
-   [
-    "마호가니",
-    "#792D20"
-   ],
-   [
-    "머스터드",
-    "#B4881C"
-   ],
-   [
-    "다크올리브",
-    "#50531F"
    ]
   ]
  },
@@ -621,24 +626,36 @@ const originalTypes=[
   "en": "Winter Bright",
   "colors": [
    [
-    "스노우",
-    "#F5F8FF"
+    "보라",
+    "#662D93"
+   ],
+   [
+    "레몬",
+    "#FDE831"
    ],
    [
     "체리",
-    "#E41248"
+    "#E7075D"
    ],
    [
-    "푸시아",
-    "#E11C99"
+    "핫핑크",
+    "#FE0096"
    ],
    [
     "코발트",
-    "#214AEC"
+    "#1D3B9D"
    ],
    [
     "에메랄드",
-    "#009B79"
+    "#01A583"
+   ],
+   [
+    "흰색",
+    "#F3F3F5"
+   ],
+   [
+    "청보라",
+    "#633DAA"
    ],
    [
     "블랙",
@@ -655,18 +672,6 @@ const originalTypes=[
    [
     "잉크네이비",
     "#101E54"
-   ],
-   [
-    "루비",
-    "#D30029"
-   ],
-   [
-    "바이올렛",
-    "#7024EC"
-   ],
-   [
-    "일렉트릭블루",
-    "#008EFF"
    ]
   ]
  },
@@ -675,28 +680,40 @@ const originalTypes=[
   "en": "Winter Deep",
   "colors": [
    [
-    "아이스",
-    "#E0E9F3"
+    "딥퍼플",
+    "#45295A"
    ],
    [
     "와인",
-    "#86183E"
+    "#891D4D"
    ],
    [
-    "자두",
-    "#532655"
-   ],
-   [
-    "딥 틸",
-    "#004754"
-   ],
-   [
-    "미드나이트",
-    "#18294A"
+    "버건디",
+    "#701D2F"
    ],
    [
     "차콜",
-    "#302F3A"
+    "#494347"
+   ],
+   [
+    "블랙",
+    "#2B292A"
+   ],
+   [
+    "딥그린",
+    "#305C52"
+   ],
+   [
+    "남색",
+    "#3D3C5C"
+   ],
+   [
+    "자주",
+    "#543E5A"
+   ],
+   [
+    "아이스",
+    "#E0E9F3"
    ],
    [
     "퓨어화이트",
@@ -709,35 +726,18 @@ const originalTypes=[
    [
     "블랙",
     "#100F17"
-   ],
-   [
-    "가넷",
-    "#690E27"
-   ],
-   [
-    "사파이어",
-    "#153E8C"
-   ],
-   [
-    "딥에메랄드",
-    "#005444"
    ]
   ]
  }
 ]
+const legacyPalette=[["#FFF0CA","#FFB995","#FFCE8E","#FFE488","#9DE3C2","#9FDCE9","#FFF9E9","#E9CDA4","#CDA47B","#C9E88B","#54C8BD","#70B6E2"],["#FFEFCB","#FF634E","#FF922B","#FFCA31","#84C644","#11BEB1","#F6D69F","#BC7336","#234975","#E93D26","#57BF38","#008BCF"],["#F3F6FC","#F8C7DB","#D6C7FB","#A9D3FC","#A2E2E3","#CED7E4","#ECEAF4","#B4BDCC","#7E9FC8","#B0B4EF","#BBE9F1","#8C9DE1"],["#E1DEE3","#C58B9D","#A688A6","#879EB5","#99B6B3","#616F88","#C7BCC0","#907A80","#465571","#79566F","#ACA6C0","#56858D"],["#E8D7BA","#DCA88A","#BC795D","#BF9464","#96945F","#777855","#F4E7CF","#A98D76","#775B48","#C7A45D","#82977C","#4C7573"],["#DFC39A","#A64327","#C27A22","#354D2E","#125758","#542F26","#F7E2B5","#8B4825","#35231B","#792D20","#B4881C","#50531F"],["#F5F8FF","#E41248","#E11C99","#214AEC","#009B79","#161723","#D5F3FF","#76839B","#101E54","#D30029","#7024EC","#008EFF"],["#E0E9F3","#86183E","#532655","#004754","#18294A","#302F3A","#FAFAFF","#515966","#100F17","#690E27","#153E8C","#005444"]]
 let types=originalTypes,noPink=false
 function filterPink(on){
  noPink=on
  types=JSON.parse(JSON.stringify(originalTypes))
  if(on){
-  types[0].colors[1]=['버터 노랑','#FFE796']
-  types[1].colors[1]=['오렌지','#FF7024']
-  types[2].colors[1]=['연보라','#C5C7F7']
-  types[3].colors[1]=['회청색','#71859D']
-  types[3].colors[2]=['회보라','#9997AE']
-  types[6].colors[1]=['빨강','#CE1018']
-  types[6].colors[2]=['보라','#6535B2']
-  types[7].colors[1]=['짙은 보라','#402962']
+  const omit=[[0],[0],[3,4],[3,4],[0],[],[2,3],[]]
+  types.forEach((t,i)=>omit[i].forEach((row,n)=>t.colors[row]=originalTypes[i].colors[8+n]))
  }
  lipPage=0;lip=null;useOwn=false
 }
@@ -874,17 +874,18 @@ function item(k,i,t){return k+':'+i+(t?':'+t.slice(1):'')}
 function topId(r,i){return item(style,r*4+(i>>1),types[i].colors[[1,3,4][r]][1])}
 // Each row compares two hues at a similar depth. The selected garment
 // determines a season, then a different hue distinguishes its two palettes.
+const sw=(type,row)=>originalTypes[type].colors[row]
 const families=[
- [['살구색','#FFCE8E'],['하늘색','#A9D3FC'],['진한 갈색','#653C29'],['남색','#18294A']],
- [['크림색','#FFF0CA'],['밝은 회색','#CED7E4'],['짙은 올리브','#56552D'],['짙은 보라','#472E61']]
+ [sw(0,2),sw(2,2),sw(5,3),sw(7,6)],
+ [sw(0,4),sw(2,1),sw(5,5),sw(7,0)]
 ]
 const details=[
- ['연한 색과 선명한 색 중<br>어느 쪽이 더 잘 어울려요?', [['연한 민트','#9DE3C2'],['선명한 초록','#54B940']], [['연한 노랑','#FFEE9D'],['선명한 노랑','#FFC411']]],
- ['맑은 색과 차분한 색 중<br>어느 쪽이 더 잘 어울려요?', [['맑은 민트','#A2E2E3'],['차분한 청록','#799E98']], [['연보라','#CDC3FA'],['회색빛 보라','#9288A8']]],
- ['부드러운 색과 깊은 색 중<br>어느 쪽이 더 잘 어울려요?', [['부드러운 녹색','#969C72'],['깊은 녹색','#284A36']], [['부드러운 주황','#D99C61'],['짙은 주황','#AE481C']]],
- ['선명한 색과 짙은 색 중<br>어느 쪽이 더 잘 어울려요?', [['선명한 빨강','#E31B23'],['짙은 빨강','#761523']], [['선명한 초록','#009B79'],['짙은 청록','#004754']]]
+ ['연한 색과 선명한 색 중<br>어느 쪽이 더 잘 어울려요?', [sw(0,6),sw(1,6)], [sw(0,7),sw(1,7)]],
+ ['맑은 색과 차분한 색 중<br>어느 쪽이 더 잘 어울려요?', [sw(2,5),sw(3,5)], [sw(2,7),sw(3,7)]],
+ ['부드러운 색과 깊은 색 중<br>어느 쪽이 더 잘 어울려요?', [sw(4,6),sw(5,6)], [sw(4,3),sw(5,3)]],
+ ['선명한 색과 짙은 색 중<br>어느 쪽이 더 잘 어울려요?', [sw(6,5),sw(7,5)], [sw(6,4),sw(7,6)]]
 ]
-const depthOnly=['밝은 옷과 짙은 옷 중<br>어느 쪽이 더 잘 어울려요?', [['밝은 민트','#A2E2E3'],['짙은 청록','#004754']], [['밝은 노랑','#FFE488'],['짙은 황토색','#975B20']]]
+const depthOnly=['밝은 옷과 짙은 옷 중<br>어느 쪽이 더 잘 어울려요?', [sw(2,5),sw(7,5)], [sw(0,4),sw(5,4)]]
 const makeup=[
  ['살구빛','연한 살구','샴페인 베이지'],
  ['주황빛 빨강','산호색','복숭아빛 금색'],
@@ -981,7 +982,7 @@ function play(){
  <button class="link" onclick="pick(null)">잘 모르겠어요 · 건너뛰기</button>`,home,'처음으로')
 }
 function palettes(ids){
- return '<div class="grid">'+ids.map(i=>`<button onclick="examples=[];showCover(${i})">${types[i].name}<div class="strip">${types[i].colors.map(c=>'<i style="background:'+c[1]+'"></i>').join('')}</div></button>`).join('')+'</div>'
+ return '<div class="grid">'+ids.map(i=>`<button onclick="examples=[];showCover(${i})">${types[i].name}<div class="strip">${types[i].colors.slice(0,8).map(c=>'<i style="background:'+c[1]+'"></i>').join('')}</div></button>`).join('')+'</div>'
 }
 function gallery(){
  const prev=screen
@@ -1051,7 +1052,7 @@ function result(stay=false){
  ${beautyPanel()}
  ${tabs(keys,keys.indexOf(part),'switchPart')}
  <div class="grid eight options">${o[part].map((v,i)=>`<button aria-label="${part} ${i+1}" aria-pressed="${v===base}" onclick="update('${v}')">${pic(v)}</button>`).join('')}</div>
- ${id?`<div class="colors"><button onclick="update('${base}')">원래 색</button>${t.colors.map(([name,c])=>`<button aria-pressed="${id.endsWith(':'+c.slice(1))}" onclick="update('${base}:${c.slice(1)}')"><i style="background:${c}"></i>${name}</button>`).join('')}</div>`:''}
+ ${id?`<div class="colors"><button onclick="update('${base}')">원래 색</button>${t.colors.map(([name,c],i)=>`${i===8?'<b>코디 보조색</b>':''}<button aria-pressed="${id.endsWith(':'+c.slice(1))}" onclick="update('${base}:${c.slice(1)}')"><i style="background:${c}"></i>${name}</button>`).join('')}</div>`:''}
  ${id&&!['상의','하의'].includes(part)?`<button class="link" onclick="update(null)">${part} 빼기</button>`:''}
  <button class="go" onclick="save(this)">이 코디 이미지 저장 <span>↓</span></button>
  <small>색 선택을 돕는 참고용 팔레트예요. 코디는 자유롭게 바꿔 보세요.</small>
@@ -1067,21 +1068,21 @@ async function save(btn){
  const labels=products.map(v=>v.previousElementSibling.textContent+' · '+v.nextSibling.textContent)
  await Promise.all([...cvs,...products].map(render))
  const c=document.createElement('canvas'),cols=Math.min(3,cvs.length),size=960/cols,y=180+Math.ceil(cvs.length/cols)*size
- c.width=1080;c.height=y+300+(products.length?300:0)
+ c.width=1080;c.height=y+430+(products.length?300:0)
  const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height)
  g.fillStyle='#252422';g.font='bold 28px sans-serif';g.fillText('KFTA    /    한국패션테라피협회',60,60)
  g.font='bold 50px sans-serif';g.fillText(title,60,137)
  cvs.forEach((v,i)=>g.drawImage(v,70+i%cols*size,180+Math.floor(i/cols)*size,size-20,size-20))
- t.colors.forEach(([n,h],i)=>{g.fillStyle=h;g.fillRect(60+160*(i%6),y+35+120*Math.floor(i/6),160,54);g.fillStyle='#333';g.font='22px sans-serif';g.fillText(n,60+(i%6)*160,y+126+120*Math.floor(i/6),155)})
+ t.colors.forEach(([n,h],i)=>{g.fillStyle=h;g.fillRect(60+240*(i%4),y+35+120*Math.floor(i/4),240,54);g.fillStyle='#333';g.font='22px sans-serif';g.fillText(n,60+(i%4)*240,y+126+120*Math.floor(i/4),230)})
  products.forEach((v,i)=>{
-  g.drawImage(v,120+320*i,y+290,200,200)
-  g.textAlign='center';g.font='24px sans-serif';g.fillText(labels[i],220+320*i,y+540)
+  g.drawImage(v,120+320*i,y+420,200,200)
+  g.textAlign='center';g.font='24px sans-serif';g.fillText(labels[i],220+320*i,y+670)
  })
  const a=document.createElement('a');a.href=c.toDataURL();a.download=title+'.png';a.click()
  }catch(e){btn.textContent='다시 저장하기'}finally{btn.disabled=false}
 }
 </script>
-<script src="assets/closet/fitting.js?v=8"></script>
+<script src="assets/closet/fitting.js?v=9"></script>
 <script>
 filterPink(new URLSearchParams(location.search).get('pink')==='0')
 home()

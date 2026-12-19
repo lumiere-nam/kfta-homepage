@@ -237,6 +237,7 @@ main>#atelier{animation:none}
 .family .swatchPair svg{height:clamp(88px,15svh,150px)}
 @media(max-width:740px){.intro .mirror .theatre{height:36svh;min-height:210px}}
 
+.intro .sets button span{white-space:nowrap;font-size:clamp(12px,3.65vw,16px)}
 </style>
 <header><div><b>KFTA</b> 한국패션테라피협회</div><button id="nav">8타입 보기 ↗</button></header>
 <main id="app" tabindex="-1"></main>
@@ -530,7 +531,7 @@ const app=document.querySelector('#app'),nav=document.querySelector('#nav')
 const catalogs=[
  ['season0','edit0','season2','season3'],
  ['suit','season0','active']]
-const names={season0:'캐주얼',edit0:'정장',suit:'정장',season2:'파티복',cotton0:'파티복',season3:'스포티',active:'스포티',season4:'요가·필라테스',yogamen:'요가·필라테스',cotton1:'캐시미어'}
+const names={season0:'데일리 룩',edit0:'포멀 룩',suit:'포멀 룩',season2:'이브닝 룩',cotton0:'이브닝 룩',season3:'액티브 룩',active:'액티브 룩',season4:'요가·필라테스',yogamen:'요가·필라테스',cotton1:'캐시미어'}
 
 let male=0,style='season0',me=[],step=0,answers=[],tone=0,look=0,sets=[],part='하의',screen
 const cache={}
@@ -592,7 +593,7 @@ function home(){
  fitTone=Math.max(0,carried)
  const sportOn=['season3','season4','active','yogamen'].includes(style)
  const cards=catalogs[male].map((k,i)=>{
-  const selected=style===k||sportOn&&names[k]==='스포티'
+  const selected=style===k||sportOn&&['season3','active'].includes(k)
   const preview=newFit(selected?style:k)
   return `<button aria-pressed="${selected}" onclick="choose('${k}')">${uniqueArt(preview,'20 0 280 708',-1,'style'+i)}<span>${names[k]}</span></button>`
  }).join('')
@@ -604,7 +605,7 @@ function home(){
  ${tabs(['여성복','남성복'],male,'gender')}
  <div class="sets" style="--count:${catalogs[male].length}">${cards}</div>
  ${sportOn?tabs(['데일리 스포츠','요가·필라테스'],+['season4','yogamen'].includes(style),'sport'):''}
- ${pinkOption()}<button class="go" onclick="if(carried<0)play();else start(carried,true)">${carried<0?'퍼스널컬러 찾기':names[style]+' 코디 만들기'} <span>→</span></button>
+ ${pinkOption()}<button class="go" onclick="if(carried<0)play();else start(carried,true)">${carried<0?'퍼스널컬러 찾기':names[style]+(sportOn&&['season4','yogamen'].includes(style)?' 코디 만들기':' 완성하기')} <span>→</span></button>
  ${carried<0?'<small>머리카락 · 눈동자 · 립스틱　／　옷 색 두 번 선택</small>':'<button class="link" onclick="play()">머리카락 · 눈동자 · 립스틱도 선택하기</button>'}
  </div></div></div>`,selectPalette,'팔레트 보기 ↗')
 }

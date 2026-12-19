@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>나의 퍼스널컬러 | 한국패션테라피협회</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#233e34;background:#faf8f2;font:16px/1.65 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;letter-spacing:-.03em}
+header,main,footer{width:min(91%,1040px);margin:auto}
+header,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+header{padding:23px 0;border-bottom:1px solid #dcdcd2;font-weight:700;font-size:14px}
+strong{font: bold 27px Georgia;letter-spacing:-.06em;margin-right:9px;vertical-align:middle}
+button{font:inherit;color:inherit;background:none;border:1px solid #c8cfc5;border-radius:14px;padding:13px 18px;cursor:pointer;font-weight:700;transition:background .2s}
+button:hover{background:#edeee6}
+button:focus-visible{outline:3px solid #b95928;outline-offset:3px}
+.link{font-size:14px;border:0;padding:10px 5px}
+.primary{background:#214639;color:white;width:100%;padding:17px 24px;display:flex;justify-content:space-between;align-items:center}
+.primary:hover{background:#326452}
+.hero{display:grid;grid-template-columns:45% 55%;align-items:center;min-height:min(74vh,780px);padding:50px 0}
+.copy{max-width:400px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(42px,5vw,68px);line-height:1.21;letter-spacing:-.075em;margin:18px 0 22px}
+h2{font-size:clamp(25px,4vw,36px);line-height:1.36;letter-spacing:-.06em;margin:15px 0}
+p,small,footer{color:#59685f}
+.eyebrow{font:bold 12px/1.6 Arial;letter-spacing:.16em;color:#8d4934}
+.hero p{font-size:18px;margin-bottom:30px}
+small{display:block;font-size:13px;margin-top:12px}
+footer{border-top:1px solid #dcdcd2;padding:19px 0 30px;font-size:12px}
+svg{width:100%;display:block}
+.panel{max-width:620px;margin:36px auto 54px;text-align:center}
+progress{width:100%;height:6px;border:0;accent-color:#345944;display:block;margin:9px 0 30px;border-radius:5px;overflow:hidden}
+progress::-webkit-progress-bar{background:#e5e6de}
+progress::-webkit-progress-value{background:#345944}
+.pair,.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0 15px}
+.choice{background:white;padding:6px;border:2px solid transparent;box-shadow:0 3px 14px #3628120c}
+.choice[aria-pressed=true]{border-color:#214639}
+.chip{display:block;border-radius:9px;height:clamp(120px,22vh,205px);margin-bottom:8px}
+.choice b{display:block;padding-bottom:6px}
+.test{display:flex;gap:10px;margin:14px 0}
+.test button{flex:1;font-size:14px;padding:10px 3px}
+dialog{width:min(94%,600px);padding:0;border:0;border-radius:20px;color:inherit}
+dialog::backdrop{background:#19291fe0}
+#field{height:48vh;display:grid;place-items:center}
+.pad{padding:16px}
+.strip{display:flex;overflow:hidden;border-radius:8px;margin:12px 0}
+.strip i{flex:1;height:62px}
+.grid button{background:#fff;border:1px solid #e8e6dc;text-align:left;padding:14px}
+.grid button:hover{border-color:#214639}
+.grid small{margin:0;font:italic 15px Georgia}
+.result{background:#fff;border-radius:20px;padding:24px;margin:14px 0;text-align:left}
+.result h2{margin:6px 0}
+.swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:13px 8px;font-size:13px;text-align:center;margin:18px 0}
+.swatches i{display:block;height:76px;border-radius:8px;margin-bottom:4px}
+.note{padding:17px;background:#eeefe6;border-radius:12px;text-align:left;font-size:15px}
+.note b{display:block;margin-bottom:5px}
+@media(max-width:760px){
+header{padding:12px 0;font-size:12px}strong{font-size:22px;margin-right:5px}.link{font-size:13px}
+.hero{display:flex;flex-direction:column-reverse;text-align:center;padding:12px 0 28px;min-height:0}
+svg{max-height:32vh;margin:0 auto 10px}
+h1{font-size:clamp(34px,9vw,44px);margin:10px 0 14px}.hero p{font-size:15px;margin-bottom:20px}
+.copy{width:100%}.panel{margin:16px auto 30px}.panel p{font-size:15px}
+.grid,.pair{gap:9px}.grid button{padding:10px;font-size:15px}.result{padding:16px}
+footer{font-size:11px;flex-wrap:wrap}progress{margin-bottom:20px}
+}
+@media(print){header,footer,button,.test,.primary{display:none}*{print-color-adjust:exact}}
+</style>
+<header><div><strong>KFTA</strong> 한국패션테라피협회</div><button class="link" id="nav"></button></header>
+<main id="app" tabindex="-1" style="outline:none"></main>
+<footer><span>© 한국패션테라피협회</span><span>퍼스널컬러 교육용 자가진단</span></footer>
+<dialog id="viewer"><div id="field"></div><div class="pad"><p>거울을 보며 화면을 턱 아래에 대 보세요.</p>
+<div class="test"><button onclick="showColor(0)" id="a"></button><button onclick="showColor(1)" id="b"></button></div>
+<button class="primary" onclick="viewer.close()">비교 마치기 <span>✓</span></button></div></dialog>
+<script>
+const types=[
+['봄 라이트','Spring Light','햇살처럼 가벼운 복숭아빛','크림색 셔츠에 피치색 카디건을 걸쳐 보세요.','크림 FFF0CA|피치 FFB995|살구 FFCE8E|레몬 FFE488|민트 9DE3C2|하늘 9FDCE9'],
+['봄 브라이트','Spring Bright','생기 넘치는 선명한 코랄','베이지색 니트에 코랄색 스카프로 포인트를 주세요.','바닐라 FFEFCB|코랄 FF634E|귤 FF922B|망고 FFCA31|잔디 84C644|터쿼이즈 11BEB1'],
+['여름 라이트','Summer Light','맑은 공기를 닮은 파스텔','흰 셔츠에 연보라색 니트를 겹쳐 입어 보세요.','우유빛 F3F6FC|벚꽃 F8C7DB|라일락 D6C7FB|소라 A9D3FC|아쿠아 A2E2E3|실버 CED7E4'],
+['여름 뮤트','Summer Mute','안개를 머금은 차분한 장밋빛','회색 재킷 안에 말린 장미색 티셔츠를 입어 보세요.','펄 그레이 E1DEE3|말린 장미 C58B9D|모브 A688A6|블루 그레이 879EB5|세이지 99B6B3|슬레이트 616F88'],
+['가을 뮤트','Autumn Mute','포근하게 어우러지는 흙빛','오트밀색 니트와 올리브색 가방을 함께 들어 보세요.','오트밀 E8D7BA|살구 베이지 DCA88A|시나몬 BC795D|카멜 BF9464|올리브 96945F|카키 777855'],
+['가을 딥','Autumn Deep','잘 익은 열매처럼 깊은 색','브라운 코트에 짙은 청록색 목도리를 둘러 보세요.','샌드 DFC39A|벽돌 A64327|호박 C27A22|포레스트 354D2E|청록 125758|초콜릿 542F26'],
+['겨울 브라이트','Winter Bright','시선을 모으는 또렷한 대비','검은색 후드에 코발트색 가방을 매치해 보세요.','스노우 F5F8FF|체리 E41248|푸시아 E11C99|코발트 214AEC|에메랄드 009B79|블랙 161723'],
+['겨울 딥','Winter Deep','밤하늘을 닮은 짙은 색','흰 셔츠에 미드나이트색 니트를 겹쳐 입어 보세요.','아이스 E0E9F3|와인 86183E|자두 532655|딥 틸 004754|미드나이트 18294A|차콜 302F3A']
+].map(([name,en,mood,tip,s])=>({name,en,mood,tip,colors:s.split('|').map(v=>[v.slice(0,-7),'#'+v.slice(-6)])}))
+const $=id=>document.getElementById(id), app=$('app'), viewer=$('viewer')
+let answers=[],step=0,pair,screen=home
+function render(html,nav,fn){
+ app.innerHTML=html
+ $('nav').textContent=nav
+ $('nav').onclick=fn
+ app.focus({preventScroll:true})
+ window.scrollTo(0,0)
+}
+function fan(){
+ return `<svg viewBox="0 0 560 440" aria-hidden="true">
+ <defs><filter id="shade" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="2" dy="6" stdDeviation="5" flood-color="#533622" flood-opacity=".2"/></filter></defs>
+ <circle cx="280" cy="220" r="208" fill="#efeade"/>
+ ${[5,4,1,0,2,3,6,7].map((n,i)=>`<g transform="rotate(${i*18-63} 280 328)" filter="url(#shade)">
+ <rect x="238" y="46" width="84" height="324" rx="8" fill="#fffefa"/>
+ ${[4,3,2,1,0].map((k,j)=>`<rect x="243" y="${52+49*j}" width="74" height="48" fill="${types[n].colors[k][1]}"/>`).join('')}
+ <text x="280" y="311" text-anchor="middle" font-family="Georgia" font-size="10" fill="#354a3e">K F T A</text></g>`).join('')}
+ <circle cx="280" cy="328" r="11" fill="#b99a5d" stroke="#f1d8a3" stroke-width="4"/><circle cx="280" cy="328" r="4" fill="#776746"/>
+ </svg>`
+}
+function home(){
+ screen=home
+ render(`<section class="hero"><div class="copy"><div class="eyebrow">PERSONAL COLOR · 8 TYPES</div>
+ <h1>나를 비추는<br>퍼스널컬러 찾기</h1>
+ <p>같은 얼굴도 곁에 둔 색에 따라 달라 보여요.<br>두 색씩 비교하며 나의 팔레트를 찾아보세요.</p>
+ <button class="primary" onclick="answers=[];step=0;quiz()">자가진단 시작하기 <span>9문항 &nbsp; →</span></button>
+ <small>거울이나 짝과 함께 준비해 주세요. 사진 촬영은 없어요.</small></div>${fan()}</section>`,'8타입 보기 ↗',gallery)
+}
+function gallery(){
+ render(`<section class="panel"><div class="eyebrow">COLOR LIBRARY</div><h2>8가지 컬러 팔레트</h2><p>타입을 눌러 어울리는 색과 코디를 살펴보세요.</p>
+ <div class="grid">${types.map((t,i)=>`<button onclick="result(${i},false)">${t.name}<div class="strip">${t.colors.map(c=>`<i style="background:${c[1]}"></i>`).join('')}</div><small>${t.en}</small></button>`).join('')}</div></section>`,'← 돌아가기',screen)
+}
+// 각 단계의 첫 번째 계열이 과반이면 0, 두 번째 계열이면 1
+const majority=start=>Number(answers.slice(start,start+3).reduce((a,b)=>a+b,0)>=2)
+const season=()=>majority(0)+2*majority(3)
+const rounds=[
+ ['살구색 FFAE87|장밋빛 F79DB8','버터 옐로 F6DF91|라벤더 D3C1FA','토마토 레드 E74932|베리 레드 D82B63'],
+ ['연한 살구 FFCCA6|적갈색 96472C','라이트 민트 A5E4C3|딥 그린 235744','밀짚색 F4D988|황갈색 995B21'],
+ ['연분홍 FAC3D9|와인 801739','파우더 블루 B4D5F9|네이비 22365F','연보라 D8C6F8|자두 562B60'],
+ ['피치 FFB995|코랄 FF634E','레몬 FFE488|망고 FFCA31','민트 9DE3C2|터쿼이즈 11BEB1'],
+ ['벚꽃 F8C7DB|말린 장미 C58B9D','라일락 D6C7FB|모브 A688A6','소라 A9D3FC|블루 그레이 879EB5'],
+ ['카멜 BF9464|초콜릿 542F26','시나몬 BC795D|벽돌 A64327','올리브 96945F|포레스트 354D2E'],
+ ['체리 E41248|와인 86183E','코발트 214AEC|미드나이트 18294A','푸시아 E11C99|자두 532655']
+]
+function quiz(){
+ screen=quiz
+ const phase=Math.floor(step/3),round=phase===0?0:phase===1?1+majority(0):3+season()
+ pair=rounds[round][step%3].split('|').map((s,v)=>({name:s.slice(0,-7),hex:'#'+s.slice(-6),v}))
+ if(step%2)pair.reverse()
+ render(`<section class="panel"><div class="row"><button class="link" onclick="if(step){step--;quiz()}else home()">← 이전</button><b>${['색의 온도','색의 밝기','계절 안의 색감'][phase]}</b><span>0${step+1} / 09</span></div>
+ <progress value="${step+1}" max="9" aria-label="진행도"></progress>
+ <h2>${['어느 쪽에서 얼굴빛이<br>더 고르게 보이나요?','어느 쪽에서 눈매와 입술이<br>더 또렷해 보이나요?','어느 쪽에서 색보다 얼굴이<br>먼저 눈에 들어오나요?'][step%3]}</h2>
+ <p>아래 버튼으로 크게 비교한 뒤, 더 잘 어울리는 색을 눌러 주세요.</p>
+ <div class="pair">${pair.map((c,i)=>`<button class="choice" aria-pressed="${answers[step]===c.v}" onclick="choose(${i})"><span class="chip" style="background:${c.hex}"></span><b>${'AB'[i]} · ${c.name}</b></button>`).join('')}</div>
+ <button class="primary" onclick="showColor(0);viewer.showModal()">두 색 크게 비교하기 <span>↗</span></button>
+ <small>같은 조명에서 야간 모드와 색상 필터를 끄고 비교해 주세요.<br>비슷하다면 짝에게 어느 쪽이 더 자연스러운지 물어보세요.</small></section>`,'8타입 보기 ↗',gallery)
+}
+function showColor(i){
+ $('field').style.background=pair[i].hex
+ pair.forEach((c,j)=>$('ab'[j]).textContent=(i===j?'✓ ':'')+'AB'[j]+' · '+c.name)
+}
+function choose(i){
+ answers[step]=pair[i].v
+ answers.length=++step
+ if(step===9)finish()
+ else quiz()
+}
+function finish(){screen=finish;result(2*season()+majority(6),true)}
+function result(i,personal){
+ const t=types[i]
+ const score=[0,3,6].map(n=>Math.max(answers.slice(n,n+3).filter(v=>v===1).length,answers.slice(n,n+3).filter(v=>v===0).length))
+ render(`<section class="panel"><div class="eyebrow">${personal?'MY PERSONAL COLOR':'COLOR LIBRARY'} · 0${i+1}</div>
+ <div class="result"><h2>${t.name}</h2><em>${t.en}</em> · ${t.mood}
+ <div class="swatches">${t.colors.map(([n,c])=>`<div><i style="background:${c}"></i>${n}</div>`).join('')}</div>
+ <div class="note"><b>오늘의 코디</b>${t.tip}<br>교복을 입는 날엔 ${t.colors[1][0]} 계열의 작은 소품으로 시작해 보세요.</div></div>
+ ${personal?`<p>세 문항씩 비교한 결과예요.<br>${i%4<2?'따뜻한':'시원한'} 색 ${score[0]}/3 · ${i<4?'밝은':'진한'} 색 ${score[1]}/3 · ${t.name} ${score[2]}/3</p>`:''}
+ <small>화면과 조명에 따라 달라지는 교육용 참고 결과예요.<br>수업에서는 ${types[i^1].name} 색 천과도 비교해 보세요.</small>
+ <div class="test"><button onclick="saveCard(${i})">결과 카드 저장 ↓</button><button onclick="gallery()">8타입 보기</button></div>
+ <button class="primary" onclick="home()">${personal?'처음부터 다시 하기':'시작 화면으로'} <span>→</span></button></section>`,personal?'← 응답 수정':'← 목록으로',personal?()=>{step=8;quiz()}:gallery)
+}
+function saveCard(i){
+ const t=types[i],c=document.createElement('canvas'),x=c.getContext('2d')
+ c.width=1080;c.height=1350
+ const label=(s,y,size,left=75)=>{x.fillStyle='#214639';x.font='bold '+size+'px sans-serif';x.fillText(s,left,y,930)}
+ x.fillStyle='#faf8f2';x.fillRect(0,0,1080,1350)
+ label('KFTA   한국패션테라피협회',110,36)
+ label(t.name,270,88);label(t.en+'   /   '+t.mood,350,38)
+ t.colors.forEach(([n,h],k)=>{
+ const l=75+315*(k%3),y=425+285*Math.floor(k/3)
+ x.fillStyle=h;x.fillRect(l,y,300,205);label(n,y+250,30,l)
+ })
+ label('오늘의 코디',1080,42);label(t.tip,1150,34)
+ label('교육용 자가진단  ·  실제 원단으로도 비교해 보세요.',1280,29)
+ const a=document.createElement('a');a.href=c.toDataURL();a.download='KFTA-'+t.name+'.png';a.click()
+}
+home()
+</script>
+</html>

@@ -82,6 +82,8 @@ footer{font-size:11px;flex-wrap:wrap}progress{margin-bottom:20px}
 .answer span{font-size:24px;line-height:1;color:#62746b}
 .answer[aria-pressed=true]{background:#edf3ef;border-color:#1e332c}
 .skip,.alternate{margin-top:9px;font-weight:500;color:#52645a;text-decoration:underline;text-underline-offset:4px}
+.neither{width:100%;padding:14px;margin-top:3px;font-size:15px}
+.neither[aria-pressed=true]{background:#edf3ef;border-color:#1e332c}
 .skip[aria-pressed=true]{font-weight:bold}
 .compare{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .compare .answer{display:block;text-align:center;font-size:15px;padding:4px 4px 18px}
@@ -201,13 +203,13 @@ const rounds=[
 ]
 const items='assets/kfta-color-items.png'
 const pairedArt="assets/kfta-color-pairs.png"
-// Five votes per dimension: warm/cool, light/deep, soft/clear. Null is an abstention.
+// Five votes per dimension: warm/cool, light/deep, soft/clear. Only numeric answers count. Keep 'neither' distinct from null for review.
 const prompts=[
  ['더 잘 어울렸던 주얼리는?','골드','실버',0,0],
  ['검은 목폴라를 입으면?','얼굴이 또렷해 보여요','얼굴이 그늘져 보여요',1],
  ['빨간 스카프를 두르면?','스카프만 눈에 띄어요','얼굴에 생기가 돌아요',0],
  ['크림색 셔츠를 입으면?','얼굴이 노랗게 보여요','얼굴빛이 편안해 보여요',1],
- ['잘 어울린다고 들었던 니트는?','연분홍','와인',0,1],
+ ['나에게 어울리는 니트는?','연분홍','와인',0,1],
  ['흑백 줄무늬를 입으면?','인상이 또렷해 보여요','무늬만 눈에 띄어요',1],
  ['카멜색 코트를 입으면?','혈색이 좋아 보여요','얼굴이 칙칙해 보여요',0],
  ['짙은 남색 재킷을 입으면?','얼굴이 또렷해 보여요','색이 무겁게 느껴져요',1],
@@ -215,7 +217,7 @@ const prompts=[
  ['더 잘 어울리는 빨간 셔츠는?','토마토 레드','라즈베리',0,2],
  ['얼굴이 더 환해 보이는 목도리는?','하늘색','남색',0,4],
  ['더 잘 어울리는 초록 티셔츠는?','차분한 세이지','선명한 초록',0,6],
- ['입었을 때 칭찬받은 코트는?','베이지','회색',0,3],
+ ['나에게 어울리는 코트는?','베이지','회색',0,3],
  ['더 잘 어울리는 재킷은?','짙은 갈색','크림색',1,5],
  ['더 자연스럽게 어울리는 모자는?','선명한 보라','부드러운 모브',1,7]
 ]
@@ -235,6 +237,7 @@ function simpleQuiz(){
  ${compare?'':`<div class="item" style="background-image:url('${items}');background-position:${step%3*50}% ${Math.floor(step/3)*50}%" aria-hidden="true"></div>`}
  <h2>${q}</h2>
  <div class="${compare?'compare':''}">${cards}</div>
+ ${compare?`<button class="neither" aria-pressed="${answers[step]==='neither'}" onclick="pick('neither')">둘 다 안 어울려요</button>`:''}
  <button class="link skip" aria-pressed="${answers[step]===null}" onclick="pick(null)">잘 모르겠어요</button></section>`,'8타입 보기 ↗',gallery)
 }
 function pick(v){
@@ -246,7 +249,7 @@ function pick(v){
 }
 function candidates(votes){
  const sums=[0,0,0]
- votes.forEach((v,j)=>{if(v!==null)sums[j%3]+=v?1:-1})
+ votes.forEach((v,j)=>{if(v===0||v===1)sums[j%3]+=v?1:-1})
  // Index pairs follow the display order in types.
  return [[0,0,0],[0,0,1],[1,0,1],[1,0,0],[0,1,0],[0,1,1],[1,1,1],[1,1,0]]
  .flatMap((bits,i)=>bits.every((v,j)=>!sums[j]||v===Number(sums[j]>0))?[i]:[])

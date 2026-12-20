@@ -729,7 +729,19 @@ function sceneButtons(){
  return `<section class="spacePicker"><h2>공간 선택</h2>
  <div class="spaceList">${cards}</div>${colors}
  <div class="lightList" role="group" aria-label="조명">${lights}</div>
- <button class="filmBtn" onclick="fashionFilm()">▶ 내 코디 영상 보기</button></section>`
+ <button class="filmBtn" onclick="fashionFilm()">▶ 내 코디 영상 보기</button>
+ <div class="fitActions">
+ <button onclick="exportFit(this,true)">코디 공유하기 ↗</button>
+ <button onclick="exportFit(this)">이미지 저장 ↓</button>
+ <button onclick="spaceStep(false)">코디 수정하기</button>
+ <button onclick="goHome()">처음으로</button>
+ </div><div id="fitMessage" role="status"></div>
+ <nav class="fitPrograms" aria-label="한국패션테라피협회 프로그램">
+ <b>한국패션테라피협회와 함께하기</b>
+ <a target="_blank" rel="noopener" href="https://xn--3e0bu4ql8h0sq7fckteigx7cw5a.kr/academy_oneday_color.html?utm_source=kfta_closet&utm_medium=referral&utm_campaign=look">원데이 클래스 · 나의 컬러 팔레트 맵</a>
+ <a target="_blank" rel="noopener" href="https://xn--3e0bu4ql8h0sq7fckteigx7cw5a.kr/consulting_mindcolor.html?utm_source=kfta_closet&utm_medium=referral&utm_campaign=look">1:1 마인드 컬러 컨설팅</a>
+ <a target="_blank" rel="noopener" href="https://xn--3e0bu4ql8h0sq7fckteigx7cw5a.kr/contact.html?utm_source=kfta_closet&utm_medium=referral&utm_campaign=look">기업·학교·기관 출강 문의</a>
+ </nav></section>`
 }
 
 const symbols={
@@ -821,18 +833,23 @@ function refreshFit(){
  <div class="cabinet ${sceneId===2?'':sceneId===3?'theatre clean':'theatre'}">${sceneId===2?'':setBackdrop(sceneId)}<div class="figure">${plate(visible,view)}</div>${lighting()}
  ${sceneId===2?'<div class="doors" onclick="wardrobeDoor()"><i></i><i></i></div>':''}</div>
  ${sceneId===2?tool('closet','옷장 닫기','wardrobeDoor()','doorSwitch'):''}${choosingSpace?'':tool(bust?'shrink':'zoom',bust?'전신 보기':'상반신 보기','bust=!bust;refreshFit()','zoom')}
- <div class="shelfActions">${tool('heart','보관','keepLook()')}${tool('closet','내 옷장 '+outfits.length,'shelf()')}${choosingSpace?'':tool('undo','처음 옷','resetFit()')}${tool('print','인쇄','printDoll()','printDoll')}${tool('save','저장','exportFit(this)','downloadFit')}</div>
- <button class="filmBtn nextSpace" onclick="spaceStep(${!choosingSpace})">${choosingSpace?'← 코디 수정하기':'코디 완성 · 공간 선택 →'}</button><div id="kept" role="status"></div>
+ <div class="shelfActions">${tool('heart','보관','keepLook()')}${tool('closet','내 옷장 '+outfits.length,'shelf()')}${choosingSpace?'':tool('undo','처음 옷','resetFit()')}${tool('print','인쇄','printDoll()','printDoll')}${choosingSpace?'':tool('save','저장','exportFit(this)','downloadFit')}</div>
+ ${choosingSpace?'':'<button class="filmBtn nextSpace" onclick="spaceStep(true)">코디 완성 · 공간 선택 →</button>'}<div id="kept" role="status"></div>
  </div>${choosingSpace?sceneButtons():`<div class="wardrobe">${menu([8,0,1,2,3,4])}${menu([6,5,7,9,10])}${closetControls()}</div>`}</div>`
  bindDoll(target)
 }
 
-async function exportFit(btn){
+const closetQR='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0AQAAAAAVtjufAAABrklEQVR4nO1YwW0DMQyjgvzpDbr/WLeBNAELKi36SYEWJdBPjMR3ZxxkmpIoJSU8G3N7ugy81uM8VNUpDFBThePHnH1IlEjfkfvxSqfs3wGUrYPA4Pp8DMfJRU5NH+D8yc53628XhOae4ifv/4of4fTB4G3a8OUpZb+E+kLtMQA7lr934wUGLGFwPuUiGZ9txBIdovsNxickmxMh76BWoxW1LxEN55VA3zCLn7ZKdnsnkxXmh2gKBs0WtVPUfht/t2H7EKYs6l8tOfAO3BAK46dk86bI/Dey+Mm2WQeR+bEv8vEvX/cgG0cx+zdPZXUbATM4OCdbv9reZfPjDJtqSX56XSC71RtsSqfjR06rblh71g1R/WkL6COLgc7nL5yzTjHQO4Txtz28ZcZufvg5jV9yjj1EKI0fVvwVIF82YMP6LO/hyLGL8/rTrikbmOuFdP31sGnLnLnxeZL9ZxnyBXDGvedBn073zzBm1xYXyLR+1gFRxZ7hTG2Pm+w/AYvzObgsFHAXHeUHls8VoK3u20ok+ZHjcz56XIGTxY8lZWVtm6Goftbr9/WO//rf4B2G7obSa0p33wAAAABJRU5ErkJggg=='
+async function exportFit(btn,share=false){
+ const note=document.getElementById('fitMessage')
+ const finished=choosingSpace
+ if(note)note.textContent='이미지를 준비하고 있어요.'
+ btn.disabled=true
  const svg=bust?new DOMParser().parseFromString(plate({...fit,cut:fit.cut.map((v,i)=>i===1&&hideCoat?0:v)},fullFrame),'image/svg+xml').documentElement:document.querySelector('.figure svg'),name=types[fitTone].name
  const url=URL.createObjectURL(new Blob([svg.outerHTML.replace('<svg ','<svg width="'+(1520)+'" height="'+(3400)+'" ')],{type:'image/svg+xml'}))
  try{
  const img=new Image();img.src=url;await img.decode()
- const c=document.createElement('canvas');c.width=1080;c.height=1440
+ const c=document.createElement('canvas');c.width=1080;c.height=finished?1680:1440
  const g=c.getContext('2d');g.fillStyle='#f4f1eb';g.fillRect(0,0,1080,1440)
  const scene=document.querySelector('.theatre>svg')
  if(scene){
@@ -856,10 +873,31 @@ async function exportFit(btn){
   g.drawImage(light,0,90,1080,1240)
  }
  types[fitTone].colors.forEach(([,v],i)=>{
-  g.fillStyle=v;g.fillRect(60+78*i+(i>=8?24:0),1340,78,58)
+  const w=960/types[fitTone].colors.length;g.fillStyle=v;g.fillRect(60+Math.round(w*i),1340,Math.ceil(w),58)
  })
- const a=document.createElement('a');a.href=c.toDataURL();a.download=name+'-아바타.png';a.click()
- }catch(err){btn.textContent='다시 저장하기'}finally{URL.revokeObjectURL(url)}
+ if(finished){
+  const qr=new Image();qr.src=closetQR;await qr.decode()
+  g.fillStyle='#edf3ef';g.fillRect(0,1440,1080,240)
+  g.fillStyle='#214639';g.font='bold 39px sans-serif';g.fillText('KFTA  한국패션테라피협회',60,1530)
+  g.font='31px sans-serif';g.fillText('QR로 나만의 코디를 만들어 보세요.',60,1600)
+  g.drawImage(qr,1020-qr.width,1560-qr.height/2)
+ }
+ const blob=await new Promise(resolve=>c.toBlob(resolve,'image/png'))
+ if(!blob)throw new Error('PNG')
+ const filename='KFTA-'+name+'-코디.png'
+ if(share&&navigator.share&&navigator.canShare){
+  const files=[new File([blob],filename,{type:'image/png'})]
+  try{
+   if(navigator.canShare({files})){
+    await navigator.share({files,title:name+' · KFTA 내 코디'})
+    note.textContent='';return
+   }
+  }catch(e){if(e.name==='AbortError'){note.textContent='';return}}
+ }
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ if(note)note.textContent=share?'이 브라우저에서는 이미지로 저장해요. 저장한 파일을 대화창에 첨부해 주세요.':'코디 이미지 다운로드를 시작했어요.'
+ }catch(err){if(note)note.textContent='이미지를 만들지 못했어요. 다시 시도해 주세요.';else btn.textContent='다시 저장하기'}finally{btn.disabled=false;URL.revokeObjectURL(url)}
 }
 
 

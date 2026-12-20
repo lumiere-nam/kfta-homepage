@@ -459,6 +459,8 @@ main:has(.edition){max-width:960px;padding:0 0 22px}
 .fitPrograms a:after{content:'↗';margin-left:6px}
 .fitPrograms a:hover{text-decoration:underline}
 @media print{.fitActions,.fitPrograms,#fitMessage{display:none}}
+#homeShelf{display:block;margin:12px auto;padding:11px 22px;border-radius:24px;color:white;background:#214639;font-size:15px}
+#homeShelf[hidden]{display:none}
 .edition .lookActions .chosenPalette{padding:6px 6px 6px 12px;gap:9px;white-space:nowrap}
 .edition .chosenPalette>span.changeTone{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;min-height:40px;padding:0 14px;border-radius:8px;background:#214639;color:white;font-size:15px;font-weight:700}
 .changeTone:after{content:'';width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
@@ -1101,6 +1103,7 @@ function home(reveal=false){
  <h2 id="styleGuide">입고 싶은 스타일을 골라 보세요</h2></div>
  ${tabs(['여성복','남성복'],male,'gender')}
  </div>
+ <button id="homeShelf" onclick="shelf()" ${outfits.length?'':'hidden'}>내 옷장 · ${outfits.length}벌 보기</button>
  ${fashionPlate(reveal===true)}
  ${sportOn?tabs(['데일리 스포츠','요가·필라테스'],+['season4','yogamen'].includes(style),'sport'):''}
  ${hasStyle?paletteStep(reveal===true):''}
@@ -1320,7 +1323,7 @@ async function save(btn){
  }catch(e){btn.textContent='다시 저장하기'}finally{btn.disabled=false}
 }
 </script>
-<script src="assets/closet/fitting.js?v=22"></script>
+<script src="assets/closet/fitting.js?v=23"></script>
 <script>
 filterPink(new URLSearchParams(location.search).get('pink')==='0')
 const returnStyle=new URLSearchParams(location.search).get('outfit')

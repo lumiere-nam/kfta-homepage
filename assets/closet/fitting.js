@@ -979,46 +979,100 @@ function validLook(o){
  &&Array.isArray(f.cut)&&f.cut.length===6&&f.cut.every((v,i)=>valid(v,collections[i].length))
  &&Array.isArray(f.hues)&&f.hues.length===5&&f.hues.every(v=>valid(v,types[o.type].colors.length))
 }
-try{outfits=JSON.parse(localStorage.getItem(looksKey)||'[]').filter(validLook).slice(0,8).map(o=>{
- if(o.board!==1){o.fit.legacy=o.fit.hues.slice();o.board=1}
- return o
-})}catch{}
+let temporaryShelf=false
+function readLooks(){
+ if(temporaryShelf)return
+ try{
+  outfits=JSON.parse(localStorage.getItem(looksKey)||'[]').filter(validLook).slice(0,8).map(o=>{
+   if(o.board!==1){o.fit.legacy=o.fit.hues.slice();o.board=1}
+   return o
+  })
+ }catch{temporaryShelf=true}
+}
+readLooks()
+function updateShelfCount(){
+ const btn=document.querySelector('.shelfActions button[onclick="shelf()"]')
+ if(btn){
+  const text='내 옷장 '+outfits.length
+  btn.title=text;btn.setAttribute('aria-label',text);btn.querySelector('span').textContent=text
+ }
+ const homeShelf=document.getElementById('homeShelf')
+ if(homeShelf){
+  homeShelf.hidden=!outfits.length
+  homeShelf.textContent='내 옷장 · '+outfits.length+'벌 보기'
+ }
+}
+function syncShelf(){
+ readLooks()
+ updateShelfCount()
+}
+window.addEventListener('storage',e=>{if(e.key===looksKey||e.key===null)syncShelf()})
+window.addEventListener('pageshow',syncShelf)
+function changeShelf(fn){
+ const run=()=>{readLooks();fn();updateShelfCount()}
+ let started=false
+ try{
+  if(navigator.locks)return navigator.locks.request(looksKey,()=>{started=true;run()}).catch(err=>{
+   if(started)throw err
+   run()
+  })
+ }catch{}
+ run()
+}
 function storeLooks(){
- try{localStorage.setItem(looksKey,JSON.stringify(outfits));return true}catch{return false}
+ if(!temporaryShelf){
+  try{localStorage.setItem(looksKey,JSON.stringify(outfits));return true}catch{temporaryShelf=true}
+ }
+ return false
 }
 function keepLook(){
  const copy=structuredClone(fit)
  if(!choosingSpace){copy.scene=3;copy.light=0}
  if(hideCoat)copy.cut[1]=0
- const saved={fit:copy,type:fitTone,sex:male,board:1}
+ const saved={fit:copy,type:fitTone,sex:male,board:1,style}
  const note=document.getElementById('kept')
- if(outfits.some(o=>JSON.stringify(o)===JSON.stringify(saved))){note.textContent='이미 보관한 코디예요.';return}
- if(outfits.length>=8){note.textContent='옷장이 가득 찼어요. 한 벌을 지우면 새로 보관할 수 있어요.';return}
- outfits.unshift(saved)
- const ok=storeLooks()
- refreshFit()
- document.getElementById('kept').textContent=ok?'이 기기에 보관했어요.':'이 창에서만 보관할 수 있어요.'
+ return changeShelf(()=>{
+  if(outfits.some(o=>o.type===saved.type&&o.sex===saved.sex&&JSON.stringify(o.fit)===JSON.stringify(copy))){
+   note.textContent='이미 보관한 코디예요.';return
+  }
+  if(outfits.length>=8){note.textContent='옷장이 가득 찼어요. 한 벌을 지우면 새로 보관할 수 있어요.';return}
+  outfits.unshift(saved)
+  note.textContent=storeLooks()?'내 옷장에 보관했어요.':'이 창에서만 보관할 수 있어요. 이미지로도 저장해 주세요.'
+ })
 }
 function shelf(){
+ syncShelf()
  const modal=document.createElement('dialog')
  modal.id='savedLooks'
+ modal.looks=outfits.slice()
  modal.innerHTML=`<div class="row"><b>내 옷장 · ${outfits.length} / 8</b><button onclick="this.closest('dialog').close()">닫기 ×</button></div>
  <div class="shelf">${outfits.map((o,i)=>{
  const old=male,prev=fitTone;male=o.sex;fitTone=o.type
  const image=plate(o.fit,fullFrame).replaceAll('f0x0z','stored'+i+'z')
  male=old;fitTone=prev
  return `<div><button onclick="restoreLook(${i})">${image}${types[o.type].name}<br>꺼내 입기</button><button class="link" onclick="removeLook(${i})">삭제</button></div>`
- }).join('')}</div><p>${outfits.length?'이 브라우저에 저장한 코디예요.':'마음에 드는 옷을 입히고 ‘보관하기’를 눌러 보세요.'}</p>`
+ }).join('')}</div><p>${temporaryShelf?'이 창에서만 볼 수 있는 옷장이에요.':outfits.length?'이 브라우저에 저장한 코디예요.':'마음에 드는 옷을 입히고 ‘보관’를 눌러 보세요.'}</p>`
  modal.onclose=()=>modal.remove();document.body.append(modal);modal.showModal()
 }
 function removeLook(i){
+ const modal=document.getElementById('savedLooks')
+ const item=modal.looks[i]
  if(!confirm('이 코디를 옷장에서 지울까요?'))return
- outfits.splice(i,1);storeLooks();document.getElementById('savedLooks').remove();refreshFit();shelf()
+ return changeShelf(()=>{
+  const index=outfits.findIndex(o=>JSON.stringify(o)===JSON.stringify(item))
+  if(index>=0){outfits.splice(index,1);storeLooks()}
+  if(modal.open){modal.remove();shelf()}
+ })
 }
 function restoreLook(i){
- const o=outfits[i]
- document.getElementById('savedLooks').close()
- if(male!==o.sex){male=o.sex;style=catalogs[male][0];start(tone);fitting()}
+ const modal=document.getElementById('savedLooks')
+ const o=modal.looks[i]
+ modal.close()
+ male=o.sex
+ const allowed=catalogs[male].concat(male?'yogamen':'season4')
+ style=allowed.includes(o.style)?o.style:catalogs[male][0]
+ hasStyle=true
+ start(o.type,true)
  fit=structuredClone(o.fit);choosingSpace=!!fit.light||(fit.scene!=null&&fit.scene!==3);fitTone=o.type;hideCoat=false;category=0;bust=false;refreshFit()
 }
 function wardrobeDoor(){

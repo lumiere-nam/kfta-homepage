@@ -300,10 +300,12 @@ function colorCover(i,action){
 function rememberPalette(i){
  try{localStorage.setItem('kfta.styling.palette.v1',types[i].en.toLowerCase().replace(' ','-'))}catch{}
 }
+const outfitParam=new URLSearchParams(location.search).get('outfit')
+const returnToLook=/^(0-(season[0234]|edit0)|1-(suit|season0|active|yogamen))$/.test(outfitParam)
 function result(i,personal,fromList=false){
  if(personal||fromList)rememberPalette(i)
  const t=types[i]
- render(`<section class="panel">${colorCover(i,`<a class="primary continue" onclick="rememberPalette(${i})" href="color-play.html?v=19&palette=${t.en.toLowerCase().replace(' ','-')}">내 색으로 스타일 고르기 <span>→</span></a>`)}<div class="eyebrow">${personal?'MY PERSONAL COLOR':'COLOR LIBRARY'} · 0${i+1}</div>
+ render(`<section class="panel">${colorCover(i,`<a class="primary continue" onclick="rememberPalette(${i})" href="color-play.html?v=21&${returnToLook?'outfit='+outfitParam+'&':''}palette=${t.en.toLowerCase().replace(' ','-')}">${returnToLook?'선택한 옷으로 코디하기':'내 색으로 스타일 고르기'} <span>→</span></a>`)}<div class="eyebrow">${personal?'MY PERSONAL COLOR':'COLOR LIBRARY'} · 0${i+1}</div>
  <div class="result"><h2>${t.name}</h2>
  <em>${t.tone} · ${t.en}</em><p class="mood">${t.mood}</p><div class="duo">${outfit(i)}
  <div class="swatches">${t.colors.map(([n,c])=>`<div><i style="background:${c}"></i>${n}</div>`).join('')}</div>

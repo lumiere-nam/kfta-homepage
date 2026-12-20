@@ -738,8 +738,8 @@ function sceneButtons(){
  </div><div id="fitMessage" role="status"></div>
  <nav class="fitPrograms" aria-label="한국패션테라피협회 프로그램">
  <b>한국패션테라피협회와 함께하기</b>
- <a target="_blank" rel="noopener" href="https://xn--3e0bu4ql8h0sq7fckteigx7cw5a.kr/academy_oneday_color.html?utm_source=kfta_closet&utm_medium=referral&utm_campaign=look">원데이 클래스 · 나의 컬러 팔레트 맵</a>
- <a target="_blank" rel="noopener" href="https://xn--3e0bu4ql8h0sq7fckteigx7cw5a.kr/consulting_mindcolor.html?utm_source=kfta_closet&utm_medium=referral&utm_campaign=look">1:1 마인드 컬러 컨설팅</a>
+ <a target="_blank" rel="noopener" href="https://xn--3e0bu4ql8h0sq7fckteigx7cw5a.kr/academy_oneday_closet.html?utm_source=kfta_closet&utm_medium=referral&utm_campaign=look">옷장 다이어트 · 내 옷으로 코디하기</a>
+ <a target="_blank" rel="noopener" href="https://xn--3e0bu4ql8h0sq7fckteigx7cw5a.kr/consulting_branding.html?utm_source=kfta_closet&utm_medium=referral&utm_campaign=look">1:1 퍼스널 이미지 브랜딩 · 룩북 제작</a>
  <a target="_blank" rel="noopener" href="https://xn--3e0bu4ql8h0sq7fckteigx7cw5a.kr/contact.html?utm_source=kfta_closet&utm_medium=referral&utm_campaign=look">기업·학교·기관 출강 문의</a>
  </nav></section>`
 }

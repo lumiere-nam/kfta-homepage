@@ -44,7 +44,7 @@ progress::-webkit-progress-value{background:#345944}
 .test button{flex:1;font-size:14px;padding:12px 2px}
 dialog{width:min(94%,600px);padding:0;border:0;border-radius:8px;color:inherit}
 dialog::backdrop{background:#19291fe0}
-#field{height:48vh}
+#field{height:44vh}
 .pad{padding:16px}
 .strip{display:flex;margin:10px auto 0;max-width:185px}
 .strip i{flex:1;height:18px}
@@ -99,13 +99,21 @@ footer{font-size:11px;flex-wrap:wrap}progress{margin-bottom:20px}
 .combo strong{font:600 14px sans-serif}
 .combo>div{flex:1}.combo .strip{max-width:none;margin:0 0 4px}.combo i{height:32px}.combo i:first-child{flex:2}
 .continue{margin-top:18px;text-decoration:none;font-size:clamp(15px,4vw,18px);font-weight:bold;border-radius:6px}.panel>.primary:last-of-type:is(button){background:transparent;color:#314a40;border:1px solid #bec8c1}.colorCover{max-width:380px;margin:auto;text-align:center;padding:0 0 24px}.colorCover h2{margin:12px 0;font-size:30px}.bands{display:flex;height:20px;margin:10px 0}.bands i{flex:1}.colorCover a,.colorCover .go{display:flex;justify-content:space-between;margin:14px auto 0;background:#222;color:white;font-weight:bold;padding:15px 18px;font-size:16px;width:100%;text-decoration:none;border-radius:7px;box-sizing:border-box}@media print{.colorCover{display:none}}
-@media screen{.colorCover+.eyebrow,.colorCover~.result>h2{display:none}}</style>
+@media screen{.colorCover+.eyebrow,.colorCover~.result>h2{display:none}}.easy canvas,.easy svg,.tone{display:block;width:100%;margin:0 auto 12px;border-radius:5px}
+.easy canvas{width:86%;margin-top:12px}
+.easy h2{margin:20px 0 8px}
+.easy p{font-size:15px;margin:0 0 18px}
+.tone{height:clamp(110px,24vh,195px)}
+.enlarge{justify-content:center;margin-bottom:7px;font-size:15px}
+.pad button[aria-pressed=true]{outline:2px solid #204435}
+.pad .test button{background:var(--tone);color:var(--ink)}
+.words .answer{justify-content:center}.easy h2{max-width:16em;margin-inline:auto;text-wrap:balance}.grid .strip{display:flex;height:12px;margin-top:9px}.grid .strip i{flex:1}</style>
 <header><div><strong>KFTA</strong> 한국패션테라피협회</div><button class="link" id="nav"></button></header>
 <main id="app" tabindex="-1" style="outline:none"></main>
 <footer><span>© 한국패션테라피협회</span><span>퍼스널컬러 스타일링 자가진단</span></footer>
-<dialog id="viewer"><div id="field"></div><div class="pad"><p>거울 앞에서 화면을 턱 아래로</p>
+<dialog id="viewer"><div id="field"></div><div class="pad"><p><b id="checkPoint"></b><br>거울 앞에서 화면을 턱 아래에 대고<br>두 색을 번갈아 눌러 보세요.</p>
 <div class="test"><button onclick="showColor(0)" id="a"></button><button onclick="showColor(1)" id="b"></button></div>
-<button class="primary" onclick="viewer.close()">비교 마치기 <span>✓</span></button></div></dialog>
+<button class="primary" onclick="viewer.close()">닫고 색 고르기 <span>✓</span></button></div></dialog>
 <script>
 const types=[
 ['봄 라이트','Spring Light','햇살처럼 가벼운 복숭아빛','크림 블라우스와 베이지 팬츠에 피치색 가방을 더해 보세요.|얇은 실크 소재가 은은한 광택을 더해 줘요.','크림 FFF0CA|피치 FFB995|살구 FFCE8E|레몬 FFE488|민트 9DE3C2|하늘 9FDCE9'],
@@ -163,9 +171,9 @@ function home(){
  screen=home
  render(`<section class="hero"><div class="copy"><div class="eyebrow">PERSONAL COLOR</div>
  <h1>퍼스널컬러 찾기</h1>
- <p>그림을 보고 평소 내 모습을 떠올려 보세요.</p>
- <button class="primary" onclick="start(true)">그림으로 시작하기 <span>15문항 &nbsp; →</span></button>
- <button class="link alternate" onclick="start(false)">거울로 두 색 비교하기 · 9문항 ↗</button></div>${collection()}</section>`,'8타입 보기 ↗',gallery)
+ <p>내 모습과 평소 경험을 체크하고<br>거울로 두 가지 색을 비교해 보세요.</p>
+ <button class="primary" onclick="start(true)">내 색 찾기 시작 <span>10문항 &nbsp; →</span></button>
+ <button class="link alternate" onclick="start(false)">거울로만 비교하기 · 2문항 ↗</button></div>${collection()}</section>`,'8타입 보기 ↗',gallery)
 }
 const looks=[
  ['#ffedc9','#d5b892','#ff977e','크림 블라우스 · 베이지 팬츠 · 피치 백'],
@@ -190,105 +198,113 @@ function gallery(){
  render(`<section class="panel"><div class="eyebrow">COLOR LIBRARY</div><h2>8가지 컬러 팔레트</h2><p>눌러서 스타일링 보기</p>
  <div class="grid">${types.map((t,i)=>`<button onclick="result(${i},false)">${outfit(i)}${t.name}<div class="strip">${t.colors.map(c=>`<i style="background:${c[1]}"></i>`).join('')}</div></button>`).join('')}</div></section>`,'← 돌아가기',screen)
 }
-// 각 단계의 첫 번째 계열이 과반이면 0, 두 번째 계열이면 1
-const majority=start=>Number(answers.slice(start,start+3).reduce((a,b)=>a+b,0)>=2)
-const season=()=>majority(0)+2*majority(3)
-const rounds=[
- ['살구색 FFAE87|장밋빛 F79DB8','버터 옐로 F6DF91|라벤더 D3C1FA','토마토 레드 E74932|베리 레드 D82B63'],
- ['밝은 회색 D2D2D2|짙은 회색 454545','라이트 민트 A5E4C3|딥 그린 235744','밀짚색 F4D988|황갈색 995B21'],
- ['밝은 회색 D2D2D2|짙은 회색 454545','파우더 블루 B4D5F9|네이비 22365F','연보라 D8C6F8|자두 562B60'],
- ['피치 FFB995|코랄 FF634E','레몬 FFE488|망고 FFCA31','민트 9DE3C2|터쿼이즈 11BEB1'],
- ['벚꽃 F8C7DB|말린 장미 C58B9D','라일락 D6C7FB|모브 A688A6','소라 A9D3FC|블루 그레이 879EB5'],
- ['카멜 BF9464|초콜릿 542F26','시나몬 BC795D|벽돌 A64327','올리브 96945F|포레스트 354D2E'],
- ['체리 E41248|와인 86183E','코발트 214AEC|미드나이트 18294A','푸시아 E11C99|자두 532655']
+function sample(cv,c,eye){
+ const g=cv.getContext('2d');cv.height=200;cv.width=200
+ if(eye){
+ const r=g.createRadialGradient(100,100,26,100,100,90);r.addColorStop(0,'#161317');r.addColorStop(.29,c);r.addColorStop(.86,c);r.addColorStop(1,'#19181b')
+ g.beginPath();g.arc(100,100,89,0,7);g.fillStyle=r;g.fill()
+ for(let j=0;j<300;j++){g.save();g.translate(100,100);g.rotate(j*.11);g.strokeStyle=j%3?'#fff2':'#0003';g.beginPath();g.moveTo(0,35+j%20);g.lineTo(0,70+j%13);g.stroke();g.restore()}
+ g.fillStyle='#131217';g.beginPath();g.arc(100,100,36,0,7);g.fill();g.fillStyle='#fffd';g.beginPath();g.arc(72,70,14,0,7);g.fill()
+ }else{
+ g.fillStyle=c;g.fillRect(0,0,200,200)
+ for(let j=-60;j<270;j++){g.strokeStyle=j%3?'#16101733':'#fff3';g.beginPath();g.moveTo(j,0);g.bezierCurveTo(j+30,80,j-65,114,j-39,200);g.stroke()}
+ let r=g.createLinearGradient(0,0,30,200);['#0004','#fff3','#fff0','#0005','#fff1'].forEach((v,i)=>r.addColorStop(i/4,v));g.fillStyle=r;g.fillRect(0,0,200,200)
+ }
+}
+const questions=[
+ {kind:'hair',title:'내 원래 머리색은?',hint:'염색했다면 뿌리 쪽을 봐요.',options:['갈색','회색·검정'],colors:['#845232','#2b292e'],warm:1},
+ {kind:'eyes',title:'내 눈동자 색은?',hint:'컬러 렌즈를 뺀 내 눈을 떠올려요.',options:['밝은 갈색','짙은 갈색'],colors:['#a77542','#442a21'],depth:1},
+ {kind:'sun',title:'햇볕을 오래 쬐면 내 피부는?',hint:'지난여름 야외 활동 후를 떠올려요.',options:['쉽게 갈색으로 타요','먼저 빨갛게 돼요'],warm:1},
+ {kind:'skin',title:'내 맨얼굴은 어떤 빛에 더 가깝나요?',hint:'자연광에서 내 볼과 턱을 살펴봐요.',options:['노란 기','붉은 기'],warm:1},
+ {kind:'metal',title:'내게 더 잘 어울렸던 액세서리는?',hint:'착용해 본 반지나 귀걸이를 떠올려요.',options:['골드','실버'],colors:['#b57a27','#87919e'],warm:1},
+ {kind:'lip',title:'내게 더 잘 어울렸던 립스틱은?',hint:'발라 본 색 중에서 골라요.',options:['오렌지·피치','핑크'],colors:['#ef7548','#e34b8b'],warm:1},
+ {kind:'tee',title:'내게 더 잘 어울렸던 티셔츠는?',hint:'평소 입었던 옷을 떠올려요.',options:['아이보리·베이지','새하얀 흰색'],colors:['#f2e3c6','#fff'],warm:1},
+ {kind:'mood',title:'내가 자주 듣는 말은?',hint:'내 인상에 대해 들었던 말을 골라요.',options:['발랄해요 · 사랑스러워요','청순해요 · 깨끗해 보여요','성숙해요 · 이국적이에요','시크해요 · 카리스마 있어요'],warm:1,depth:1},
+ {kind:'mirror',title:'어떤 색을 턱 밑에 댔을 때 내 얼굴빛이 덜 변하나요?',hint:'거울로 내 맨얼굴을 먼저 보고, 두 색을 번갈아 대 봐요.',options:['크림색','연한 하늘색'],colors:['#ffdfa3','#badffd'],warm:3},
+ {kind:'mirror',title:'어떤 색을 댔을 때 내 눈 밑이 덜 어두워 보이나요?',hint:'거울 속 내 눈 밑만 살펴봐요.',options:['밝은 회색','짙은 회색'],colors:['#dbdcde','#454651'],depth:3}
 ]
-const items='assets/kfta-color-items.png'
-const knitArt='assets/kfta-gray-knit.png'
-const pairedArt="assets/kfta-color-pairs.png"
-// Five votes per dimension: warm/cool, light/deep, soft/clear. Only numeric answers count. Keep 'neither' distinct from null for review.
-const prompts=[
- ['더 잘 어울렸던 주얼리는?','골드','실버',0,0],
- ['검은 목폴라를 입으면?','얼굴이 또렷해 보여요','얼굴이 그늘져 보여요',1],
- ['빨간 스카프를 두르면?','스카프만 눈에 띄어요','얼굴에 생기가 돌아요',0],
- ['크림색 셔츠를 입으면?','얼굴이 노랗게 보여요','얼굴빛이 편안해 보여요',1],
- ['어느 니트가 더 잘 어울리나요?','밝은 회색','짙은 회색',0,'knit'],
- ['흑백 줄무늬를 입으면?','인상이 또렷해 보여요','무늬만 눈에 띄어요',1],
- ['카멜색 코트를 입으면?','혈색이 좋아 보여요','얼굴이 칙칙해 보여요',0],
- ['짙은 남색 재킷을 입으면?','얼굴이 또렷해 보여요','색이 무겁게 느껴져요',1],
- ['선명한 핑크 립을 바르면?','입술만 도드라져요','얼굴 전체가 생기 있어요',0],
- ['더 잘 어울리는 빨간 셔츠는?','토마토 레드','라즈베리',0,2],
- ['얼굴이 더 환해 보이는 목도리는?','하늘색','남색',0,4],
- ['더 잘 어울리는 초록 티셔츠는?','차분한 세이지','선명한 초록',0,6],
- ['나에게 어울리는 코트는?','베이지','회색',0,3],
- ['더 잘 어울리는 재킷은?','짙은 갈색','크림색',1,5],
- ['더 자연스럽게 어울리는 모자는?','선명한 보라','부드러운 모브',1,7]
-]
+let firstStep=0
 function start(mode){
- easy=mode;answers=[];step=0;quiz()
+ easy=mode; answers=[]; firstStep=mode?0:questions.findIndex(q=>q.kind==='mirror');step=firstStep;quiz()
 }
-function simpleQuiz(){
- const [q,a,b,first,index]=prompts[step]
- const compare=index!==undefined
- const cards=[a,b].map((text,j)=>{
-  const pos=index==='knit'?j:index*2+j
-  const pic=index==='knit'
-   ?`<i style="background-image:url('${knitArt}');background-size:200% 100%;background-position:${j*100}% 0"></i>`
-   :compare?`<i style="background-image:url('${pairedArt}');background-position:${pos%4*100/3}% ${Math.floor(pos/4)*100/3}%"></i>`:''
-  return `<button class="answer" aria-pressed="${answers[step]===(first^j)}" onclick="pick(${first^j})">${pic}${text}${compare?'':'<span>›</span>'}</button>`
- }).join('')
- render(`<section class="panel easy"><div class="row"><button class="link" onclick="if(step){step--;quiz()}else home()">← 이전</button><span>${String(step+1).padStart(2,'0')} / ${prompts.length}</span></div>
- <progress value="${step+1}" max="${prompts.length}" aria-label="진행도"></progress>
- ${compare?'':`<div class="item" style="background-image:url('${items}');background-position:${step%3*50}% ${Math.floor(step/3)*50}%" aria-hidden="true"></div>`}
- <h2>${q}</h2>
- <div class="${compare?'compare':''}">${cards}</div>
- ${compare?`<button class="neither" aria-pressed="${answers[step]==='neither'}" onclick="pick('neither')">둘 다 안 어울려요</button>`:''}
- <button class="link skip" aria-pressed="${answers[step]===null}" onclick="pick(null)">잘 모르겠어요</button></section>`,'8타입 보기 ↗',gallery)
-}
-function pick(v){
- answers[step]=v
- step++
- if(!easy)answers.length=step
- if(step===(easy?prompts.length:9))finish()
- else quiz()
-}
-function candidates(votes){
- const sums=[0,0,0]
- votes.forEach((v,j)=>{if(v===0||v===1)sums[j%3]+=v?1:-1})
- // Index pairs follow the display order in types.
- return [[0,0,0],[0,0,1],[1,0,1],[1,0,0],[0,1,0],[0,1,1],[1,1,1],[1,1,0]]
- .flatMap((bits,i)=>bits.every((v,j)=>!sums[j]||v===Number(sums[j]>0))?[i]:[])
-}
-function edit(){step=easy?prompts.length-1:8;quiz()}
-function finish(){
- screen=finish
- if(!easy)return result(2*season()+majority(6),true)
- const ids=candidates(answers)
- if(ids.length===1)return result(ids[0],true)
- const few=ids.length>2
- render(`<section class="panel"><h2>${few?'답이 조금 더 필요해요':'두 타입을 함께 살펴보세요'}</h2>
- <p>${few?'답을 다시 고르거나 아래 스타일을 둘러보세요.':'두 스타일 중 더 익숙한 룩을 눌러 보세요.'}</p>
- <div class="test"><button onclick="step=0;quiz()">답 살펴보기</button><button onclick="home()">처음으로</button></div>
- <div class="grid">${ids.map(i=>`<button onclick="result(${i},false,true)">${outfit(i)}${types[i].name}</button>`).join('')}</div></section>`,'← 응답 수정',edit)
+function illustration(q,i){
+ const color=q.colors?.[i]
+ const svg=body=>`<svg viewBox="0 0 150 145" aria-hidden="true">${body}</svg>`
+ switch(q.kind){
+ case 'hair':case 'eyes':return '<canvas aria-hidden="true"></canvas>'
+ case 'lip':return `<svg viewBox="0 0 150 145" aria-hidden="true"><path d="M57 78V35 Q57 6 93 27V78" fill="${q.colors[i]}"/><ellipse cx="75" cy="25" rx="19" ry="7" transform="rotate(16 75 25)" fill="#fff" opacity=".23"/><path fill="#ceb18a" d="M53 65h44v35H53z"/><path fill="#fce7c4" d="M58 65h6v35h-6z"/><path fill="#252024" d="M47 93h56v47H47z"/><path stroke="#ceb18a" stroke-width="3" d="M47 100h56"/></svg>`
+ case 'tee':return svg(`<path d="M53 20L29 31 5 65 30 80 39 67V130H111V67L120 80 145 65 121 31 97 20Q75 43 53 20Z" fill="${color}" stroke="#bcb9b3"/><path d="M49 22Q75 52 101 22M39 123H111M39 67L33 36M111 67L117 36" fill="none" stroke="#d1ccc2"/>`)
+ case 'metal':return svg(`<defs><linearGradient id="band${i}" x2="1" y2="1"><stop stop-color="${color}"/><stop offset=".3" stop-color="${i?'#edf0f2':'#ffe3a5'}"/><stop offset=".55" stop-color="${color}"/><stop offset=".8" stop-color="${i?'#dfe4e8':'#ffdf89'}"/><stop offset="1" stop-color="${color}"/></linearGradient></defs><g transform="rotate(-25 75 72)" fill="none"><ellipse cx="75" cy="77" rx="52" ry="34" stroke="${color}" stroke-width="15"/><ellipse cx="75" cy="71" rx="52" ry="34" stroke="url(#band${i})" stroke-width="15"/></g>`)
+ case 'sun':case 'skin':{
+  const tones=q.kind==='sun'?(i?['#f49381','#ce635b','#9b514a']:['#d1986c','#af7451','#794936']):(i?['#f5c6bd','#cd8a79','#894e46']:['#f7d6a2','#d6a36b','#915e34'])
+  return svg(tones.map((c,j)=>`<rect x="${12+j*42}" y="24" width="42" height="97" fill="${c}"/>`).join(''))
+ }
+ case 'mirror':return `<span class="tone" style="background:${color}"></span>`
+ default:return ''
+ }
 }
 function quiz(){
  screen=quiz
- if(easy)return simpleQuiz()
- const phase=Math.floor(step/3),round=phase===0?0:phase===1?1+majority(0):3+season()
- pair=rounds[round][step%3].split('|').map((s,v)=>({name:s.slice(0,-7),hex:'#'+s.slice(-6),v}))
- if(step%2)pair.reverse()
- render(`<section class="panel"><div class="row"><button class="link" onclick="if(step){step--;quiz()}else home()">← 이전</button><b>${['색의 온도','색의 밝기','계절 안의 색감'][phase]}</b><span>0${step+1} / 09</span></div>
- <progress value="${step+1}" max="9" aria-label="진행도"></progress>
- <h2>${['얼굴빛이 더 고른 쪽은?','눈매가 더 또렷한 쪽은?','얼굴이 먼저 보이는 쪽은?'][step%3]}</h2>
- <p>어울리는 색을 눌러 주세요.</p>
- <div class="pair">${pair.map((c,i)=>`<button class="choice" aria-pressed="${answers[step]===c.v}" onclick="choose(${i})"><span class="chip" style="background:${c.hex}"></span><b>${'AB'[i]} · ${c.name}</b></button>`).join('')}</div>
- <button class="primary" onclick="showColor(0);viewer.showModal()">두 색 크게 비교하기 <span>↗</span></button>
- <small>같은 조명에서 · 야간 모드 끄기</small></section>`,'8타입 보기 ↗',gallery)
+ const q=questions[step],mirror=q.kind==='mirror'
+ const count=questions.length-firstStep,current=step-firstStep+1
+ if(mirror)pair=q.options.map((name,i)=>({name,hex:q.colors[i]}))
+ const cards=q.options.map((label,i)=>`<button class="answer" aria-pressed="${answers[step]===i}" onclick="pick(${i})">${illustration(q,i)}${label}</button>`).join('')
+ render(`<section class="panel easy">
+ <div class="row"><button class="link" onclick="if(step>firstStep){step--;quiz()}else home()">← 이전</button><b>${mirror?'거울 비교':'나의 체크리스트'}</b><span>${current} / ${count}</span></div>
+ <progress value="${current}" max="${count}" aria-label="진행도"></progress>
+
+ <h2>${q.title}</h2><p>${q.hint}</p>
+ ${mirror?'<button class="primary enlarge" onclick="showColor(0);viewer.showModal()">두 색 크게 비교하기 ↗</button>':''}
+ <div class="${q.kind==='mood'?'words':'compare'}">${cards}</div>
+ <button class="link skip" aria-pressed="${answers[step]===null}" onclick="pick(null)">${mirror?'차이가 없거나 잘 모르겠어요':q.kind==='lip'?'쓰지 않거나 다른 색이에요':'잘 모르겠어요'} · 건너뛰기</button></section>`,'8타입 보기 ↗',gallery)
+ app.querySelectorAll('canvas').forEach((cv,i)=>sample(cv,q.colors[i],q.kind==="eyes"))
+}
+function pick(v){
+ answers[step++]=v
+ if(step===questions.length)finish()
+ else quiz()
+}
+function candidates(votes){
+ // 체크리스트는 보조 단서로 사용하고 거울 비교에 더 큰 가중치를 둔다.
+ if(votes.filter(v=>Number.isInteger(v)).length<2)return types.map((_,i)=>i)
+ let warmth=0,depth=0
+ votes.forEach((v,i)=>{
+  if(v==null)return
+  const q=questions[i]
+  warmth+=(v%2?1:-1)*(q.warm||0)
+  const deep=q.kind==='mood'?v>=2:v===1
+  depth+=(deep?1:-1)*(q.depth||0)
+ })
+ // 체크리스트만으로 같은 계절의 두 세부 타입을 단정하지 않는다.
+ return types.flatMap((_,i)=>{
+  const season=Math.floor(i/2)
+  if(warmth&&season%2!==Number(warmth>0))return []
+  if(depth&&(season>=2)!==(depth>0))return []
+  return [i]
+ })
+}
+function edit(){step=questions.length-1;quiz()}
+function finish(){
+ screen=finish
+ const ids=candidates(answers)
+
+ const few=ids.length>2
+ render(`<section class="panel"><h2>${few?'조금 더 비교해 볼까요?':types[ids[0]].name.split(' ')[0]+' 팔레트 두 가지'}</h2>
+ <p>${few?'건너뛴 질문을 다시 보거나 색을 직접 둘러보세요.':'내 답을 바탕으로 고른 두 타입이에요. 눌러서 코디를 살펴보세요.'}</p>
+ <div class="test"><button onclick="step=firstStep;quiz()">답 살펴보기</button><button onclick="home()">처음으로</button></div>
+ <div class="grid">${ids.map(i=>`<button onclick="result(${i},false,true)">${outfit(i)}${types[i].name}<div class="strip">${types[i].colors.map(c=>`<i style="background:${c[1]}"></i>`).join('')}</div></button>`).join('')}</div></section>`,'← 응답 수정',edit)
 }
 function showColor(i){
+ $('checkPoint').textContent=questions[step].title
  $('field').style.background=pair[i].hex
- pair.forEach((c,j)=>$('ab'[j]).textContent=(i===j?'✓ ':'')+'AB'[j]+' · '+c.name)
+ pair.forEach((c,j)=>{
+  const btn=$('ab'[j])
+  btn.textContent=(i===j?'✓ ':'')+c.name
+  btn.setAttribute('aria-pressed',i===j)
+  btn.style.setProperty('--tone',c.hex)
+  btn.style.setProperty('--ink',c.hex==='#454651'?'white':'#101918')
+ })
 }
-function choose(i){pick(pair[i].v)}
 function colorCover(i,action){
  const t=types[i]
  return `<div class="colorCover">
@@ -296,9 +312,13 @@ function colorCover(i,action){
  ${action}</div>`
 }
 
+function rememberPalette(i){
+ try{localStorage.setItem('kfta.styling.palette.v1',types[i].en.toLowerCase().replace(' ','-'))}catch{}
+}
 function result(i,personal,fromList=false){
+ if(personal||fromList)rememberPalette(i)
  const t=types[i]
- render(`<section class="panel">${colorCover(i,`<a class="primary continue" href="color-play.html?palette=${t.en.toLowerCase().replace(' ','-')}">${personal?'내 옷장 열기':'이 색으로 옷장 열기'} <span>→</span></a>`)}<div class="eyebrow">${personal?'MY PERSONAL COLOR':'COLOR LIBRARY'} · 0${i+1}</div>
+ render(`<section class="panel">${colorCover(i,`<a class="primary continue" onclick="rememberPalette(${i})" href="color-play.html?palette=${t.en.toLowerCase().replace(' ','-')}">${personal||fromList?'내 코디 완성하기':'이 색으로 옷장 열기'} <span>→</span></a>`)}<div class="eyebrow">${personal?'MY PERSONAL COLOR':'COLOR LIBRARY'} · 0${i+1}</div>
  <div class="result"><h2>${t.name}</h2>
  <em>${t.tone} · ${t.en}</em><p class="mood">${t.mood}</p><div class="duo">${outfit(i)}
  <div class="swatches">${t.colors.map(([n,c])=>`<div><i style="background:${c}"></i>${n}</div>`).join('')}</div>
@@ -306,7 +326,7 @@ function result(i,personal,fromList=false){
 
  <div class="test"><button onclick="saveCard(${i})">결과 카드 저장 ↓</button><button onclick="gallery()">8타입 보기</button></div>
  ${styling(i)}
- <button class="primary" onclick="home()">${personal?'다시 하기':'처음으로'} <span>→</span></button><small>${personal&&easy?'평소 경험을 바탕으로 한 스타일링 추천이에요.':'조명과 화면에 따라 달라지는 참고 결과예요.'}</small></section>`,personal?'← 응답 수정':'← 목록으로',personal?edit:fromList?finish:gallery)
+ <button class="primary" onclick="home()">${personal?'다시 하기':'처음으로'} <span>→</span></button><small>${fromList?'자가 체크로 살펴보는 참고용 팔레트예요.':'조명과 화면에 따라 달라지는 참고 결과예요.'}</small></section>`,personal?'← 응답 수정':'← 목록으로',personal?edit:fromList?finish:gallery)
 }
 async function saveCard(i){
  const t=types[i],c=document.createElement('canvas'),x=c.getContext('2d')

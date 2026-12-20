@@ -833,7 +833,7 @@ function refreshFit(){
  <div class="cabinet ${sceneId===2?'':sceneId===3?'theatre clean':'theatre'}">${sceneId===2?'':setBackdrop(sceneId)}<div class="figure">${plate(visible,view)}</div>${lighting()}
  ${sceneId===2?'<div class="doors" onclick="wardrobeDoor()"><i></i><i></i></div>':''}</div>
  ${sceneId===2?tool('closet','옷장 닫기','wardrobeDoor()','doorSwitch'):''}${choosingSpace?'':tool(bust?'shrink':'zoom',bust?'전신 보기':'상반신 보기','bust=!bust;refreshFit()','zoom')}
- <div class="shelfActions">${tool('heart','보관','keepLook()')}${tool('closet','내 옷장 '+outfits.length,'shelf()')}${choosingSpace?'':tool('undo','처음 옷','resetFit()')}${tool('print','인쇄','printDoll()','printDoll')}${choosingSpace?'':tool('save','저장','exportFit(this)','downloadFit')}</div>
+ <div class="shelfActions">${tool('heart','보관','keepLook()')}${tool('closet','스타일북 '+outfits.length,'shelf()')}${choosingSpace?'':tool('undo','처음 옷','resetFit()')}${tool('print','인쇄','printDoll()','printDoll')}${choosingSpace?'':tool('save','저장','exportFit(this)','downloadFit')}</div>
  ${choosingSpace?'':'<button class="filmBtn nextSpace" onclick="spaceStep(true)">코디 완성 · 공간 선택 →</button>'}<div id="kept" role="status"></div>
  </div>${choosingSpace?sceneButtons():`<div class="wardrobe">${menu([8,0,1,2,3,4])}${menu([6,5,7,9,10])}${closetControls()}</div>`}</div>`
  bindDoll(target)
@@ -993,13 +993,13 @@ readLooks()
 function updateShelfCount(){
  const btn=document.querySelector('.shelfActions button[onclick="shelf()"]')
  if(btn){
-  const text='내 옷장 '+outfits.length
+  const text='스타일북 '+outfits.length
   btn.title=text;btn.setAttribute('aria-label',text);btn.querySelector('span').textContent=text
  }
  const homeShelf=document.getElementById('homeShelf')
  if(homeShelf){
-  homeShelf.hidden=!outfits.length
-  homeShelf.textContent='내 옷장 · '+outfits.length+'벌 보기'
+  homeShelf.hidden=false
+  homeShelf.textContent='♡ 내 스타일북 · '+outfits.length+'벌'
  }
 }
 function syncShelf(){
@@ -1035,29 +1035,225 @@ function keepLook(){
   if(outfits.some(o=>o.type===saved.type&&o.sex===saved.sex&&JSON.stringify(o.fit)===JSON.stringify(copy))){
    note.textContent='이미 보관한 코디예요.';return
   }
-  if(outfits.length>=8){note.textContent='옷장이 가득 찼어요. 한 벌을 지우면 새로 보관할 수 있어요.';return}
+  if(outfits.length>=8){note.textContent='스타일북이 가득 찼어요. 한 벌을 지우면 새로 보관할 수 있어요.';return}
   outfits.unshift(saved)
-  note.textContent=storeLooks()?'내 옷장에 보관했어요.':'이 창에서만 보관할 수 있어요. 이미지로도 저장해 주세요.'
+  bookCount('saved');bookCount('style'+saved.sex+saved.style)
+  note.textContent=storeLooks()?'내 스타일북에 보관했어요.':'이 창에서만 보관할 수 있어요. 이미지로도 저장해 주세요.'
  })
+}
+const bookStatsKey='kfta-stylebook-counts-v1'
+function bookStats(){
+ try{return JSON.parse(localStorage.getItem(bookStatsKey))||{}}catch{return {}}
+}
+function bookCount(key){
+ try{
+  const totals=bookStats()
+  totals[key]=(Number(totals[key])||0)+1
+  localStorage.setItem(bookStatsKey,JSON.stringify(totals))
+ }catch{}
+}
+function bookReport(){
+ const data=bookStats()
+ const rows=[['방문 세션',data.visits],['재방문 세션',data.returns],['보관 횟수',data.saved],['스타일북 열기',data.open],['비교하기',data.compare],['스타일북 다운로드',data.download],['공유 창 완료',data.share],['상담 링크 클릭',data.contact],['출강 문의 링크 클릭',data.lecture]]
+ for(const sex of [0,1])for(const key of catalogs[sex].concat(sex?'yogamen':'season4')){
+  rows.push([(sex?'남성복 ':'여성복 ')+names[key]+' 보관',data['style'+sex+key]])
+ }
+ const modal=document.createElement('dialog')
+ modal.className='bookReport'
+ modal.innerHTML='<button class="link" onclick="this.closest(\'dialog\').close()">닫기 ×</button><h2>이 브라우저 이용 기록</h2><p>마지막 페이지 열기에서 30분 이상 지나 다시 열면 재방문으로 셉니다. 상담·출강 수치는 링크를 누른 횟수입니다.</p>'
+ const lines=['항목,횟수']
+ for(const [name,value] of rows){
+  const n=Number(value)||0
+  const row=document.createElement('div')
+  row.textContent=name+'　'+n
+  modal.append(row);lines.push(name+','+n)
+ }
+ const csv=document.createElement('button')
+ csv.textContent='CSV 내려받기';csv.className='filmBtn'
+ csv.onclick=()=>bookDownload(new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}),'KFTA-이용기록.csv')
+ modal.append(csv);modal.onclose=()=>modal.remove();document.body.append(modal);modal.showModal()
+}
+function bookVisit(){
+ try{
+  const now=Date.now(),last=Number(localStorage.getItem('kfta-book-visit'))
+  if(!last||now-last>=1800000){
+   bookCount('visits')
+   if(last)bookCount('returns')
+  }
+  localStorage.setItem('kfta-book-visit',String(now))
+ }catch{}
+}
+bookVisit()
+document.addEventListener('click',event=>{
+ const link=event.target.closest('.fitPrograms a,.bookConsult')
+ if(link?.pathname.endsWith('/consulting_branding.html'))bookCount('contact')
+ if(link?.pathname.endsWith('/contact.html'))bookCount('lecture')
+})
+function openBookStats(){
+ if(location.hash==='#stylebook-stats'&&!document.querySelector('.bookReport'))bookReport()
+}
+window.addEventListener('load',openBookStats)
+window.addEventListener('hashchange',openBookStats)
+function bookArt(o,i){
+ const old=male,prev=fitTone
+ try{
+  male=o.sex;fitTone=o.type
+  return uniqueArt(o.fit,'-30 -62 380 782',-1,'book'+i)
+ }finally{male=old;fitTone=prev}
+}
+function bookTitle(o,i){
+ return typeof o.title==='string'&&o.title.trim()?o.title.slice(0,30):((o.sex?'남성복':'여성복')+' '+(names[o.style]||'코디')+' '+(i+1))
 }
 function shelf(){
  syncShelf()
+ bookCount('open')
  const modal=document.createElement('dialog')
  modal.id='savedLooks'
+ modal.setAttribute('aria-labelledby','bookHeading')
  modal.looks=outfits.slice()
- modal.innerHTML=`<div class="row"><b>내 옷장 · ${outfits.length} / 8</b><button onclick="this.closest('dialog').close()">닫기 ×</button></div>
- <div class="shelf">${outfits.map((o,i)=>{
- const old=male,prev=fitTone;male=o.sex;fitTone=o.type
- const image=plate(o.fit,fullFrame).replaceAll('f0x0z','stored'+i+'z')
- male=old;fitTone=prev
- return `<div><button onclick="restoreLook(${i})">${image}${types[o.type].name}<br>꺼내 입기</button><button class="link" onclick="removeLook(${i})">삭제</button></div>`
- }).join('')}</div><p>${temporaryShelf?'이 창에서만 볼 수 있는 옷장이에요.':outfits.length?'이 브라우저에 저장한 코디예요.':'마음에 드는 옷을 입히고 ‘보관’를 눌러 보세요.'}</p>`
+ modal.innerHTML=`<div class="row"><h2 id="bookHeading">♡ 내 스타일북 <small>${outfits.length} / 8</small></h2><button class="link" onclick="this.closest('dialog').close()">닫기 ×</button></div>
+ <p>${temporaryShelf?'현재 창에서만 볼 수 있어요. 닫기 전에 이미지로 저장하세요.':outfits.length?'이 브라우저에 보관한 코디예요. 그림을 눌러 비교할 옷을 고르세요.':'코디를 만든 뒤 ♡ 보관을 누르면 여기에 모여요.'}</p>
+ ${outfits.length?`<div class="bookTools"><button id="compareLooks" disabled onclick="compareBook()">두 벌 이상 비교</button><button onclick="exportBook('png')">이미지 저장</button><button onclick="exportBook('pdf')">PDF 저장</button><button onclick="exportBook('share')">공유 ↗</button></div>
+ <small id="bookSelection"></small><div class="bookGrid"></div>`:'<button class="filmBtn" onclick="this.closest(\'dialog\').close()">코디하러 가기 →</button>'}
+ <p role="status" id="bookNote"></p>
+ <a class="bookConsult" target="_blank" rel="noopener" href="https://xn--3e0bu4ql8h0sq7fckteigx7cw5a.kr/consulting_branding.html?utm_source=kfta_stylebook&utm_medium=referral">1:1 스타일링 상담 · 퍼스널 이미지 브랜딩 ↗</a>`
+ modal.looks.forEach((o,i)=>{
+  const card=document.createElement('article')
+  card.innerHTML=`<button class="lookPick" aria-pressed="false" onclick="this.setAttribute('aria-pressed',this.getAttribute('aria-pressed')!=='true');bookSelection()">
+  ${bookArt(o,i)}<b></b><small>${types[o.type].name}</small></button>
+  <button class="wear" onclick="restoreLook(${i})">꺼내 입기</button>
+  <div class="bookEdit"><button onclick="nameLook(${i})">이름 변경</button><button onclick="removeLook(${i})">삭제</button></div>`
+  card.querySelector('b').textContent=bookTitle(o,i)
+  modal.querySelector('.bookGrid').append(card)
+ })
  modal.onclose=()=>modal.remove();document.body.append(modal);modal.showModal()
+ if(modal.looks.length)bookSelection()
+}
+function selectedLooks(){
+ const modal=document.getElementById('savedLooks')
+ return Array.from(modal.querySelectorAll('.lookPick'),(el,i)=>el.getAttribute('aria-pressed')==='true'?i:-1).filter(i=>i>=0)
+}
+function bookSelection(){
+ const count=selectedLooks().length,modal=document.getElementById('savedLooks')
+ const btn=modal.querySelector('#compareLooks')
+ const comparing=modal.classList.contains('comparing')
+ btn.disabled=!comparing&&count<2
+ btn.textContent=comparing?'전체 보기':count<2?'두 벌 이상 비교':count+'벌 비교'
+ document.getElementById('bookSelection').textContent=count?'선택한 '+count+'벌을 저장하거나 공유해요.':'선택하지 않으면 전체 코디를 저장하거나 공유해요.'
+}
+function compareBook(){
+ const modal=document.getElementById('savedLooks'),ids=selectedLooks()
+ const comparing=modal.classList.toggle('comparing')
+ modal.querySelector('#bookNote').textContent=''
+ if(comparing)bookCount('compare')
+ modal.querySelectorAll('article').forEach((card,i)=>{
+  card.hidden=comparing&&!ids.includes(i)
+  card.querySelector('.lookPick').disabled=comparing
+ })
+ modal.querySelector('.bookGrid').style.setProperty('--cols',Math.min(4,ids.length))
+ modal.scrollTop=0;bookSelection()
+}
+function nameLook(i){
+ const modal=document.getElementById('savedLooks'),o=modal.looks[i]
+ const text=prompt('코디 이름을 입력하세요. 최대 30자까지 저장돼요.',bookTitle(o,i))
+ if(!text?.trim())return
+ return changeShelf(()=>{
+  const index=outfits.findIndex(item=>JSON.stringify(item)===JSON.stringify(o))
+  const note=modal.querySelector('#bookNote')
+  if(index<0){note.textContent='다른 창에서 변경했어요. 스타일북을 다시 열어 주세요.';return}
+  const item={...outfits[index],title:text.trim().slice(0,30)}
+  outfits[index]=item;modal.looks[i]=item
+  modal.querySelectorAll('.lookPick b')[i].textContent=item.title
+  note.textContent=storeLooks()?'이름을 저장했어요.':'이 창에서만 변경했어요.'
+ })
+}
+function bookDownload(blob,name){
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(blob);a.download=name;a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+// One A4 page containing a JPEG of the comparison board, including Korean labels.
+async function bookPdf(canvas){
+ const jpg=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.94))
+ if(!jpg)throw Error('JPEG')
+ const parts=[],offsets=[0]
+ let pos=0
+ function add(v){parts.push(v);pos+=typeof v==='string'?v.length:v.size}
+ function obj(n,body){offsets.push(pos);add(n+' 0 obj\n'+body+'\nendobj\n')}
+ add('%PDF-1.4\n')
+ obj(1,'<< /Type /Catalog /Pages 2 0 R >>')
+ obj(2,'<< /Type /Pages /Kids [3 0 R] /Count 1 >>')
+ obj(3,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Board 4 0 R >> >> /Contents 5 0 R >>')
+ offsets.push(pos)
+ add('4 0 obj\n<< /Type /XObject /Subtype /Image /Width '+canvas.width+' /Height '+canvas.height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpg.size+' >>\nstream\n')
+ add(jpg);add('\nendstream\nendobj\n')
+ const draw='q 595 0 0 842 0 0 cm /Board Do Q\n'
+ obj(5,'<< /Length '+draw.length+' >>\nstream\n'+draw+'endstream')
+ const start=pos
+ add('xref\n0 6\n0000000000 65535 f \n'+offsets.slice(1).map(v=>String(v).padStart(10,'0')+' 00000 n \n').join(''))
+ add('trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF\n')
+ return new Blob(parts,{type:'application/pdf'})
+}
+async function bookBoard(looks,ids){
+ const c=document.createElement('canvas');c.width=1600;c.height=2264
+ const g=c.getContext('2d')
+ function rect(x,y,w,h,color){g.fillStyle=color;g.fillRect(x,y,w,h)}
+ function label(s,x,y,font,w){g.fillStyle='#1e4035';g.font=font;g.fillText(s,x,y,w)}
+ rect(0,0,c.width,c.height,'#f7f6f1')
+ label('KFTA   /   한국패션테라피협회',80,96,'bold 32px sans-serif',1250)
+ label('My Stylebook',76,218,'italic 108px Georgia',1230)
+ label(ids.length+' LOOKS',1300,208,'bold 35px Georgia',215)
+ const cols=ids.length<=2?ids.length:ids.length<=4?2:ids.length<=6?3:4
+ const rows=Math.ceil(ids.length/cols),w=1460/cols,h=1710/rows
+ for(const [n,i] of ids.entries()){
+  const o=looks[i],row=Math.floor(n/cols),remaining=Math.min(cols,ids.length-row*cols)
+  const x=70+w*(n%cols+(cols-remaining)/2),y=270+row*h
+  rect(x+10,y+10,w-20,h-20,'white')
+  const img=new Image()
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(bookArt(o,i).replace('<svg ','<svg width="760" height="1564" '))
+  await img.decode()
+  const height=Math.min(h-198,(w-50)*782/380),width=height*380/782
+  g.drawImage(img,x+(w-width)/2,y+(h-154-height)/2,width,height)
+  g.textAlign='center'
+  label(bookTitle(o,i),x+w/2,y+h-113,'bold 36px sans-serif',w-52)
+  label(types[o.type].name,x+w/2,y+h-67,'30px sans-serif',w-50)
+  g.textAlign='left'
+  const colors=types[o.type].colors
+  colors.forEach(([,v],k)=>rect(x+10+k*(w-20)/colors.length,y+h-32,Math.ceil((w-20)/colors.length),22,v))
+ }
+ const qr=new Image();qr.src=closetQR;await qr.decode()
+ label('KFTA   /   Color Closet',80,2102,'bold 44px Georgia',1200)
+ label('QR로 나만의 코디를 만들어 보세요.',80,2178,'34px sans-serif',1200)
+ g.drawImage(qr,1520-qr.width,2120-qr.height/2)
+ return c
+}
+async function exportBook(mode){
+ const modal=document.getElementById('savedLooks'),note=modal.querySelector('#bookNote')
+ if(modal.busy)return
+ modal.busy=true
+ const ids=selectedLooks(),looks=modal.looks.slice()
+ note.textContent='스타일북을 만들고 있어요.'
+ try{
+  const board=await bookBoard(looks,ids.length?ids:looks.map((_,i)=>i))
+  const pdf=mode==='pdf',name='KFTA-스타일북.'+(pdf?'pdf':'png')
+  const blob=pdf?await bookPdf(board):await new Promise(resolve=>board.toBlob(resolve))
+  if(!blob)throw Error('PNG')
+  if(mode==='share'&&navigator.share&&navigator.canShare){
+   const files=[new File([blob],name,{type:blob.type})]
+   if(navigator.canShare({files})){
+    try{await navigator.share({files,title:'KFTA 내 스타일북'});bookCount('share');note.textContent='';return}
+    catch(e){if(e.name==='AbortError'){note.textContent='';return}}
+   }
+  }
+  bookDownload(blob,name);bookCount('download')
+  note.textContent=mode==='share'?'스타일북을 이미지로 저장해요. 대화창에 첨부해 주세요.':'다운로드를 시작했어요.'
+ }catch{note.textContent='스타일북을 만들지 못했어요. 다시 시도해 주세요.'}
+ finally{modal.busy=false}
 }
 function removeLook(i){
  const modal=document.getElementById('savedLooks')
  const item=modal.looks[i]
- if(!confirm('이 코디를 옷장에서 지울까요?'))return
+ if(!confirm('이 코디를 스타일북에서 지울까요?'))return
  return changeShelf(()=>{
   const index=outfits.findIndex(o=>JSON.stringify(o)===JSON.stringify(item))
   if(index>=0){outfits.splice(index,1);storeLooks()}

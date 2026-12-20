@@ -467,6 +467,31 @@ main:has(.edition){max-width:960px;padding:0 0 22px}
 .chosenPalette[aria-expanded=true] .changeTone:after{transform:translateY(2px) rotate(225deg)}
 .edition .chosenPalette:hover .changeTone{background:#123227}
 @media(max-width:380px){.edition .lookActions .chosenPalette{padding-left:8px;gap:6px;font-size:14px}.edition .chosenPalette>span.changeTone{padding:0 10px;font-size:14px}}
+#savedLooks,.bookReport{width:min(94vw,870px);max-height:90dvh;padding:clamp(12px,3vw,26px);color:#203b32;background:#f8f7f3;border:0;border-radius:16px;overscroll-behavior:contain}
+#savedLooks h2{font-size:22px;margin:0}#bookHeading small{display:inline;margin-left:6px}#savedLooks .row{align-items:center}
+#savedLooks small,#savedLooks p{font-size:14px;color:#51635b;word-break:keep-all}
+#savedLooks .bookTools{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0 8px}
+#savedLooks button,.bookConsult{font-size:14px;padding:10px 5px;border-radius:8px;min-height:42px}
+#savedLooks .bookTools button,.bookEdit button{background:#fff;color:#214639;border:1px solid #d4ddd6}
+#savedLooks .bookTools button:first-child,.bookGrid .wear{background:#214639;color:white}
+#savedLooks .bookTools button:disabled{background:#e6eae6;color:#59655f}
+.bookGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;margin:14px 0}
+.bookGrid article{min-width:0;background:white;border-radius:12px;padding:5px}
+#savedLooks .lookPick{position:relative;width:100%;display:block;background:white;border:2px solid transparent;color:#1d372f;opacity:1}
+.bookGrid svg{display:block;width:100%;height:230px}
+.bookGrid b,.bookGrid small{display:block;overflow-wrap:anywhere;margin:4px auto}
+#savedLooks .lookPick[aria-pressed=true]{border-color:#214639;background:#edf4ef}
+.lookPick[aria-pressed=true]:after{content:'✓';position:absolute;right:6px;top:6px;border-radius:50%;background:#214639;color:white;width:24px;line-height:24px}
+.bookEdit{display:flex;justify-content:space-around;gap:3px}
+#savedLooks .bookEdit button{border:0;background:transparent;text-decoration:underline;font-size:13px}
+.wear{width:100%;margin-top:6px}
+.comparing .bookGrid{grid-template-columns:repeat(var(--cols),minmax(0,1fr))}
+.comparing .bookGrid svg{height:min(44vh,365px)}
+.comparing .bookEdit,.comparing .wear,.comparing .lookPick:after{display:none}
+#savedLooks.comparing .lookPick{background:white;border:0}
+.bookConsult{display:block;background:#e6eee8;text-align:center;color:#214639;text-decoration:none;font-weight:bold;word-break:keep-all}
+.bookReport{max-width:460px}.bookReport div{padding:6px;border-top:1px solid #ddd}
+@media(max-width:620px){#savedLooks .bookTools,.bookGrid,.comparing .bookGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.bookGrid{gap:5px}.bookGrid svg,.comparing .bookGrid svg{height:clamp(170px,50vw,245px)}#savedLooks .bookEdit button{font-size:12px;padding:4px 2px}#savedLooks h2{font-size:18px}}
 </style>
 <header><button id="homeBtn" onclick="goHome()" aria-label="홈"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 11L12 2L22 11M5 8V21H10V15H14V21H19V8"/></svg>홈</button><div><b>KFTA</b> 한국패션테라피협회</div><button id="nav">8타입 보기 ↗</button></header>
 <main id="app" tabindex="-1"></main>
@@ -1103,7 +1128,7 @@ function home(reveal=false){
  <h2 id="styleGuide">입고 싶은 스타일을 골라 보세요</h2></div>
  ${tabs(['여성복','남성복'],male,'gender')}
  </div>
- <button id="homeShelf" onclick="shelf()" ${outfits.length?'':'hidden'}>내 옷장 · ${outfits.length}벌 보기</button>
+ <button id="homeShelf" onclick="shelf()">♡ 내 스타일북 · ${outfits.length}벌</button>
  ${fashionPlate(reveal===true)}
  ${sportOn?tabs(['데일리 스포츠','요가·필라테스'],+['season4','yogamen'].includes(style),'sport'):''}
  ${hasStyle?paletteStep(reveal===true):''}
@@ -1323,7 +1348,7 @@ async function save(btn){
  }catch(e){btn.textContent='다시 저장하기'}finally{btn.disabled=false}
 }
 </script>
-<script src="assets/closet/fitting.js?v=23"></script>
+<script src="assets/closet/fitting.js?v=24"></script>
 <script>
 filterPink(new URLSearchParams(location.search).get('pink')==='0')
 const returnStyle=new URLSearchParams(location.search).get('outfit')

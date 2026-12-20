@@ -550,6 +550,26 @@ function styleCut(kind){
  const head=male?3:({edit0:2,season2:5,season3:0,season4:0}[kind]??1)
  return [...cut,head]
 }
+// The same editable outfits are used to illustrate the color checklist.
+function paletteLook(i){
+ const plans=[
+  [[3,0,0,7,1,3],[8,0,9,8,10],1,1,0],
+  [[0,0,5,4,0,2],[1,0,8,8,10],1,10,1],
+  [[1,0,0,0,5,0],[2,0,10,9,8],6,9,0],
+  [[11,0,5,7,1,1],[4,0,6,1,8],4,1,1],
+  [[1,0,15,3,0,4],[8,0,5,11,9],5,9,0],
+  [[2,0,6,2,1,5],[6,0,9,11,4],8,1,1],
+  [[1,0,0,4,6,2],[4,0,8,8,8],1,2,0],
+  [[2,3,0,3,0,1],[8,6,4,4,10],9,1,1]
+ ]
+ const [cut,hues,bag,color,pose]=plans[i]
+ return {...newFit(),cut,hues,pose,extras:{5:[bag,color,100]}}
+}
+function openPaletteLook(){
+ if(carried<0)return home()
+ style='season0';hasStyle=true;start(carried,true)
+ fit=paletteLook(carried);refreshFit()
+}
 function newFit(kind=style){
  const plans=[[2,4,7,4,6],[4,7,7,4,1],[2,1,7,1,5],[1,7,6,7,5],[4,5,6,3,7],[4,3,2,1,6],[6,4,4,6,2],[3,6,4,2,1]]
  return {shape:male?2:0,cm:male?175:165,cut:styleCut(kind),hues:[...plans[fitTone]],skin:skinTones[1],hair:traits[0][me[0]??0][1],eye:traits[1][me[1]??1][1],lipColor:lip==null?'#b66e60':lipTones[lip]}

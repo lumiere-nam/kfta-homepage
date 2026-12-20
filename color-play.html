@@ -1179,8 +1179,8 @@ async function save(btn){
  }catch(e){btn.textContent='다시 저장하기'}finally{btn.disabled=false}
 }
 </script>
-<script src="assets/closet/fitting.js?v=17"></script>
+<script src="assets/closet/fitting.js?v=18"></script>
 <script>
 filterPink(new URLSearchParams(location.search).get('pink')==='0')
-home()
+if(new URLSearchParams(location.search).get('look')==='result')openPaletteLook();else home()
 </script></html>

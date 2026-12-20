@@ -135,6 +135,9 @@ footer{font-size:11px;flex-wrap:wrap}progress{margin-bottom:20px}
 .responses strong{display:block;color:#214639;margin-top:5px;font-size:17px}
 .responses u{flex:none;font-size:14px}
 @media print{#goCloset,.moreTips{display:none}}
+.resultTools button:disabled{color:#606963;background:#f5f6f5;cursor:default}
+.panel .reviewNav button{flex:1;background:transparent;border:0;color:#365348;text-decoration:underline;text-underline-offset:4px}
+.reviewNav{margin:0}
 </style>
 <header><div><strong>KFTA</strong> 한국패션테라피협회</div><button class="link" id="nav"></button></header>
 <main id="app" tabindex="-1" style="outline:none"></main>
@@ -313,8 +316,30 @@ function seasonCard(i){
  <div class="wheel" style="--a:${a.colors[j][1]};--b:${b.colors[j][1]}"><h2>${a.name.split(' ')[0]} ${a.tone}<em>${en}</em></h2></div>
  <strong>${title}</strong><p>${tip}</p></div>`
 }
+function programLinks(){
+ return `<nav class="programs" aria-label="한국패션테라피협회 프로그램">
+ <b>한국패션테라피협회와 함께하기</b>
+ <a target="_blank" rel="noopener" href="${siteRoot}academy_oneday_color.html?utm_source=kfta_color&utm_medium=referral&utm_campaign=palette">원데이 클래스 · 나의 컬러 팔레트 맵</a>
+ <a target="_blank" rel="noopener" href="${siteRoot}consulting_mindcolor.html?utm_source=kfta_color&utm_medium=referral&utm_campaign=palette">1:1 마인드 컬러 컨설팅</a>
+ <a target="_blank" rel="noopener" href="${siteRoot}contact.html?utm_source=kfta_color&utm_medium=referral&utm_campaign=palette">기업·학교·기관 출강 문의</a>
+ </nav>`
+}
+function resultTools(index){
+ const panel=index===undefined
+ const arg=panel?'chosenLook':index
+ return `<div class="test resultTools">
+ <button class="share" ${panel?'disabled':''} onclick="sharePalette(${arg})">결과 공유하기 ↗</button>
+ <button ${panel?'disabled':''} onclick="downloadPalette(${arg})">이미지 저장 ↓</button></div>
+ <span id="shareNote" role="status"></span>`
+}
+async function downloadPalette(i){
+ const note=$('shareNote')
+ note.textContent='결과 카드를 만들고 있어요.'
+ try{await saveCard(i);note.textContent='다운로드한 이미지에서 내 팔레트와 QR을 확인하세요.'}
+ catch{note.textContent='저장하지 못했어요. 결과 공유하기로 링크를 보내 보세요.'}
+}
 async function sharePalette(i){
- const t=types[i],url=siteRoot+'personal-color.html?palette='+t.en.toLowerCase().replace(' ','-')
+ const t=types[i],url=siteRoot+'personal-color.html?palette='+t.en.toLowerCase().replace(' ','-')+'&via=share'
  const note=$('shareNote')
  if(navigator.share){
   try{await navigator.share({title:'KFTA · '+t.name,text:t.name+' 팔레트와 코디 팁을 함께 보세요. 한국패션테라피협회',url});return}
@@ -339,11 +364,13 @@ function reviewAnswers(){
 let chosenLook=null
 function selectLook(i){
  chosenLook=i
+ app.querySelectorAll('.resultTools button').forEach(btn=>btn.disabled=false)
+ $('shareNote').textContent=''
  app.querySelectorAll('.pickPalette').forEach(btn=>btn.setAttribute('aria-pressed',String(Number(btn.dataset.index)===i)))
  const go=$('goCloset')
  go.href=closetUrl(i)
  go.removeAttribute('aria-disabled')
- go.setAttribute('aria-label',types[i].name+' 코디로 가기')
+ go.setAttribute('aria-label',types[i].name+' 내 코디 완성하기')
 }
 function finish(){
  reviewing=false
@@ -352,11 +379,13 @@ function finish(){
 
  const few=ids.length>2
  render(`<section class="panel">
- ${few?'<h2>조금 더 비교해 볼까요?</h2><p>답을 다시 확인하거나 코디에 쓸 팔레트를 골라 보세요.</p>':seasonCard(ids[0])+'<p>코디에 쓸 팔레트를 하나 골라 보세요.</p>'}
+ ${few?'<h2>조금 더 비교해 볼까요?</h2><p>답을 다시 확인하거나 코디에 쓸 팔레트를 골라 보세요.</p>':seasonCard(ids[0])+'<p>팔레트를 하나 고르면 코디하거나 결과를 공유할 수 있어요.</p>'}
  <div class="grid">${ids.map(i=>`<div class="pickLook"><button class="pickPalette" data-index="${i}" aria-pressed="false" onclick="selectLook(${i})">${outfit(i)}${types[i].name}<span class="shade">${shades[i]}</span><div class="strip">${types[i].colors.map(c=>`<i style="background:${c[1]}"></i>`).join('')}</div></button>
  <button class="moreTips" aria-label="${types[i].name} 자세히 보기" onclick="selectLook(${i});result(${i},false,true)">자세히 보기 ›</button></div>`).join('')}</div>
- <a class="primary" id="goCloset" aria-disabled="true" onclick="if(chosenLook!==null)rememberPalette(chosenLook)">코디로 가기 →</a>
- <div class="test reviewNav"><button onclick="reviewAnswers()">내가 고른 답 다시 보기</button><button onclick="home()">처음으로</button></div></section>`,'← 내 답 확인·수정',reviewAnswers)
+ <a class="primary" id="goCloset" aria-disabled="true" onclick="if(chosenLook!==null)rememberPalette(chosenLook)">내 코디 완성하기 →</a>
+ ${resultTools()}
+ <div class="test reviewNav"><button onclick="reviewAnswers()">내 답 확인·수정</button><button onclick="home()">처음으로</button></div>
+ ${programLinks()}</section>`,'← 내 답 확인·수정',reviewAnswers)
  if(ids.includes(chosenLook))selectLook(chosenLook)
  else chosenLook=null
 }
@@ -383,36 +412,40 @@ function rememberPalette(i){
 }
 const outfitParam=new URLSearchParams(location.search).get('outfit')
 const returnToLook=/^(0-(season[0234]|edit0)|1-(suit|season0|active|yogamen))$/.test(outfitParam)
-function result(i,personal,fromList=false){
+function result(i,personal,fromList=false,shared=false){
  if(personal||fromList)rememberPalette(i)
  const t=types[i]
  const dress=`<a class="primary continue" onclick="rememberPalette(${i})" href="${closetUrl(i)}">${returnToLook?'선택한 옷으로 코디하기':'이 색으로 코디하기'} <span>→</span></a>`
- render(`<section class="panel">${colorCover(i,dress)}<div class="eyebrow">${personal?'MY PERSONAL COLOR':'COLOR LIBRARY'} · 0${i+1}</div>
+ render(`<section class="panel">${colorCover(i,dress+(shared?'<button class="link skip" onclick="start(true)">나도 내 색 찾기 →</button>':''))}<div class="eyebrow">${personal?'MY PERSONAL COLOR':'COLOR LIBRARY'} · 0${i+1}</div>
  <div class="result"><h2>${t.name}</h2>
  <em>${t.tone} · ${t.en}</em><p class="mood">${t.mood}</p><div class="duo">${outfit(i)}
  <div class="swatches">${t.colors.map(([n,c])=>`<div><i style="background:${c}"></i>${n}</div>`).join('')}</div>
  </div><b class="caption">${captions[i]}</b></div>
 
- <div class="test"><button onclick="saveCard(${i})">결과 카드 저장 ↓</button><button class="share" onclick="sharePalette(${i})">결과 공유하기 ↗</button></div>
- <span id="shareNote" role="status"></span>
+ ${resultTools(i)}
  ${styling(i)}
- ${dress}
- <nav class="programs" aria-label="한국패션테라피협회 프로그램">
- <b>한국패션테라피협회와 함께하기</b>
- <a target="_blank" rel="noopener" href="${siteRoot}academy_oneday_color.html">원데이 클래스 · 나의 컬러 팔레트 맵</a>
- <a target="_blank" rel="noopener" href="${siteRoot}consulting_mindcolor.html">1:1 마인드 컬러 컨설팅</a>
- <a target="_blank" rel="noopener" href="${siteRoot}contact.html">기업·학교·기관 출강 문의</a>
- </nav>
+ ${fromList?'<button class="link skip" onclick="reviewAnswers()">내 답 확인·수정</button>':''}
+ ${programLinks()}
  <div class="test"><button onclick="gallery()">8타입 보기</button><button onclick="start(true)">${fromList?'다시 진단하기':'내 색 찾기 시작'}</button></div>
  <button class="primary" onclick="home()">${personal?'다시 하기':'처음으로'} <span>→</span></button><small>${fromList?'자가 체크로 살펴보는 참고용 팔레트예요.':'조명과 화면에 따라 달라지는 참고 결과예요.'}</small></section>`,personal?'← 응답 수정':'← 목록으로',personal?edit:fromList?finish:gallery)
 }
+const paletteCodes={
+ "spring-light": "iVBORw0KGgoAAAANSUhEUgAAAPUAAAD1AQAAAACgyo7IAAADHElEQVR4nO1ZQY7jOAws2gHkm7wvkD8Sa/ZZDaTH7jjAfivu+Yh8m9tKNxmwwwXlmWvmtuGheRAMC0EKFFnFkonxLNbq6Tbwtf88qq/9p1EBiYgqfBBRuxPmdu8abnciolFH/gbmO2pmXkbXUKzntY5wzFHJ+e7UIK2Sv3rGmd4780gjqPxUA74SNwcfd59qnkLybjzeQg2+IfDVTnNzbnfffCZN+GrOwG1ZvyfyoIiF5wjwQwu+D6JvePP2igvMNY2uAbAQtQrwgY+Qhn1g4Ey8OXOXnpbICvDFC0ACZo41m5knzv73u6wAH0+MHnUwHOuA3o6SP6AkUQO+OASeeXO5MHUBSVHT+cKZB2o2d7u57HmTSgSyjzryx6OcZR3MzKPjmUfk3rJ0Cr8e3wlIGzIYyExwRP9uaPpEMDsNowZ+iXXIsFvJWijnm30pQlaQvwrAm296AA0tIxqkKdg73jr0InIK8NkT8o/lJP17A18tdck7E/j6P/3/n/U32L0thLd35FvA3tN6PEFF/bFwcTDC1NnzCJkPnFHBf5UsSxpi8ZI7NZ+oQ9NjCKvXMt+/efPhTshn4pDPtPrkWyw8sQJ8EH2TU91QFnMXau5t4exBi35kEVxA9I3iEOBFSSSyBn+5uabHDblP01yYkK+oZ1X9O8eLk9EeRtIJFP2NCs63AnARaRvFcNQhkciaMGFzVpI/no75z8yl5HgK8MWfs5752fMk833xHxyMOBF4LfhGHPOLTC1GTEiZpI9FQ/8yw8cb8Gnfffput8U8LJEVE6Kh/uLAIKk66QzzwOXQXz3zH8B7C5eR3rv0zU6hgR0XHfPf4X/LhUYuTXK3o1QifpFg9Xp8JQ5DuaG0rpFOLheDKvxRC9CDup8ZcD9/MJbV49KBxGW+Gl/16/408Zw8TSH32Du5Tg2a6q8cqPhzFH4+6o/09C+AvYNfJnEicj9pSybx+vxVvx/qgE/ArX/Hf2azt3ung59P5f5UpKNDDyJwG5eiKQ3/FV+PD8dnBBISfNgpHPwnclzGmZfXH319H3wa1fNtfO0/jz/l5z//u0pvJWomlAAAAABJRU5ErkJggg==",
+ "spring-bright": "iVBORw0KGgoAAAANSUhEUgAAAPUAAAD1AQAAAACgyo7IAAADK0lEQVR4nO1ZO47kNhB9JQmgMsqZM/ZFWmonvsUGvoMTA+ptjWeACX0kSz3nWEC6gRiZAqR+RlFeh9pshsFUIIgsNPRA1ufVayGObMkO3cCn/9iyT/+hZYAXkcyLlJTrSS5x219FRLqPPz+Q840c2IHDDGeoj4Gri47w0fgyAJuU8J0Dqxb+gnby1wqQ+NMU8KnZDsttBkwPONzx3TIcW/Ze/nYyPV6wXGwBM8wp4csZ4DuUQ5WPtvcrUPsOfKSC70k0ax1k/uMUr7a8A5NIlQY+S/Jhu30dAEw4VzlJJlJfWsfecgwNOfJhV2celiOHFOoLSM2FGi3YAzAadeahyyEVfK0zw3wbDed8NH1EalcESQFfFp/hrLlwt6sLTSwtms5nl0j8ARB2CA1XrSp6kvHNMpX7DZoahnwmB11qO0mn/2LC3XcIQ4VpueB1sA/Ale/3/R/6zeYKJ1/90pitah3eZky+SaE+FwBeKcBygsx/DWWg1mfRdsIE8GXKr06olRU8VcAico1Nbr9zpHB+t99+LrHC/2rlZP75Sbfs719KQSL9Vxo08+ugJAvLL9PqIFPnQp0CPvxX/+abtt7OoYkknytCk0p9aRG0V5RKUpXkx9R17/f9IyuUn44lIMDF6wovMH1mvtngE8AH5XnUrqskoYWJa5JjqBPpb1wdlbVA4ttO/Vptx/x4fJne7xDrHzcppn337AoXSUwS+kHh8DaRctkjcTvFcW4fMhPAB0zLV2Din3ZpgkzPLO86rtep4Gt1tARK+OexPLurdmJM5u8qkf7RadZemyVKQzLnA6jQ3uY08HlpFpFC56PthKGKIoIZyyTuF7HWKZcfITuJ5qg1B6FGGv3NF5BMBY1+F7FiJBawPRKJv1W1vq1RJqOc6kX3b1zyZOJPJMPrKBfP0Wdo4TNspzipp6OfPjPUyHV+y8keNyKV+IPqp8BkVfWTxnVTWeNJdhEwBXzRtibOl4BfseTkiCEV/aBVwTQfoUN6gEovzZxTOfXH3y++x9/qoghoHrjR9KqpNinwK/w/f1ATVkcPjipn0SShb8jn/4OHlh278ek/th+dz794v/Z9lCv3RAAAAABJRU5ErkJggg==",
+ "summer-light": "iVBORw0KGgoAAAANSUhEUgAAAPUAAAD1AQAAAACgyo7IAAADHElEQVR4nO1ZQY7bMAwc2gHkm9wXyB+J1V76pwKb2hsv0D/1ZG0/Ir+g0k0G7LCgnF7TW6PD8mAEFoIMKM4MyRDjUazVw2Pg4/xxVB/nD6MCIhFVeO2oiheCa/eu4XYnIhrLyN/APKN2fAMMKNRurQMMcyjkfndqEFdL1NYOZ7p06hZHUP5qCfhyvC2wYbdrzZOP1ozHWxSDb2C+6sk153a3zXssCV/NSfK3fo9kQQELuwBIOZaB75XoM75ZfcUL1DWOpgGwELUF4AMfIYS9YeBEvBk1y3VLpALwhReABIwLNSvHEyf7910qAB8zw/LkFYfao9ej5A/ISSwBX3gx7HgzKZM4g6RQ0v3WXjFPrGa9mWR5k0oEkg1l5I9HKCcgHY+SyRGp1yxM4efjOwFxQwI2xK/vMES/NzR9JKidhrEEfQm1T9Dsedbss74km4uQuRR+oNf5koeDGiprji2h/ipAn5B+LaNJ8knNmrpojfJ8/U+//2//9XpvsaDH3q2XFtBzXDuyhfhbqFm02KubnkSpR0h/YFRB+pdsGHyiIP3z4SQDoy/BPyoA36x6NSfg3A4+nWm10bZYeOIC5g8cNmZ5Q36oWaQ503kuIX9g5k0KbmBA/I1EZKw4icTT8VXyME2PN6Q+Tq7pBfMVtSuIv145EWkKgBI7BrL/hlL40aVzmweO2kcSW5uxd825hPydsn/gHUDzs98AxtvS2eVkjsVWCfyYROtq6e/z/MFeySQCWwI/kPu/BC36clRiHjeH+6MqYD/EDCvUuOqLTb3eFnXTRHou5H7DwCDejoENwMvhv2X0f8c57y1M6uOlS9CTb6DHBb0sOcqYf/k+f0zMsx6lEnEXwer5+HIE6a9kvyHUlU5abnooAl+AlN5o1E1vRjlmL0VYUP0NzHNkFz/HyecmWtapvqT6yxcq8zmyPh/1R6XkL8fewS6TTCKyn9STT9LJPD1/1d8PtRcTNuuX8MOpvd27MvT5lPeneNeXDj2IwG1Ysqc0/Ck8Hx/u/BURvOlJlgh3OxYmP7/+6OP/wYdRPT7Gx/nj+Fd+/gDFiksWJk5ldAAAAABJRU5ErkJggg==",
+ "summer-mute": "iVBORw0KGgoAAAANSUhEUgAAAPUAAAD1AQAAAACgyo7IAAADBElEQVR4nO1ZMY7jOBCsthagM+oHdHavWMnZvukAGdJYC2xyL7pkJOxHqBcsmcmA5Do0dZP6stsOpgOBMgMXmuzqqpYQr+JxerkNfO6/jtPn/usgEwDhEAA/YIUfgnv6Tfd6rhby15MTgFWWkWgTFvxMCAfw343vC4Bd3N953ESwyzpLFf9o8l8Q+WUA3+ljsV/ce90TLR+X3Ibh//7/F/krUcXHN+4C1InSZCv4TgqNaznke/4S0KZdOCaATyv43kSu6MIZ6ODuedAVFpHaAD7wiISwNkoowi24SWtaY7XAf93Bf2Sq6GaOXNvjN5rAxw18+pFuTlVEo/ysdFiSaAFfquIqqcMqSU9VQUrhZxrI30kf4dx4F917vV8eV/9oudf9/GhrQ/03VeTMIbhZXxtPrRSayJ/fsDZ+W85fayBf9RVZxO8y2MhfFd1UUKFXNd0BbbmEtFK/YW38ADennis8I4u+avXVBD64maXhVnSTisCWY+RsBR+jU2ouTK3SNLinHjKs8B9QsuaYuuBmUukQwZngPxz83HJkAeSO4049UdqxBXxd4ORL/+1CKeKiFDhbyV9XpIsmkbHcPzVJsJG/sr+4MSGc53pvc7WM87lVuSVa0ybwAV+DXDjlcT43mtM7qtlPeTDiP4LAA9Km+s1NkAvgE9b52v9+fKfyJBdGvtVVzKJtbcJ+kd6C/8XR34AulIIlOUbtv8d6NVO/VTwIRUoRq1JojeDjoF5jC/92XfUf8KMd/ZepvQLw93xrz03eFv/MD/HvVvRfT/Vv0P4Wi7/knBBs6L8P/qs7ZDXkZ+QxFn+OMuSw4X+dug43+XL/Bi0XDW8gfzh4pJj0xo8RjYrUol9gof/iY37KY3SAVm/iE52R+4dSH5w1f6oKIEoyOjow4z+O+1dGL1SRtUHr18j85fSx+PMC5NvFv9UV5erHeBSJGXxVBPCDjz59X9xe7xd/tzQ/9TdVVTcBa7VumXzcTM1foAM1QJ2IfgTZjNw/+fw++DJOr7fxuf86/is//wCXTVc4XaM79wAAAABJRU5ErkJggg==",
+ "autumn-mute": "iVBORw0KGgoAAAANSUhEUgAAAPUAAAD1AQAAAACgyo7IAAADCklEQVR4nO1ZS27jMAx9tAPIO/kG8kUadzdnGsCpnTjAHGvs9CLKDaSdDNjhgEq7nHTXchEuAila5IGfx0eGGI9sKR4+A8/3x1Y83x9aAUQiKnAGtfWRFqqPTcX1RkQ06PBfzzxha9L7dWS0AVe8BzjmoCC+YA4dzBxKTsQDQKH0hkPnQKHn9NP4is/D1ti/xD7t7dLE1g3f/fv/sd3nofTLL952QB2Y9lELvkKgcQI2Mqe4c2jDRjwGgG9a8B2JXtG5CuhgTnGQE65EtQJ84LsFuLRHL0WyOjNJTYslHfUL4kEIpWQz88ipvX/HP4+vAOzOpZe69NUFuC6HemvssT7D/NXAzxCv+SSpl4Tw8hWU+ZkV+A85qtij9Dyhc6nl1fENvTAh68AHsZJ55sGZWa4ZGmnJvxXitWv1UgPxVa6iGeymJ//MZEcvURU13QFtTkJW4D8w8+ok1zxaEQSw7PlmVwHZK8EHYT0vRSJKCxLu0fOsBR+LoCr9XWlNdnXmJkEGdOALEFRDRuXMzOyT8J/Rw39eAsrmZpnNPdyhF07sdeDrHIv/cnxTjqpA41mJ/3h14itxIntzs6tLsAP0+A/ItSpM7aQJe7Q8SKdjHf1jQPXiqOEpjnO1F8wnlLOdROTryD8zASLtAcMyxMGyMGGvwn8o5/iG3vOxLn0kaWsyDlOvZP7lTHidywXLLJ2kDeX9nBTgC6L1RP9lQqFcxKIUWjX6HtU7L+3yhvPVTDi7WNgd0uWbfv/L/dAq/AdUl3ho6S2uV3uLC1k180fPIB69NFyf50ueA5wO/ffx/lJvTWxroNrH0ef5HHnJoWZ/1UnrzUUyyKQuZhX4D3ceydJAVGmelO76BRr4Gff5TXItrw6k9SIrQT35J/vTeGjy6gAXlD7Jh7L8K71IZ5ZJU+TMh0/TT+MrPg+/WyAeyB7rkunVjtJT8PP+Kz4PpZTGH176cL6aTZZEJ037U3toAHsgcC2jW2ReDkr2k0FyLQ9xcp3sgCQ7Dx35R8//Bx9a8fgZz/fH9pV//gG3kWGFleXFoQAAAABJRU5ErkJggg==",
+ "autumn-deep": "iVBORw0KGgoAAAANSUhEUgAAAPUAAAD1AQAAAACgyo7IAAADDklEQVR4nO1ZMW7bQBCcJQWQ3bFMd/qISXf5lGRSpoE8JL9IY9J5QX5wekCAu+4IUJpgjw7SyansK7wFcdJB4GB3Z2d3JcQtW4qb18Dn/W0rPu9vWgEEESnwhKVrTrJIc9rXbC4iIkMe/uvJCYezmVASnccZPz0s6TOJ70VqhAFL6S9Sv4TRoQ0DJP30o/Ht/h2rH4Huy1ez7GL36/f393n/W/cg/QHV7EvGjisAQ6LFwUJ8z/jR+AoAJaMGuXoMO4vOX4SjB3h9r/e/dX8SucfB1sAB1WMY9ISzSJMBPnAzDxtb9IzC1VaTclot5pF/EA5aUEpWM0fGbvuOH4+v0IfFXVO6+gU4L8fmsjen5gnVFIY84ruCk1kRlbDqRAdJ9ZkZ+A9kCi1HpyJitchYXtG72GWCz/cu1T/OHGw1q6q1hsoUZoGPwyuJr4BV/iK2KidXpXMG+HzpqsmMTFUFWgTRpSRkJv5bbWwNHWcVNOjpalYF2WeCD9VMsrqaUTstIHZKlzkb/XVow+4cERapYVZrnmXZS5eJvnlA8y9F1aonXdT6V+VS/3yptU5Da8hqC7fvtcnq88B3gGadTaobtd1PnQI1J3PARxLammpBdpUGOcIM+dQ/rpvXoNRQEXboNs3jx+MrADxZdJQ9pzDOtUoHH1HOaWbKgr+91jpoaw9UKndpCKHKSRb+g1WuOp6a0gVRWZtw2cvDu73/P/LPrDYRNnVaqr/bOWaAz2uv50u3FZSNxEqXLhN8pEv+w6a6On/AjJn0fwUQdtbQ48yTLJ08hPVsrmER85zDfggaX6Ze71V6tb9PdJZM/Kd215wktuG4r9swujSfpyVRPvsX2L8kGXRSVzMZ+A9bHUm7PkmlGTqka8yRSX0Ouj/V+VehoeNRcNdc9hvcXPanYXS15h9eULqoj+zyb2uYtdNS/ua0f1HrHV7CUcypKSn3ZnQbSbLBl+wbl94/nauLLokec8FXqqAd94A5CtgcAARyOeYzv0HSEKcfJzOkdiaT/JPP/wdvWnH7Gp/3t+0t//wBc7d0zJz37AIAAAAASUVORK5CYII=",
+ "winter-bright": "iVBORw0KGgoAAAANSUhEUgAAAPUAAAD1AQAAAACgyo7IAAAC80lEQVR4nO1ZQY7bMAwc2gHsnuQfKB9Za7+1gBd2NvlJH7J2+4L+QHlAAfkmA3ZYkE6vaU+7PCwPgmwh8IDkDEmFGI9sKR4eA1/nj634On9oBTATUYEL6BknWkJzOlJoNiKiwYb/euYRL0d+Q8mghGs1JXjmZCS+G9WYq7i8NhthasoIzANIf/rZ+A5/Ny+EdmZewrgdcvj1+/vHfP+/8ZW8fOONgCYxAcMHfb/4j/OSM3CiapwPHiFtxFMC+GYF34noGZ2vgQ7V2zzIDleixgA+8G5C2BE9Z+LVV7JTywbwpQ4QVDylkquJz5zD/o4/H18BuAPwRIerRlVE5uhOzQXVuwV9hoY2A51XhzGnMoKSofjudo48utXnIJEW6uZgBF/qI48oWVTFS2lDboUpkMUAPl7VVzG3bvA8yWPrVlQ3I/hSGavR8e4wtOiQgyYh24gvS8K5wWdhRYbjWIlPEeTRAL7U3aMaRP9GN0i4z5EnI/h4ADThRqlvN7f66oZOznoT+BJQTcxSOlYvu5hJmMxG8i+J1kksRVU09SpOypTejv65FZlSJ5XkjpTFpybwdR6tO0eJZ9T8y3CDt+M/IBOfhbqrikxE4GEvx9lC/8KxbuflmDGfp7oVzG8oJ8jOQv/CZyGsUEOYrHIDx1KOexP+m1fgSUZLoIwzSVhHbEd6NdLfp54B1WfxmrhTS5uajfrhc4syqkhnUhIDpvjLQt1dZHT+kPzbFxv3L3VIF+Sf1yXU7bzC3WYiN85G5o9easUKUWXoTjtpG/p3x3eT0N7cvevjSUQmWNAX6PyrWYe96+NB5g8xZ8N/atqaQq7WIEO6ag6M+A9yVzDoJMI58KCdqpH8K+73pzNHenavx/oHyqhyiNYKfzvo1LsnXNgnEfUp2/CfWuer6UrkTk3JNYTOo7w2g+8iS8lLny7X6r3Zjtppmbk/dTrEDVdwI6Ob3kQ3BvDhzl+58JMmhnX+lZ2N/KOv/wcfWvH4GF/nj+1f/vkDnltzR3KmXQgAAAAASUVORK5CYII=",
+ "winter-deep": "iVBORw0KGgoAAAANSUhEUgAAAPUAAAD1AQAAAACgyo7IAAAC7UlEQVR4nO1ZQY6kMAyswErpW/hB+iML862V6IEZRppnDex+JP2D5JaWaGrl0HNl9zTyYXxAgNWi5NjlstsQR3arDt3At//Yqm//sZERgOGI3ALIrRu93dwqvoFZQ/wGcsYQ7BJrwkRc8SfC78A14LubE9IotXo3WJo6oE0jTPmpBnwPczMGoou/zqnz4+NlhWOrvsr/5tOzu5jT0tQs4dSDr2aWQ7av6YdHF++GUwS4acH3YswTen8CetjXNModrsY0CvCBu0X43AqhGK7eSiYWyxr4ry/8J4RS0y6cmLv9HZXg83aHFoVahJ9nAHaJCvgZJFfPJfbIJsqpCkhT+Jk64sfRc0MdOKP3uRO4G4aQOyX44qO1ceHo7SJdrXWUSqEKfBzlMlEIz3PhuisFu2nQBygJZ2e3+gIILXqgK0lIJfFbfW7dFOSkmeEYWPRVp6Z+YRcp1tlNtLMbkTtOgWr4hWHnv4J020+6F9+gAl8E7OwmAdl7iWTIwn9WC//FWrhuCpwdH0GUo0Vpxxrw9aA0tNwKP5dTFWiUnFSBbyA6YT0jmSj5l+FGPfzHFSVqgEAzcQjoipyhgvhVQBqlFsyZc5qWk7QOvqJedpGvo/9CChadVLK0O8AJHULB+VY7SBEsfGnqkIy0tRn3s3n+uu8fGEuaAb1Ig2JTkP5LRfkHdLRLeb5VMiR9ND3M0xd9/3/q13D12LuuzB9wkxL9VwHJ0m14u/LF3LpTm9ar29LNuA+jpX6JMlWKUhB9KuMIvA799/D/bN6XVKXL2TynKZT5vCyJVMSvF0FQAlbyb5RJXcwpiB8+9wey+ivUjDIJS7uDAn7G5/60LExr5o5FGvSK8m+gtN6AFvfz6TfqkOWiLv/sJgknSkvqV8n+pfq8GQL+XC/GvTQ1zZObwl4kavAVe+dtiG9Xe2/uZ/eqaX/qLmfAXQzYyOiWyNtFyX4ySq6VIU4ey/wLmc+Nhvwz3/8PHlp17Ma3/9j+FZ+/WNxtyiFDqKMAAAAASUVORK5CYII="
+}
 async function saveCard(i){
  const t=types[i],c=document.createElement('canvas'),x=c.getContext('2d')
- c.width=1080;c.height=1530
+ c.width=1080;c.height=1790
  const label=(s,y,size,left=65,font='bold ',face='sans-serif')=>{
   x.fillStyle='#202421';x.font=font+size+'px '+face;x.fillText(s,left,y,1015-left)
  }
- x.fillStyle='#fff';x.fillRect(0,0,1080,1530)
+ x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)
  label('KFTA',94,56,65,'bold ','Georgia')
  label('한국패션테라피협회',90,27,240)
  x.fillStyle='#c7c7c7';x.fillRect(65,134,950,2)
@@ -429,11 +462,19 @@ async function saveCard(i){
  label(captions[i],1280,39,65,'')
  label('주얼리  '+t.metal+'    /    립  '+t.lip,1370,33,65,'')
  label('헤어  '+t.hair+'    /    소재  '+t.texture,1440,33,65,'')
+ const qr=new Image()
+ qr.src='data:image/png;base64,'+paletteCodes[t.en.toLowerCase().replace(' ','-')]
+ await qr.decode()
+ x.fillStyle='#edf3ef';x.fillRect(0,1500,c.width,290)
+ label('KFTA  한국패션테라피협회',1584,37)
+ label('QR로 이 팔레트와 코디 팁을 열어 보세요.',1655,32,65,'')
+ label('내 색 찾기  ·  원데이 클래스  ·  출강 문의',1716,29,65,'')
+ x.drawImage(qr,1025-qr.width,Math.round(1645-qr.height/2))
  const a=document.createElement('a');a.href=c.toDataURL();a.download='KFTA-'+t.name+'.png';a.click()
 }
 const sharedPalette=new URLSearchParams(location.search).get('palette')
 const sharedIndex=types.findIndex(t=>t.en.toLowerCase().replace(' ','-')===sharedPalette)
-if(sharedIndex>=0)result(sharedIndex,false)
+if(sharedIndex>=0)result(sharedIndex,false,false,true)
 else home()
 </script>
 </html>

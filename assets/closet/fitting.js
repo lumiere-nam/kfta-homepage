@@ -1035,7 +1035,9 @@ function currentBookLook(){
  return {fit:copy,type:fitTone,sex:male,board:1,style}
 }
 function hasBookLook(saved){
- return outfits.some(o=>o.type===saved.type&&o.sex===saved.sex&&JSON.stringify(o.fit)===JSON.stringify(saved.fit))
+ const key=({scene=3,light=0,...rest})=>JSON.stringify({scene,light,...rest})
+ const target=key(saved.fit)
+ return outfits.some(o=>o.type===saved.type&&o.sex===saved.sex&&key(o.fit)===target)
 }
 function syncBookAction(){
  const add=app.querySelector('.addBook')

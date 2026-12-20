@@ -34,6 +34,222 @@ function applyStyle(i){
  refreshFit()
 }
 
+const faces=['클래식','동그란 눈','직선 눈썹','긴 눈매','하트 라인','아치 눈썹','주근깨','눈웃음','캣 아이','도톰한 입술','보조개','시크']
+const lines=['메이크업 기본','아이라인 없이','점막 라인','캣 아이','강아지 눈매','그래픽 윙']
+const inks=['#18141c','#623627','#565766','#642550','#122e66','#00504f']
+const strokes=['M134 73Q137 76 140 74Q147 71 154 77','','M136 76Q145 70 154 77','M130 68Q135 78 141 74Q148 71 154 77','M131 80Q143 67 154 77','M130 69L137 77Q146 70 154 77M133 71L142 73']
+function features(state,shape,hair,eye,lip,liner,shadow,blush,id){
+ const [width,height,tilt,gap,brow,nose,mouth,smile]=[
+ [1,1,0,0,0,0,1,1],[.93,1.4,-5,-1,1,1,.85,3],[1.07,.7,6,0,2,2,1,0],
+ [1.12,.76,0,1,0,3,.86,0],[.97,1.25,7,1,3,1,.92,2],[1.05,.9,11,-1,3,3,1.14,0],
+ [.88,1.25,-4,-2,2,1,1.13,3],[1,.58,-7,-1,1,0,1.21,5],[1.08,.88,15,0,3,0,.95,1],
+ [1.04,1.12,0,-1,1,2,1.14,0],[.94,1,-8,1,0,1,1.16,4],[1.08,.66,9,1,2,3,1.02,-1]
+ ][shape]
+ const k=state.liner??0,ink=inks[state.ink??0]
+ const arch=['M135 68Q141 62 154 68','M136 67Q144 60 153 66','M135 67L153 68','M134 68L142 63L154 67'][brow]
+ const bridge=['M160 78L157 89Q160 91 163 89','M157 88Q160 91 163 88','M159 79L155 89L160 91L165 89','M161 76L157 91L163 91'][nose]
+ const side=`<g transform="translate(${gap} 0)">
+ <path d="${arch}" stroke="${hair}" stroke-linecap="round" stroke-width="${brow===2?3.4:2.1}" fill="none"/>
+ <g transform="translate(145 76) rotate(${tilt}) scale(${width} ${height*(state.blink??1)}) translate(-145 -76)">
+ <path d="M132 71Q144 64 155 76L149 79L138 78Z" fill="${shadow}"/>
+ <path d="M136 76Q144 69 154 77Q144 83 136 76" fill="#fff9ef"/>
+ <circle cx="145" cy="76" r="3.45" fill="${eye}"/><circle cx="145" cy="76" r="1.9" fill="#201820"/><circle cx="146" cy="75" r="1" fill="white"/>
+ <path d="M136 76Q144 69 154 77" fill="none" stroke="#593735" stroke-width=".6"/>
+ <path d="${strokes[k]}" fill="none" stroke="${ink}" stroke-linecap="round" stroke-width="${k===2?1:k?2.1:state.makeup?liner:male?1.25:1.7}"/>
+ </g></g><ellipse cx="141" cy="86" rx="11" ry="6.5" fill="url(#${id}cheek)"/>`+
+ (shape===6?'<path d="M137 84h1m4 2h1m2-3h1m2 4h1m3-3h1m1 4h1" stroke="#945534" stroke-width="1.6"/>':shape===10?'<path d="M144 94q-2 2 1 4" stroke="#864b4280" fill="none"/>':'')
+ const lipY=nose===3?101:97
+ return side+`<g transform="translate(320 0)scale(-1 1)">${side}</g>
+ <path d="${bridge}" fill="none" stroke="#793e3977" stroke-width="1.2"/>
+ <g transform="translate(160 ${lipY}) scale(${mouth} ${shape===9?1.6:shape===2?.72:1})">
+ <path d="M-10 ${-smile/2}Q-5 -1 -2 -2L0 -1L2 -2Q6 -1 10 ${-smile/2}Q0 ${9+smile} -10 ${-smile/2}" fill="${lip}"/>
+ <path d="M-9 ${-smile/2}Q0 ${smile} 9 ${-smile/2}" fill="${smile>=4?'white':'none'}" stroke="#62242c88" stroke-width=".7"/></g>`
+}
+
+const groups=[
+ ['귀걸이','기본','스터드','후프','진주 드롭','체인','플라워','다이아'],
+ ['목걸이','펜던트','진주','초커','두 줄 체인','롱 드롭','하트'],
+ ['안경','선글라스','라운드','스퀘어','캣아이','틴트','헤드폰'],
+ ['모자','볼캡','베레모','리본 클로슈','페도라','비니','헤어밴드'],
+ ['스카프','실크','넥타이','머플러','리본','트윌리','보타이'],
+ ['가방','토트','버킷','클러치','새들','호보','미니백']
+]
+const origins=[[129,90],[160,134],[160,77],[160,49],[160,146],[160,376]]
+const windows=['115 82 28 38','98 115 124 118','104 31 112 89','81 -8 158 95','85 110 150 190','88 367 144 132']
+const metals=['#bb8d40','#a2adb9','#cf8669','#fff6e2','#201c23']
+let slot=0,makeTab=0
+function piece(state,g){
+ const stored=state.extras?.[g]
+ if(stored)return stored
+ const old=state.cut[4],n=[[0],[0,1,5],[0,6,-1,-1,-1,-1,8],[0,7],[0,2,3,4,9],[0]][g].indexOf(old)
+ return [g===0?(male?0:1):Math.max(n,0),g===0?12:state.hues[4],100]
+}
+function accessory(st,g,preview=false){
+ const [n,hue,percent]=piece(st,g)
+ if(!n)return ''
+ const c=hue>=12?metals[hue-12]:types[fitTone].colors[hue][1]
+ let [x,y]=origins[g];const s=percent/100
+ const p=(d,f=c,w=.7,k='#33283270')=>`<path d="${d}" fill="${f}" stroke="${k}" stroke-width="${w}" stroke-linejoin="round"/>`
+ const l=(d,w=2,k=c)=>p(d,'none',w,k)
+ const o=(a,b,r,f=c)=>`<circle cx="${a}" cy="${b}" r="${r}" fill="${f}" stroke="#3a211d50" stroke-width=".55"/>`
+ const gem=(a,b,r)=>o(a,b,r)+o(a-r*.3,b-r*.4,r*.27,'#fffbed')
+ const flip=v=>`<g transform="translate(320 0)scale(-1 1)">${v}</g>`
+ const pair=v=>v+flip(v)
+ let v=''
+ if(g===0)v=[null,gem(129,90,2.6),gem(129,90,4),l('M129 90a6 8 0 1 0 .1 0',2.5),gem(129,90,2)+l('M129 90v10',1)+o(129,103,5,'#fff9e9'),l('M128 90v19m3-19v12',1.5)+gem(128,111,2),Array.from({length:6},(_,i)=>o(129+4*Math.cos(i*1.047),93+4*Math.sin(i*1.047),2.6)).join('')+o(129,93,2,'#fff8d7'),gem(129,90,2.5)+p('M129 93l6 9-6 9-6-9Z')+l('M129 95l-3 7 3 5',1,'white')][n]
+ if(g===1)v=[null,l('M139 135Q160 208 181 135')+gem(160,172,5),Array.from({length:17},(_,i)=>gem(160-25*Math.cos(i*Math.PI/16),134+29*Math.sin(i*Math.PI/16),3.4)).join(''),l('M143 125Q160 133 177 125',6)+gem(160,131,3),l('M138 134Q160 186 182 134M135 135Q160 222 185 135',2.2),l('M138 134L160 178L182 134M160 178V195')+gem(160,199,5),l('M137 134Q160 200 183 134')+p('M160 167C148 156 146 172 160 179C174 172 172 156 160 167Z')][n]
+ if(g===2){
+  const lens=['','M130 72Q144 69 157 74L154 84Q133 92 130 72Z','M134 76a10 10 0 1 0 20 0a10 10 0 1 0-20 0','M132 70H155V85H132Z','M126 66Q157 69 156 76Q148 99 126 66Z','M131 76a12 9 0 1 0 24 0a12 9 0 1 0-24 0','M125 68L155 72L153 86L130 83Z'][n]
+  v=pair(p(lens,n===2||n===3?'#fff1':n===5?c+'80':'#191823de',n===2?1.3:2.5,c)+l('M154 75Q157 73 160 74M126 73H133',1.7)+l('M137 76l4-3',1.4,'#fff8')+(n===6?l('M123 80Q115 14 160 13',6)+gem(123,80,11):''))
+ }
+ if(g===3){
+  v=[null,p('M118 62Q113 9 160 9Q206 8 201 62Z')+p('M116 55Q160 44 205 55L200 65Q160 54 120 65Z')+l('M160 11V48',1,'#fff6'),p('M115 53C93 18 155 6 194 20Q218 29 192 55L125 60Z')+l('M119 55L193 50',6),p('M112 62Q123 54 122 41C124 1 196 1 198 41Q199 56 209 62Q162 71 112 62Z')+l('M122 46Q160 55 198 46',8,'#25162877')+p('M146 50l-15-7v14l15-7 13-6v15Z'),p('M90 58L119 49L128 15L160 20L191 15L201 49L230 58Q160 71 90 58Z')+l('M121 44Q160 49 199 44',8,'#2b2125aa'),p('M121 61Q111 4 160 7Q209 5 199 61Z')+p('M119 45H201V65H119Z'),l('M125 70Q127 19 160 29Q195 19 195 70',8)+p('M182 38L164 14L159 33L182 38L204 32L194 16Z')][n]
+ }
+ if(g===4)v=[null,p('M136 129L159 145L183 128L182 149L165 164L194 230L166 222L151 161L137 151Z'),p('M149 148H171L164 169L173 244L160 257L147 244L156 169Z'),p('M130 127Q160 141 190 126L197 155L180 164L199 290L167 279L160 166Q118 157 130 127Z')+l('M132 145Q153 155 188 143',2,'#fff8'),pair(p('M160 155Q101 117 122 175L152 162L127 211L150 205Z'))+gem(160,155,8),l('M139 135Q162 162 182 132',10)+p('M143 144L104 171L124 175L118 199L152 145Z'),pair(p('M160 147L130 133V162Z'))+gem(160,147,6)][n]
+ if(g===5){
+  const bags=['','M123 407H197L205 466H115Z','M124 405Q160 418 196 405L189 469Q160 477 131 469Z','M110 394H210V446H110Z','M118 406H202V439Q160 500 118 439Z','M112 408Q160 447 208 408Q224 486 160 475Q96 486 112 408Z','M134 407H186V447H134Z']
+  v=l('M140 410Q160 342 180 410',5)+p(bags[n])+l(n===2?'M126 418H194M160 418V450':'M125 414L160 431L195 414',1.7,'#39211166')+o(160,430,4,'#d8ab59')
+  if(!preview){x=st.pose===2?76:st.pose===3?209:244;y=st.pose===3?302:376;v=`<g transform="translate(${x-160} ${y-376})">${v}</g>`}
+ }
+ v=`<g transform="translate(${x} ${y}) scale(${s}) translate(${-x} ${-y})">${v}</g>`
+ return g===0&&!preview?pair(v):v
+}
+
+function switchSlot(g){
+ slot=g;bust=g!==5;refreshFit()
+}
+function setPiece(key,value){
+ const v=piece(fit,slot).slice()
+ v[key]=Number(value)
+ if(key&&!v[0])v[0]=slot===0?2:1
+ fit.extras??={}
+ fit.extras[slot]=v
+ if(key===2&&document.querySelector('.sizeBox')){
+  document.querySelector('.sizeBox output').textContent=value+'%'
+  const visible={...fit,cut:fit.cut.slice()}
+  if(hideCoat)visible.cut[1]=0
+  document.querySelector('.figure').innerHTML=plate(visible,currentView())
+ }else refreshFit()
+}
+function pieceArt(g,n,h){
+ return `<svg viewBox="${windows[g]}" aria-hidden="true">${accessory({extras:{[g]:[n,h,100]}},g,true)}</svg>`
+}
+function piecePanel(){
+ const [n,h,s]=piece(fit,slot)
+ const colors=[...types[fitTone].colors,...metals.map((c,i)=>[['골드','실버','로즈 골드','펄','블랙'][i],c])]
+ const ids=slot<2?[12,13,14,15,16,0,1,2,3,4,5,6,7,8,9,10,11]:colors.map((_,i)=>i)
+ return `<div class="trinkets">${groups.map(([name],g)=>`<button aria-pressed="${slot===g}" onclick="switchSlot(${g})">${pieceArt(g,[4,1,2,4,4,1][g],g<2?12:16)}${name}</button>`).join('')}</div>
+ <div class="paletteDots">${ids.map(i=>`<button aria-label="${colors[i][0]}" title="${colors[i][0]}" style="background:${colors[i][1]}" aria-pressed="${h===i}" onclick="setPiece(1,${i})"></button>`).join('')}</div>
+ ${n?`<label class="sizeBox">크기 <input type="range" aria-label="${groups[slot][0]} 크기" min="${slot<2?65:80}" max="${[155,130,115,115,125,130][slot]}" step="5" value="${s}" oninput="setPiece(2,this.value)"><output>${s}%</output></label>`:''}
+ <div class="dcuts details">${groups[slot].map((name,i)=>`<button aria-pressed="${i===n}" ${i?`data-piece="${i}"`:''} onclick="if(!this.dataset.dragged)setPiece(0,${i})">${i?pieceArt(slot,i,h):icon('cross')}<span>${i?name:'빼기'}</span></button>`).join('')}</div>`
+}
+function beautyTools(){
+ const tabsBar=tabs(['메이크업','아이라이너'],makeTab,'beautyTab')
+ if(!makeTab)return tabsBar+stylingCards()
+ return tabsBar+`<div class="paletteDots inks">${inks.map((v,i)=>`<button style="background:${v}" aria-label="${['블랙','브라운','그레이','버건디','네이비','딥 그린'][i]}" aria-pressed="${(fit.ink??0)===i}" onclick="fit.ink=${i};if(fit.liner===1)fit.liner=2;refreshFit()"></button>`).join('')}</div>
+ <div class="sets cosmetics liner">${lines.map((name,i)=>`<button aria-pressed="${(fit.liner??0)===i}" onclick="fit.liner=${i};refreshFit()">${uniqueArt({...fit,liner:i},'123 57 74 37',6,'ink'+i)}${name}</button>`).join('')}</div>`
+}
+function beautyTab(i){makeTab=i;bust=true;refreshFit()}
+function currentView(){
+ if(!bust)return fullFrame
+ if(category===10)return makeTab?'108 31 104 95':'82 0 156 165'
+ if(category===6)return '85 0 150 155'
+ if(category===4)return ['82 0 156 155','62 54 196 202','84 0 152 147','67 -12 186 177','45 27 230 275',fullFrame][slot]
+ return '34 0 252 298'
+}
+function goHome(){
+ if(fit){
+  draft=structuredClone({fit,fitTone,category,bust,hideCoat,male,style,me,tone,look,sets,part,step,answers,lip,beauty,useOwn,examples,carried,slot,makeTab})
+ }
+ hasStyle=false;home()
+}
+let draft
+function resumeFit(){
+ if(!draft)return
+ ;({fit,fitTone,category,bust,hideCoat,male,style,me,tone,look,sets,part,step,answers,lip,beauty,useOwn,examples,carried,slot,makeTab}=draft)
+ draft=null;hasStyle=true;fitting()
+}
+
+async function fashionFilm(){
+ const dialog=document.createElement('dialog')
+ dialog.className='film'
+ dialog.innerHTML=`<div class="row"><b>나의 패션 필름</b><button aria-label="닫기" onclick="this.closest('dialog').close()">${icon('cross')}</button></div><canvas width="720" height="960"></canvas><div class="filmActions"><button disabled>↻ 다시 보기</button><span role="status">영상 준비 중</span></div>`
+ document.body.append(dialog);dialog.showModal()
+ const canvas=dialog.querySelector('canvas'),g=canvas.getContext('2d'),replay=dialog.querySelector('.filmActions button'),note=dialog.querySelector('[role=status]')
+ let movie,recorder,stream,raf
+ dialog.onclose=()=>{
+  cancelAnimationFrame(raf)
+  if(recorder?.state==='recording')recorder.stop()
+  stream?.getTracks().forEach(t=>t.stop())
+  if(movie)URL.revokeObjectURL(movie)
+  dialog.remove()
+ }
+ const loadSVG=async(svg,w,h)=>{
+  const img=new Image()
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.replace('<svg ',`<svg width="${w}" height="${h}" `))
+  await img.decode()
+  return img
+ }
+ try{
+  const scene=document.querySelector('.theatre>svg')
+  const bg=scene?await loadSVG(scene.outerHTML,720,960):new Image()
+  if(!scene){bg.src='assets/closet/armoire.png';await bg.decode()}
+  const model={...fit,cut:fit.cut.slice()}
+  if(hideCoat)model.cut[1]=0
+  const frames=[]
+  for(let i=0;i<=16&&dialog.open;i++){
+   const phase=i*Math.PI/8
+   frames.push(await loadSVG(plate({...model,pose:i?2:model.pose,wave:i?Math.sin(phase)*10:0,nod:i?Math.sin(phase/2)*6:0,blink:i===6?.09:1},fullFrame),456,1020))
+  }
+  if(!dialog.open)return
+  const render=t=>{
+   g.fillStyle='#f6f1e7';g.fillRect(0,0,720,960)
+   g.drawImage(bg,0,0,720,960)
+   const wave=t>750&&t<4100
+   const index=wave?1+Math.floor((t-750)/3350*32)%16:0
+   const height=scene?915:710
+   g.drawImage(frames[index],360-height*190/850,(scene?0:124)-(wave?Math.sin((t-750)*Math.PI/3350)*9:0),height*380/850,height)
+   g.fillStyle='#fffaf3';g.fillRect(0,910,720,50)
+   g.fillStyle='#254438';g.font='bold 24px Georgia';g.fillText('KFTA   /   Color Closet',28,943)
+   types[fitTone].colors.slice(0,8).forEach(([,c],i)=>{g.fillStyle=c;g.fillRect(388+i*38,923,38,24)})
+  }
+  function playFilm(){
+   replay.disabled=true
+   const start=performance.now()
+   function tick(now){
+    const t=now-start;render(t)
+    if(t<5000)raf=requestAnimationFrame(tick)
+    else{
+     replay.disabled=false
+     if(recorder?.state==='recording')recorder.stop()
+    }
+   }
+   tick(start)
+  }
+  replay.onclick=playFilm
+  note.textContent='미리보기'
+  try{
+   const mime=['video/mp4','video/webm;codecs=vp8','video/webm'].find(v=>MediaRecorder.isTypeSupported(v))
+   if(mime&&canvas.captureStream){
+    render(0)
+    stream=canvas.captureStream(24)
+    recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:3500000})
+    const parts=[]
+    recorder.ondataavailable=e=>{if(e.data.size)parts.push(e.data)}
+    recorder.onerror=()=>note.textContent='미리보기 전용'
+    recorder.onstop=()=>{
+     stream.getTracks().forEach(t=>t.stop())
+     if(!dialog.open||!parts.length)return
+     movie=URL.createObjectURL(new Blob(parts,{type:mime}))
+     note.innerHTML=`<a download="KFTA-코디.${mime.includes('mp4')?'mp4':'webm'}" href="${movie}">영상 저장 ↓</a>`
+    }
+    recorder.start();note.textContent='5초 영상 만드는 중'
+   }
+  }catch{note.textContent='미리보기 전용'}
+  playFilm()
+ }catch{note.textContent='영상을 열 수 없어요'}
+}
+
 function plate(state,view='0 0 320 710',only=-1){
  const {cut,hues,skin,hair,eye,lipColor}=state
  const [top,jacket,bottom,shoes,accent,head]=cut
@@ -59,20 +275,19 @@ function plate(state,view='0 0 320 710',only=-1){
  'L187 94Q183 119 160 121Q137 119 133 94Z',
  'L189 82Q184 98 160 116Q136 98 131 82Z',
  'L193 82L181 101L160 115L139 101L127 82Z'
+ ,'L191 78Q191 111 160 115Q129 111 129 78Z',
+ 'L191 86Q187 112 160 110Q133 112 129 86Z',
+ 'L190 81L182 99L160 116L138 99L130 81Z',
+ 'L191 89Q186 118 160 118Q134 118 129 89Z',
+ 'L191 78Q193 104 160 114Q127 104 129 78Z',
+ 'L190 92L174 115L146 115L130 92Z'
  ][shape]
- const shapeWidth=[1,1.07,1.04,.93,1.04,1][shape]
+ const shapeWidth=[1,1.1,1.08,.92,1.04,1,1.02,1.09,.96,1,1.08,.97][shape]
  const [, ,blush,shadow,liner]=makeupLooks[state.makeup??0]
  const face=`<g transform="translate(160 106) scale(${(male?1.06:1)*shapeWidth} 1) translate(-160 -106)">`+
  duo(path('M130 77Q118 65 126 87Q128 93 133 90',f))+
  cloth('M129 59Q129 30 159 30Q193 30 191 64'+jaw,f)+
- duo(path('M132 71Q144 64 155 76L149 79L138 78Z',shadow,'none')+
- path('M136 76Q144 70 154 77Q144 82 136 76','#fff9ef','none')+dot(145,76,3.45,eye)+dot(145,76,1.9,'#1d191b')+dot(146,75,1,'white')+
- line('M134 73Q137 76 140 74Q147 71 154 77','#291e25',state.makeup?liner:male?1.25:1.7)+
- path('M135 68Q141 62 154 68L153 70Q142 66 135 68',hair,'none')+
- `<ellipse cx="141" cy="86" rx="11" ry="6.5" fill="url(#${id}cheek)"/>`)+
- line('M160 78L157 89Q160 91 163 89','#793e395e',1.1)+
- path('M150 97L158 95L160 96L163 95L170 97Q160 106 150 97',lipColor,'none')+line('M150 97Q160 99 170 97','#62242c99',.7)+
- (male?'':duo(dot(129,90,2.6,gold)+dot(128.6,89,1,'#ffefb2')))+
+ features(state,shape,hair,eye,lipColor,liner,shadow,blush,id)+
  cloth([
  'M128 81Q112 25 154 24Q198 14 191 82Q181 68 170 45Q155 63 129 65Z',
  'M127 87Q114 20 155 25Q202 19 191 89L184 61Q168 61 151 46Q145 58 132 63Z',
@@ -104,7 +319,7 @@ function plate(state,view='0 0 320 710',only=-1){
   const color=bare||short?f:sleeveColor
   return cloth(upper,color)+cloth(hand,f)+cloth(fore,color)+(short?cloth(cap,sleeveColor):bare?'':cloth(cuff,color)+line(wave?'M35 223L48 239':'M37 237L51 238'))
  }
- const gesture=!pose?'':pose===1?bentArm(false):pose===2?mirrorArm(bentArm(true)):duo(bentArm(false))
+ const gesture=!pose?'':pose===1?bentArm(false):pose===2?mirrorArm(`<g transform="rotate(${state.wave??0} 102 154)">${bentArm(true)}</g>`):duo(bentArm(false))
 
  const arms=armPair(cloth('M109 146Q86 146 86 180L77 249L70 356L65 378L68 393L76 402Q82 406 80 399L76 386L81 373L84 386Q88 390 87 377L84 357Q108 281 102 257L120 184Z',f)+line('M68 382L72 394L79 400','#99584388'))
  const legs=[0,1,2,4,10,13].includes(bottom)?duo(cloth('M114 620L134 620L132 665H112Z',f)):duo(cloth('M113 326L155 340L150 471Q149 484 145 493Q150 544 132 616L132 662H112L110 577Q95 526 108 477Z',f))
@@ -226,27 +441,19 @@ function plate(state,view='0 0 320 710',only=-1){
  ][jacket],b)+
  (tailored?cloth('M140 125L109 161L124 168L111 178L160 251L146 166Z',b)+glint('M140 126L123 162L157 234Z')+line('M109 283L141 278L142 287L108 291Z')+dot(142,259,3.4,b)+dot(142,259,2.8,'#0002'):jacket===3?line('M151 177L151 259L102 261M103 206H135',colors[0],5)+dot(120,211,3,gold):jacket===4?cloth('M139 129Q103 153 135 291L145 300L152 183Z',b)+line('M104 333L132 335L128 378H100Z'):jacket===6?line('M100 277L157 278M154 144L155 297','#ffffff99',3):line('M156 160V284M106 150L130 180L121 261','#ffffffa0',2)))+
  ([2,5].includes(jacket)?cloth('M108 254H212V265H108Z',b)+line('M151 254H169V265H151Z','#f7dda5',2):'')
- const jewel=[
- '',line('M136 137Q160 208 184 137',colors[4],2)+dot(160,173,5,gold),
- duo(cloth('M141 129Q157 153 160 153L153 174L128 147Z',e))+cloth('M150 162L172 164L199 236L177 229Z',e),
- cloth('M149 151H171L164 169L173 244L160 257L147 244L156 169Z',e),
- cloth('M130 127Q160 141 190 126L197 155L180 164L199 290L167 279L160 166Q118 157 130 127Z',e)+line('M132 145Q153 155 188 143','#fff8',2),
- duo(Array.from({length:9},(_,j)=>dot(133+27*(1-Math.cos(j*.19)),135+33*Math.sin(j*.19),3.3,colors[4])+dot(132+27*(1-Math.cos(j*.19)),134+33*Math.sin(j*.19),1.2,'#fff9')).join('')),
- duo(cloth('M131 72Q145 69 157 74L153 85Q134 92 131 72Z',e)+line('M130 72L157 73L160 76','#1e1821',2)+glint('M136 74L141 83L145 74Z')),
- cloth('M118 65Q112 8 160 8Q207 8 201 65Z',e)+cloth('M116 55Q160 44 205 55L199 64Q160 56 121 64Z',e)
-,duo(path('M122 68L156 72L152 88L133 86Z','#221d27cc',colors[4],4)+line('M155 74H161',colors[4],4)+glint('M132 70L139 85L145 72Z')+path('M119 59Q124 9 160 10','none','#fffbef',6)+dot(123,80,12,'#fffbed')+dot(123,80,7,colors[4])),
- duo(cloth('M160 155Q101 117 122 175L152 162L127 211L150 205Z',e))+dot(160,155,8,gold)
- ][accent]
- const portrait=back+neck+face
+ const jewel=accessory(state,2)
+ const portrait=back+neck+face+accessory(state,0)
+ const ornaments=only<0?accessory(state,4)+accessory(state,1):''
+ const headwear=only<0?accessory(state,0)+accessory(state,3)+(state.uncovered?'':jewel):''
  const layers=[shirt,outer,lower,shoe,jewel,portrait,portrait]
  // Keep the head and eyewear together. Garments share a scale anchored at the soles.
  const ratio=(state.cm??170)/170
  const full=view===fullFrame
  const sy=full?(664*ratio-88)/576:1
  const sx=full?1+(ratio-1)*.36:1
- const body=`<g transform="translate(160 680) scale(${sx} ${sy}) translate(-160 -680)">${legs+arms+neck+shoe+shirt+lower+outer+(accent<6||accent===9?jewel:'')+gesture}</g>`
- const atHead=layer=>`<g transform="translate(0 ${576*(1-sy)}) rotate(${[0,-6,7,3][pose]} 160 110)">${layer}</g>`
- const content=only<0?atHead(back)+body+atHead(face+(accent>=6&&accent!==9?jewel:'')):(only<3?paperTabs(only,cut[only]):'')+layers[only]
+ const body=`<g transform="translate(160 680) scale(${sx} ${sy}) translate(-160 -680)">${legs+arms+neck+shoe+shirt+lower+outer+ornaments+accessory(state,5)+gesture}</g>`
+ const atHead=layer=>`<g transform="translate(0 ${576*(1-sy)}) rotate(${[0,-6,7,3][pose]+(state.nod??0)} 160 110)">${layer}</g>`
+ const content=only<0?atHead(back)+body+atHead(face+headwear):(only<3?paperTabs(only,cut[only]):'')+layers[only]
  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${view}" role="img" aria-label="코디 일러스트"><defs><radialGradient id="${id}cheek"><stop stop-color="${blush}"/><stop offset="1" stop-color="${blush}" stop-opacity="0"/></radialGradient>${defs}${lighting}${patterns(id,colors)}</defs>${content}</svg>`
 }
 function styleCut(kind){
@@ -268,7 +475,7 @@ const collections=[
  ['스니커즈','슬링백','롱부츠','로퍼'],
  ['없음','펜던트','실크 스카프','넥타이','머플러','비즈 목걸이','선글라스','볼캡','헤드폰 룩','빅 리본'],
  ['긴 생머리','단발','올림머리','짧은 웨이브','앞머리 단발','긴 웨이브','숏컷','가르마 펌'],
- ['달걀형','둥근형','각진형','긴형','역삼각형','마름모형']
+ faces
 ]
 const fullFrame='-30 -145 380 850'
 const sections=['상의','겉옷','하의','신발','소품','헤어','얼굴','키','코디','포즈','메이크업']
@@ -292,7 +499,7 @@ function fitting(){
  show('<div id="atelier"></div>',()=>result(),'← 사진 코디')
  refreshFit()
 }
-function fitSelect(i){category=i;bust=i===5||i===6||i===10;refreshFit()}
+function fitSelect(i){category=i;bust=i===5||i===6||i===10||(i===4&&slot!==5);refreshFit()}
 function fitChange(i){if(category===6)fit.shape=i;else fit.cut[category]=i;if(category===1)hideCoat=false;refreshFit()}
 function fitColor(i){if(fit.legacy)fit.legacy[category]=null;fit.hues[category]=i;if(category===0&&fit.cut[1])hideCoat=true;if(category===1){hideCoat=false;if(!fit.cut[1])fit.cut[1]=1}if(category===4&&!fit.cut[4])fit.cut[4]=1;refreshFit()}
 function fitPreset(i){if(screen===home){carried=i;return home()}fitTone=i;delete fit.legacy;fit.hues=newFit().hues;refreshFit()}
@@ -377,6 +584,7 @@ function lookCards(){
 const views=['35 100 250 264','20 99 280 350','27 258 266 410','56 552 208 150','70 100 180 190','87 0 146 174','97 5 126 126']
 function categoryArt(i){
  if(i>=9)return icon(i===9?'pose':'makeup')
+ if(i===4)return pieceArt(2,1,16)
  if(i===7)return icon('height')
  const f={...fit,pose:0,cut:[0,1,0,0,6,5],hues:[1,3,5,2,4],shape:0}
  if(i===8)return uniqueArt(f,'42 96 236 330',-1,'menu8')
@@ -389,7 +597,9 @@ function menu(ids){
 }
 function closetControls(){
  const t=types[fitTone]
- if(category>=9)return stylingCards()
+ if(category===4)return piecePanel()
+ if(category===10)return beautyTools()
+ if(category===9)return stylingCards()
  if(category===8)return lookCards()
  if(category===7)return bodyPanel()
  const dots=(label,key,list,glyph)=>`<div class="fdots"><span>${glyph?icon(glyph):categoryArt(key==='hair'?5:6)}</span>${list.map((v,i)=>`<button aria-label="${label} ${i+1}" aria-pressed="${fit[key]===v}" style="background:${v}" onclick="fit.${key}='${v}';${key==='lipColor'?'if(!fit.makeup)fit.baseLip=fit.lipColor;':''}refreshFit()"></button>`).join('')}</div>`
@@ -400,30 +610,30 @@ function closetControls(){
  return controls+`<div class="dcuts">${order.map(i=>{
  const cut=fit.cut.slice();cut[category]=i;if(category===0)cut[1]=0
  const label=collections[category][i],empty=label==='없음'
- const frame=category===4&&i>=6&&i!==9?'89 0 142 113':views[category]
- return `<button title="${label}" aria-label="${label}" aria-pressed="${(category===6?fit.shape:category===1&&hideCoat?0:fit.cut[category])===i}" ${category<5&&!empty?`data-piece="${i}"`:''} onclick="if(!this.dataset.dragged)wear(${i})">${empty?icon('cross'):plate({...fit,cut,shape:category===6?i:fit.shape},frame,category)}</button>`
+ const frame=views[category]
+ return `<button title="${label}" aria-label="${label}" aria-pressed="${(category===6?fit.shape:category===1&&hideCoat?0:fit.cut[category])===i}" ${category<5&&!empty?`data-piece="${i}"`:''} onclick="if(!this.dataset.dragged)wear(${i})">${empty?icon('cross'):uniqueArt({...fit,cut,shape:category===6?i:fit.shape},frame,category,'item'+category+'n'+i)}</button>`
  }).join('')}</div>`
 }
 function refreshFit(){
  shut=false
  const visible={...fit,cut:fit.cut.slice()};if(hideCoat)visible.cut[1]=0
- if(category===10&&bust&&[6,8].includes(visible.cut[4]))visible.cut[4]=0
+ if(bust&&[6,10].includes(category))visible.uncovered=true
  const target=document.getElementById('atelier')
- const t=types[fitTone],view=bust?(category===10?'82 0 156 165':'34 0 252 298'):fullFrame
+ const t=types[fitTone],view=currentView()
  target.innerHTML=`${paletteHeader(t.name)}
  <div class="studio"><div class="mirror">
  <div class="cabinet ${fit.scene===2?'':'theatre'}">${fit.scene===2?'':backdrop(fit.scene??0)}<div class="figure">${plate(visible,view)}</div>
  ${fit.scene===2?'<div class="doors" onclick="wardrobeDoor()"><i></i><i></i></div>':''}</div>${sceneButtons()}
  ${fit.scene===2?tool('closet','옷장 닫기','wardrobeDoor()','doorSwitch'):''}${tool(bust?'shrink':'zoom',bust?'전신 보기':'상반신 보기','bust=!bust;refreshFit()','zoom')}
  <div class="shelfActions">${tool('heart','보관','keepLook()')}${tool('closet','내 옷장 '+outfits.length,'shelf()')}${tool('undo','처음 옷','resetFit()')}${tool('print','인쇄','printDoll()','printDoll')}${tool('save','저장','exportFit(this)','downloadFit')}</div>
- <div id="kept" role="status"></div>
+ <button class="filmBtn" onclick="fashionFilm()">▶  내 코디 영상 보기</button><div id="kept" role="status"></div>
  </div><div class="wardrobe">${menu([8,0,1,2,3,4])}${menu([6,5,7,9,10])}${closetControls()}</div></div>`
  bindDoll(target)
 }
 
 async function exportFit(btn){
- const svg=category===10&&bust?new DOMParser().parseFromString(plate({...fit,cut:fit.cut.map((v,i)=>i===1&&hideCoat?0:v)},fullFrame),'image/svg+xml').documentElement:document.querySelector('.figure svg'),name=types[fitTone].name
- const url=URL.createObjectURL(new Blob([svg.outerHTML.replace('<svg ','<svg width="'+(bust&&category!==10?1260:1520)+'" height="'+(bust&&category!==10?1490:3400)+'" ')],{type:'image/svg+xml'}))
+ const svg=bust?new DOMParser().parseFromString(plate({...fit,cut:fit.cut.map((v,i)=>i===1&&hideCoat?0:v)},fullFrame),'image/svg+xml').documentElement:document.querySelector('.figure svg'),name=types[fitTone].name
+ const url=URL.createObjectURL(new Blob([svg.outerHTML.replace('<svg ','<svg width="'+(1520)+'" height="'+(3400)+'" ')],{type:'image/svg+xml'}))
  try{
  const img=new Image();img.src=url;await img.decode()
  const c=document.createElement('canvas');c.width=1080;c.height=1440
@@ -484,6 +694,7 @@ function bindDoll(target){
  }
 }
 function wear(i){
+ if(category===4)return setPiece(0,i)
  if(category===0&&fit.cut[1])hideCoat=true
  if(category===2||category===3)bust=false
  fitChange(i)
@@ -516,7 +727,9 @@ const looksKey='kfta-paper-closet-v1'
 let outfits=[],shut=false
 function validLook(o){
  const f=o?.fit,valid=(i,n)=>Number.isInteger(i)&&i>=0&&i<n
- return f&&(!f.legacy||Array.isArray(f.legacy)&&f.legacy.length===5&&f.legacy.every(v=>v===null||valid(v,12)))&&valid(o.type,8)&&valid(o.sex,2)&&valid(f.shape,6)&&valid(f.cm,206)&&f.cm>=140&&valid(f.print??0,4)&&valid(f.pose??0,poses.length)&&valid(f.makeup??0,makeupLooks.length)&&(!('baseLip' in f)||/^#[a-f0-9]{6}$/i.test(f.baseLip))
+ return f&&valid(f.liner??0,lines.length)&&valid(f.ink??0,inks.length)
+ &&(!f.extras||Object.entries(f.extras).every(([key,v])=>valid(+key,groups.length)&&Array.isArray(v)&&valid(v[0],groups[key].length)&&valid(v[1],17)&&Number.isInteger(v[2])&&v[2]>=65&&v[2]<=155))
+ &&(!f.legacy||Array.isArray(f.legacy)&&f.legacy.length===5&&f.legacy.every(v=>v===null||valid(v,12)))&&valid(o.type,8)&&valid(o.sex,2)&&valid(f.shape,faces.length)&&valid(f.cm,206)&&f.cm>=140&&valid(f.print??0,4)&&valid(f.pose??0,poses.length)&&valid(f.makeup??0,makeupLooks.length)&&(!('baseLip' in f)||/^#[a-f0-9]{6}$/i.test(f.baseLip))
  &&[f.skin,f.hair,f.eye,f.lipColor].every(v=>typeof v==='string'&&/^#[a-f0-9]{6}$/i.test(v))
  &&Array.isArray(f.cut)&&f.cut.length===6&&f.cut.every((v,i)=>valid(v,collections[i].length))
  &&Array.isArray(f.hues)&&f.hues.length===5&&f.hues.every(v=>valid(v,types[o.type].colors.length))

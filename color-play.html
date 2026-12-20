@@ -289,8 +289,46 @@ main:has(.paperCover){padding:0 0 12px;max-width:850px}
 
 .miniColors,.strip,.colors,.wardrobe .fcolors{grid-template-columns:repeat(4,minmax(0,1fr))}
 .colors b,.fcolors b{grid-column:1/-1;text-align:left;font-size:12px;color:#4e5d56}
+body header{position:relative;padding-left:55px}
+body:has(.paperCover) header{padding-left:55px;padding-right:55px}
+#homeBtn{position:absolute;left:0;display:flex;align-items:center;gap:4px;font-size:13px}
+#homeBtn svg{width:21px;height:21px}
+@media(max-width:390px){header b{font-size:17px}header div{font-size:11px}header #nav{font-size:11px}}
+.wardrobe .trinkets{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.trinkets button{display:grid;background:white;padding:4px;border-radius:9px;font-size:12px}
+.trinkets svg{width:100%;height:30px}
+.trinkets button[aria-pressed=true]{background:#deebe5}
+.paletteDots{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;margin:12px 2px}
+.paletteDots button{height:33px;border-radius:50px;border:1px solid #0002}
+.inks{grid-template-columns:repeat(6,1fr)}
+.sizeBox{display:flex;align-items:center;gap:12px;margin:10px 0;font-size:14px}
+.sizeBox input{flex:1;accent-color:#264639;min-width:0;height:32px}
+.sizeBox output{min-width:44px}
+.details svg:not(.ico){height:66px}
+.details button{font-size:12px}
+.wardrobe .liner svg{height:66px}
+.wardrobe .liner button{font-size:12px}
+.filmBtn,.resume{background:#284539;color:white;width:100%;border-radius:9px;display:flex;justify-content:center;gap:8px;font-size:15px;align-items:center}
+.resume{max-width:390px;margin-bottom:10px}
+.film{padding:12px 16px;border:0;border-radius:15px;width:min(94vw,49svh,465px);background:#fffaf5}
+.film canvas{display:block;width:100%;height:auto;margin:auto;max-width:100%}
+.film::backdrop{background:#17231ed9}
+.filmActions{display:flex;align-items:center;justify-content:space-between;font-size:14px;padding-top:9px}
+.filmActions a{background:#254438;color:white;padding:10px;border-radius:8px;display:inline-block}
+@media(max-width:740px){
+ .studio .mirror .theatre,.studio .mirror .cabinet{height:32svh;min-height:172px}
+ .filmBtn{padding:6px}
+ .trinkets button{padding:2px}
+ .wardrobe .iconTabs+.iconTabs{margin-bottom:7px}
+ .paletteDots{gap:5px;margin:8px 2px}
+ .paletteDots button{height:29px}
+ .wardrobe .details{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .details svg:not(.ico){height:53px}
+ .wardrobe .iconTabs+.iconTabs button{font-size:11px}
+}
+
 </style>
-<header><div><b>KFTA</b> 한국패션테라피협회</div><button id="nav">8타입 보기 ↗</button></header>
+<header><button id="homeBtn" onclick="goHome()" aria-label="홈"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 11L12 2L22 11M5 8V21H10V15H14V21H19V8"/></svg>홈</button><div><b>KFTA</b> 한국패션테라피협회</div><button id="nav">8타입 보기 ↗</button></header>
 <main id="app" tabindex="-1"></main>
 <footer><span>COLOR CLOSET　/　KFTA</span><span>사진·이름 없이 참여</span></footer>
 <script>
@@ -861,6 +899,7 @@ function home(){
  const sportOn=['season3','season4','active','yogamen'].includes(style)
  show(`<section class="paperCover edition">
  <h1 lang="en">Color <em>Closet</em></h1>
+ ${draft?'<button class="resume" onclick="resumeFit()">↩ 이어서 꾸미기</button>':''}
  <h2 id="styleGuide"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14a7 7 0 1 1 10 0M12 20V10a2 2 0 0 1 4 0v7c0-4 4-4 4-1v2c0-3 4-3 4 0v1c1-2 4-1 4 1v3l-3 7H13L5 20c-1-2 1-4 3-3l4 3Z"/></svg>입고 싶은 옷을 눌러 보세요</h2>
  ${tabs(['여성복','남성복'],male,'gender')}
  ${fashionPlate()}
@@ -1082,7 +1121,7 @@ async function save(btn){
  }catch(e){btn.textContent='다시 저장하기'}finally{btn.disabled=false}
 }
 </script>
-<script src="assets/closet/fitting.js?v=9"></script>
+<script src="assets/closet/fitting.js?v=10"></script>
 <script>
 filterPink(new URLSearchParams(location.search).get('pink')==='0')
 home()

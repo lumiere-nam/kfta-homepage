@@ -371,7 +371,7 @@ body:has(.paperCover) header{padding-left:55px;padding-right:55px}
 .lightList button{font-size:clamp(10px,2.9vw,13px)}
 #atelier .finished .mirror{position:sticky;top:0}
 }
-</style>
+.edition .chosenPalette{margin:12px auto 0}</style>
 <header><button id="homeBtn" onclick="goHome()" aria-label="홈"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 11L12 2L22 11M5 8V21H10V15H14V21H19V8"/></svg>홈</button><div><b>KFTA</b> 한국패션테라피협회</div><button id="nav">8타입 보기 ↗</button></header>
 <main id="app" tabindex="-1"></main>
 <footer><span>COLOR CLOSET　/　KFTA</span><span>사진·이름 없이 참여</span></footer>
@@ -931,7 +931,7 @@ function choose(k){
 }
 function sport(i){choose((male?['active','yogamen']:['season3','season4'])[i])}
 function fashionPlate(){
- // Show editorial outfits only until a palette is available.
+ // Recolor only the selected look, after an explicit style choice.
  const looks={
   season0:['#f7f4e8','#b19476','#486583','#fcfaf0','#362f2a'],
   edit0:['#fff9ed','#282a31','#282a31','#17181b','#bf9b55'],
@@ -944,7 +944,7 @@ function fashionPlate(){
  const illustrations=catalogs[male].map((k,i)=>{
   const selected=style===k||(k==='season3'&&style==='season4')||(k==='active'&&style==='yogamen')
   const kind=selected?style:k
-  const model=carried>=0?newFit(kind):{shape:male?2:0,cm:male?175:165,cut:styleCut(kind),hues:[0,1,2,3,4],fabrics:looks[kind],
+  const model=hasStyle&&selected&&carried>=0?newFit(kind):{shape:male?2:0,cm:male?175:165,cut:styleCut(kind),hues:[0,1,2,3,4],fabrics:looks[kind],
    skin:skinTones[1],hair:'#302526',eye:'#51342a',lipColor:'#a63938'}
   const art=`<i>${uniqueArt(model,'24 0 272 710',-1,'editorial'+i)}</i>`
   return `<button aria-pressed="${hasStyle&&selected}" onclick="choose('${k}')">${art}<span>${names[k]}</span></button>`
@@ -953,16 +953,16 @@ function fashionPlate(){
 }
 function home(){
  fit=null;screen=home;lipPage=0;lip=null;useOwn=false;beauty=false;alternate=false;examples=[];step=0;answers=[];me=[]
- fitTone=Math.max(0,carried)
- const sportOn=['season3','season4','active','yogamen'].includes(style)
+ fitTone=hasStyle?Math.max(0,carried):0
+ const sportOn=hasStyle&&['season3','season4','active','yogamen'].includes(style)
  show(`<section class="paperCover edition">
  <h1 lang="en">Color <em>Closet</em></h1>
- <button class="chosenPalette" onclick="selectPalette()" aria-haspopup="dialog">${carried<0?'내 색 찾기에서 나온 타입 선택하기':types[carried].name+swatchBar(types[carried])}<span>${carried<0?'⌄':'변경'}</span></button>
- <h2 id="styleGuide"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14a7 7 0 1 1 10 0M12 20V10a2 2 0 0 1 4 0v7c0-4 4-4 4-1v2c0-3 4-3 4 0v1c1-2 4-1 4 1v3l-3 7H13L5 20c-1-2 1-4 3-3l4 3Z"/></svg>입고 싶은 옷을 눌러 보세요</h2>
+ <h2 id="styleGuide"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14a7 7 0 1 1 10 0M12 20V10a2 2 0 0 1 4 0v7c0-4 4-4 4-1v2c0-3 4-3 4 0v1c1-2 4-1 4 1v3l-3 7H13L5 20c-1-2 1-4 3-3l4 3Z"/></svg>입고 싶은 스타일을 골라 보세요</h2>
  ${tabs(['여성복','남성복'],male,'gender')}
  ${fashionPlate()}
  ${sportOn?tabs(['데일리 스포츠','요가·필라테스'],+['season4','yogamen'].includes(style),'sport'):''}
- ${hasStyle?`<button class="go" onclick="if(carried<0)selectPalette();else start(carried,true)">${carried<0?'내 타입 선택하고 코디하기':types[carried].name+' · '+names[style]+' 꾸미기'} <span>→</span></button>`:''}
+ ${hasStyle&&carried>=0?`<button class="chosenPalette" onclick="selectPalette()" aria-haspopup="dialog">${types[carried].name}${swatchBar(types[carried])}<span>변경</span></button>`:''}
+ ${hasStyle?`<button class="go" onclick="if(carried<0)selectPalette();else start(carried,true)">${carried<0?'내 퍼스널컬러 적용하기':types[carried].name+' · '+names[style]+' 꾸미기'} <span>→</span></button>`:''}
  ${draft?'<button class="link" onclick="resumeFit()">↩ 이전 코디 이어서 꾸미기</button>':''}
  </section>`,home,'')
 }
@@ -1179,8 +1179,8 @@ async function save(btn){
  }catch(e){btn.textContent='다시 저장하기'}finally{btn.disabled=false}
 }
 </script>
-<script src="assets/closet/fitting.js?v=18"></script>
+<script src="assets/closet/fitting.js?v=19"></script>
 <script>
 filterPink(new URLSearchParams(location.search).get('pink')==='0')
-if(new URLSearchParams(location.search).get('look')==='result')openPaletteLook();else home()
+home()
 </script></html>

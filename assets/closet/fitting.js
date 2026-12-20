@@ -72,7 +72,7 @@ const groups=[
  ['안경','선글라스','라운드','스퀘어','캣아이','틴트','헤드폰'],
  ['모자','볼캡','베레모','리본 클로슈','페도라','비니','헤어밴드'],
  ['스카프','실크','넥타이','머플러','리본','트윌리','보타이'],
- ['가방','토트','버킷','클러치','새들','호보','미니백','빅백','라지 클러치','미니 클러치']
+ ['가방','토트','버킷','클러치','새들','호보','미니백','빅백','라지 클러치','미니 클러치','큰 배낭']
 ]
 const origins=[[129,90],[160,134],[160,77],[160,49],[160,146],[160,376]]
 const windows=['115 82 28 38','98 115 124 118','104 31 112 89','81 -8 158 95','85 110 150 190','88 367 144 132']
@@ -84,7 +84,7 @@ function piece(state,g){
  const old=state.cut[4],n=[[0],[0,1,5],[0,6,-1,-1,-1,-1,8],[0,7],[0,2,3,4,9],[0]][g].indexOf(old)
  return [g===0?(male?0:1):Math.max(n,0),g===0?12:state.hues[4],100]
 }
-function accessory(st,g,preview=false){
+function accessory(st,g,preview=false,behind=false){
  const [n,hue,percent]=piece(st,g)
  if(!n)return ''
  const c=hue>=12?metals[hue-12]:types[fitTone].colors[hue][1]
@@ -107,6 +107,29 @@ function accessory(st,g,preview=false){
  }
  if(g===4)v=[null,p('M136 129L159 145L183 128L182 149L165 164L194 230L166 222L151 161L137 151Z'),p('M149 148H171L164 169L173 244L160 257L147 244L156 169Z'),p('M130 127Q160 141 190 126L197 155L180 164L199 290L167 279L160 166Q118 157 130 127Z')+l('M132 145Q153 155 188 143',2,'#fff8'),pair(p('M160 155Q101 117 122 175L152 162L127 211L150 205Z'))+gem(160,155,8),l('M139 135Q162 162 182 132',10)+p('M143 144L104 171L124 175L118 199L152 145Z'),pair(p('M160 147L130 133V162Z'))+gem(160,147,6)][n]
  if(g===5){
+  if(n===10){
+   // Pack sits behind the torso. Shoulder straps are drawn over the jacket.
+   if(!preview&&!behind){
+    const w=15*s
+    const strap='M103 145C127 148 116 242 106 274L95 297'
+    const side=l(strap,w+2,'#231c2366')+l(strap,w)+l('M103 141C121 151 111 241 102 271',1.5,'#ffffff88')+
+     p('M99 254L116 258 113 270 96 266Z','#413836')+l('M100 260L112 263',3,'#e2c797')
+    return side+flip(side)
+   }
+   const shell='M113 476L110 416Q111 382 160 382Q209 382 210 416L207 476Q201 491 160 491Q119 491 113 476Z'
+   const pocket='M124 443Q125 435 135 435H185Q196 435 196 444V474Q160 484 124 474Z'
+   const side=p('M113 438L101 434 103 469 116 476Z')+l('M102 442L115 445',3,'#32262277')
+   v=l('M146 386Q160 361 174 386',6)+side+flip(side)+p(shell)+
+    p('M110 416L122 431 124 482 113 476Z M210 416L198 431 196 482 207 476Z','#24182429')+
+    l('M118 430V414Q123 390 160 391Q197 390 202 414V430',2,'#392921aa')+
+    l('M122 426V415Q126 395 160 395Q194 395 198 415V426',1,'#ffffff80')+
+    p(pocket)+p(pocket,'#ffffff19')+l('M125 446H195',2,'#30252ab0')+
+    l('M181 446V455M191 398L188 408',3,'#dfbc7a')+
+    p('M150 408H170V417H150Z','#43342e')+l('M154 412H166',1,'#efdaa4')
+   if(preview)return v
+   const scale=1.85*s
+   return `<g transform="translate(160 130) scale(${scale}) translate(-160 -382)">${v}</g>`
+  }
   if(n===7){
    // Oversized wing tote, with double handles and folded gussets.
    v=l('M129 411C132 363 188 363 191 411',7)+
@@ -509,7 +532,8 @@ function plate(state,view='0 0 320 710',only=-1){
  const full=view===fullFrame
  const sy=full?(664*ratio-88)/576:1
  const sx=full?1+(ratio-1)*.36:1
- const body=`<g transform="translate(160 680) scale(${sx} ${sy}) translate(-160 -680)">${legs+arms+neck+shoe+shirt+lower+outer+ornaments+accessory(state,5)+gesture}</g>`
+ const packBack=piece(state,5)[0]===10?accessory(state,5,false,true):''
+ const body=`<g transform="translate(160 680) scale(${sx} ${sy}) translate(-160 -680)">${packBack+legs+arms+neck+shoe+shirt+lower+outer+accessory(state,5)+ornaments+gesture}</g>`
  const atHead=layer=>`<g transform="translate(0 ${576*(1-sy)}) rotate(${[0,-6,7,3][pose]+(state.nod??0)} 160 110)">${layer}</g>`
  const content=only<0?atHead(back)+body+atHead(face+headwear):(only<3?paperTabs(only,cut[only]):'')+layers[only]
  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${view}" role="img" aria-label="코디 일러스트"><defs><radialGradient id="${id}cheek"><stop stop-color="${blush}"/><stop offset="1" stop-color="${blush}" stop-opacity="0"/></radialGradient>${defs}${lighting}${patterns(id,colors)}</defs>${content}</svg>`

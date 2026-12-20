@@ -55,7 +55,7 @@ function features(state,shape,hair,eye,lip,liner,shadow,blush,id){
  <path d="M136 76Q144 69 154 77Q144 83 136 76" fill="#fff9ef"/>
  <circle cx="145" cy="76" r="3.45" fill="${eye}"/><circle cx="145" cy="76" r="1.9" fill="#201820"/><circle cx="146" cy="75" r="1" fill="white"/>
  <path d="M136 76Q144 69 154 77" fill="none" stroke="#593735" stroke-width=".6"/>
- <path d="${strokes[k]}" fill="none" stroke="${ink}" stroke-linecap="round" stroke-width="${k===2?1:k?2.1:state.makeup?liner:male?1.25:1.7}"/>
+ ${k===1?'':`<path d="${strokes[k]}" fill="none" stroke="${ink}" stroke-linecap="round" stroke-width="${k===2?1:k?2.1:state.makeup?liner:male?1.25:1.7}"/>`}
  </g></g><ellipse cx="141" cy="86" rx="11" ry="6.5" fill="url(#${id}cheek)"/>`+
  (shape===6?'<path d="M137 84h1m4 2h1m2-3h1m2 4h1m3-3h1m1 4h1" stroke="#945534" stroke-width="1.6"/>':shape===10?'<path d="M144 94q-2 2 1 4" stroke="#864b4280" fill="none"/>':'')
  const lipY=nose===3?101:97
@@ -195,8 +195,10 @@ function piecePanel(){
 function beautyTools(){
  const tabsBar=tabs(['메이크업','아이라이너'],makeTab,'beautyTab')
  if(!makeTab)return tabsBar+stylingCards()
- return tabsBar+`<div class="paletteDots inks">${inks.map((v,i)=>`<button style="background:${v}" aria-label="${['블랙','브라운','그레이','버건디','네이비','딥 그린'][i]}" aria-pressed="${(fit.ink??0)===i}" onclick="fit.ink=${i};if(fit.liner===1)fit.liner=2;refreshFit()"></button>`).join('')}</div>
- <div class="sets cosmetics liner">${lines.map((name,i)=>`<button aria-pressed="${(fit.liner??0)===i}" onclick="fit.liner=${i};refreshFit()">${uniqueArt({...fit,liner:i},'123 57 74 37',6,'ink'+i)}${name}</button>`).join('')}</div>`
+ const off=fit.liner===1
+ const toggle=`<button class="linerOff" aria-pressed="${off}" onclick="fit.liner=1;refreshFit()">${off?'✓':'⊘'} 아이라이너 안 함</button>`
+ return tabsBar+toggle+`<div class="paletteDots inks" ${off?'style="display:none"':''} >${inks.map((v,i)=>`<button style="background:${v}" aria-label="${['블랙','브라운','그레이','버건디','네이비','딥 그린'][i]}" aria-pressed="${(fit.ink??0)===i}" onclick="fit.ink=${i};refreshFit()"></button>`).join('')}</div>
+ <div class="sets cosmetics liner">${lines.map((name,i)=>i===1?'':`<button aria-pressed="${(fit.liner??0)===i}" onclick="fit.liner=${i};refreshFit()">${uniqueArt({...fit,liner:i},'123 57 74 37',6,'ink'+i)}${name}</button>`).join('')}</div>`
 }
 function beautyTab(i){makeTab=i;bust=true;refreshFit()}
 function currentView(){

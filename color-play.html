@@ -354,6 +354,8 @@ body:has(.paperCover) header{padding-left:55px;padding-right:55px}
  .spaceList svg,#atelier .spaceList .sampleRoom{height:10svh;margin-bottom:4px}
  .spacePicker h2{font-size:17px;margin:4px 0 10px}
 }
+.wardrobe .linerOff{display:block;width:100%;margin:12px 0;padding:12px;border:1px solid #a4b6ad;border-radius:10px;background:white;color:#254438;font-size:15px;font-weight:700}
+.wardrobe .linerOff[aria-pressed=true]{background:#254438;color:white;outline:none}
 </style>
 <header><button id="homeBtn" onclick="goHome()" aria-label="홈"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 11L12 2L22 11M5 8V21H10V15H14V21H19V8"/></svg>홈</button><div><b>KFTA</b> 한국패션테라피협회</div><button id="nav">8타입 보기 ↗</button></header>
 <main id="app" tabindex="-1"></main>
@@ -1162,7 +1164,7 @@ async function save(btn){
  }catch(e){btn.textContent='다시 저장하기'}finally{btn.disabled=false}
 }
 </script>
-<script src="assets/closet/fitting.js?v=15"></script>
+<script src="assets/closet/fitting.js?v=16"></script>
 <script>
 filterPink(new URLSearchParams(location.search).get('pink')==='0')
 home()

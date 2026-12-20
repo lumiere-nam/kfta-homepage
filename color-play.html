@@ -492,6 +492,28 @@ main:has(.edition){max-width:960px;padding:0 0 22px}
 .bookConsult{display:block;background:#e6eee8;text-align:center;color:#214639;text-decoration:none;font-weight:bold;word-break:keep-all}
 .bookReport{max-width:460px}.bookReport div{padding:6px;border-top:1px solid #ddd}
 @media(max-width:620px){#savedLooks .bookTools,.bookGrid,.comparing .bookGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.bookGrid{gap:5px}.bookGrid svg,.comparing .bookGrid svg{height:clamp(170px,50vw,245px)}#savedLooks .bookEdit button{font-size:12px;padding:4px 2px}#savedLooks h2{font-size:18px}}
+
+#atelier .mirror .shelfActions{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;padding:5px;background:#f6f5f0}
+#atelier .shelfActions button{display:flex;align-items:center;justify-content:center;gap:5px;grid-column:span 2;min-height:38px;font-size:13px;background:#fff;color:#213e33}
+#atelier .shelfActions .ico{width:17px;height:17px;flex:none}
+#atelier .shelfActions span{margin:0}
+#atelier .shelfActions .addBook,#atelier .shelfActions .viewBook{grid-column:span 3;min-height:46px;font-size:15px}
+#atelier .shelfActions .addBook{background:#214639;color:white}
+#atelier .shelfActions .viewBook{background:#e1ede5}
+#atelier .shelfActions .addBook.done{background:#e1ede5;color:#214639}
+#atelier .shelfActions .done .ico path{fill:currentColor}
+#atelier .shelfActions .done+.viewBook{background:#214639;color:white}
+#atelier .finished .shelfActions{grid-template-columns:1fr 1fr auto}
+#atelier .finished .shelfActions button{grid-column:span 1}
+#atelier .finished .shelfActions .printDoll{padding:0 8px}
+#atelier #kept:not(:empty){position:static;width:100%;padding:6px;text-align:center}
+#atelier #kept.success{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0}
+@media(max-width:480px){
+ #atelier .shelfActions .addBook,#atelier .shelfActions .viewBook{font-size:13px;gap:4px}
+ #atelier .finished .printDoll .ico{display:none}
+ #atelier .finished .shelfActions .viewBook .ico{display:none}
+}
+@media(max-width:360px){#atelier .finished .shelfActions .addBook .ico{display:none}}
 </style>
 <header><button id="homeBtn" onclick="goHome()" aria-label="홈"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 11L12 2L22 11M5 8V21H10V15H14V21H19V8"/></svg>홈</button><div><b>KFTA</b> 한국패션테라피협회</div><button id="nav">8타입 보기 ↗</button></header>
 <main id="app" tabindex="-1"></main>
@@ -1348,7 +1370,7 @@ async function save(btn){
  }catch(e){btn.textContent='다시 저장하기'}finally{btn.disabled=false}
 }
 </script>
-<script src="assets/closet/fitting.js?v=24"></script>
+<script src="assets/closet/fitting.js?v=25"></script>
 <script>
 filterPink(new URLSearchParams(location.search).get('pink')==='0')
 const returnStyle=new URLSearchParams(location.search).get('outfit')

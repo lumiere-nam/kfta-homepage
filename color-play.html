@@ -356,6 +356,21 @@ body:has(.paperCover) header{padding-left:55px;padding-right:55px}
 }
 .wardrobe .linerOff{display:block;width:100%;margin:12px 0;padding:12px;border:1px solid #a4b6ad;border-radius:10px;background:white;color:#254438;font-size:15px;font-weight:700}
 .wardrobe .linerOff[aria-pressed=true]{background:#254438;color:white;outline:none}
+.studioLight{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.spacePicker .spaceList{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.spacePicker .spaceList svg,#atelier .spacePicker .sampleRoom{height:clamp(72px,15svh,154px)}
+.lightList{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:13px}
+.lightList button{padding:10px 0;font-size:12px;border-radius:8px;background:white}
+.lightList button[aria-pressed=true]{background:#254438;color:white}
+.spacePicker .walls{margin:12px 0;display:grid;gap:6px;grid-template-columns:repeat(6,1fr)}
+.walls button{height:33px;min-width:0;padding:0;border-radius:8px}
+.walls button[aria-pressed=true]{outline:2px solid #254438;outline-offset:1px}
+@media(max-width:740px){
+#atelier .finished .mirror .cabinet{height:34svh}
+.spacePicker .spaceList svg,#atelier .spacePicker .sampleRoom{height:8svh;min-height:49px}
+.lightList button{font-size:clamp(10px,2.9vw,13px)}
+#atelier .finished .mirror{position:sticky;top:0}
+}
 </style>
 <header><button id="homeBtn" onclick="goHome()" aria-label="홈"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 11L12 2L22 11M5 8V21H10V15H14V21H19V8"/></svg>홈</button><div><b>KFTA</b> 한국패션테라피협회</div><button id="nav">8타입 보기 ↗</button></header>
 <main id="app" tabindex="-1"></main>
@@ -1164,7 +1179,7 @@ async function save(btn){
  }catch(e){btn.textContent='다시 저장하기'}finally{btn.disabled=false}
 }
 </script>
-<script src="assets/closet/fitting.js?v=16"></script>
+<script src="assets/closet/fitting.js?v=17"></script>
 <script>
 filterPink(new URLSearchParams(location.search).get('pink')==='0')
 home()

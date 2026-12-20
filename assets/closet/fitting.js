@@ -247,6 +247,7 @@ async function fashionFilm(){
   if(!scene){bg.src='assets/closet/armoire.png';await bg.decode()}
   const model={...fit,cut:fit.cut.slice()}
   if(hideCoat)model.cut[1]=0
+  const light=lighting()?await loadSVG(lighting(),720,960):null
   const frames=[]
   for(let i=0;i<=16&&dialog.open;i++){
    const phase=i*Math.PI/8
@@ -260,6 +261,7 @@ async function fashionFilm(){
    const index=wave?1+Math.floor((t-750)/3350*32)%16:0
    const height=scene?915:710
    g.drawImage(frames[index],360-height*190/850,(scene?0:124)-(wave?Math.sin((t-750)*Math.PI/3350)*9:0),height*380/850,height)
+   if(light)g.drawImage(light,0,0,720,960)
    g.fillStyle='#fffaf3';g.fillRect(0,910,720,50)
    g.fillStyle='#254438';g.font='bold 24px Georgia';g.fillText('KFTA   /   Color Closet',28,943)
    types[fitTone].colors.slice(0,8).forEach(([,c],i)=>{g.fillStyle=c;g.fillRect(388+i*38,923,38,24)})
@@ -633,16 +635,56 @@ function spaceStep(open){
  refreshFit()
  document.getElementById('atelier').scrollIntoView({block:'start'})
 }
+function setBackdrop(mode,preview=false){
+ const color=types[fitTone].colors[fit.wall??1]?.[1]||'#dedbe8'
+ const id=preview?'miniSet'+mode:'mainSet'
+ const svg=body=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 550" preserveAspectRatio="none" aria-hidden="true">${body}</svg>`
+ if(mode===1)return svg(`<rect width="400" height="550" fill="${color}"/>`)
+ if(mode===4)return svg(`<defs>
+ <linearGradient id="${id}" x2="0" y2="1"><stop stop-color="#100f1c"/><stop offset=".75" stop-color="#464158"/><stop offset="1" stop-color="#161623"/></linearGradient>
+ <linearGradient id="${id}r" x2="0" y2="1"><stop stop-color="${color}"/><stop offset="1" stop-color="#f6f2fb"/></linearGradient></defs>
+ <rect width="400" height="550" fill="url(#${id})"/>
+ <path d="M0 380H400V550H0" fill="#161520"/>
+ <path d="M103 381V53H297V381" fill="#171626" stroke="${color}" stroke-width="3"/>
+ <path d="M62 381V28H338V381 M22 381V5H378V381" stroke="#fff" opacity=".52" fill="none"/>
+ <path d="M126 380H274L412 550H-12Z" fill="url(#${id}r)"/>
+ <path d="M126 380L-12 550M274 380L412 550" stroke="#fff" stroke-width="5"/>
+ ${[0,1,2,3,4].map(i=>`<circle cx="${104-i*22}" cy="${390+i*25}" r="${2+i*.65}" fill="white"/><circle cx="${296+i*22}" cy="${390+i*25}" r="${2+i*.65}" fill="white"/>`).join('')}
+ <ellipse cx="200" cy="499" rx="104" ry="11" opacity=".19"/>`)
+ if(mode===5)return svg(`<defs><linearGradient id="${id}" x2="0" y2="1"><stop stop-color="#dedad4"/><stop offset=".68" stop-color="#faf9f6"/><stop offset=".8" stop-color="#e4dfdb"/><stop offset="1" stop-color="#f9f7f1"/></linearGradient></defs>
+ <rect width="400" height="550" fill="url(#${id})"/>
+ <path d="M0 0H400V550H0Z" fill="${color}" opacity=".11"/>
+ ${[0,1].map(i=>`<g transform="${i?'translate(400 15) scale(-1 1)':'translate(0 0)'}">
+ <path d="M32 196V429L5 458M32 429L64 458M32 429V466" stroke="#38393b" stroke-width="3" fill="none"/>
+ <g transform="rotate(16 41 173)"><path d="M-15 120L45 89 79 119V221L43 247 -15 207Z" fill="#323137"/><path d="M45 96L74 123V216L46 240 26 214V131Z" fill="#fffdf4"/></g></g>`).join('')}
+ <ellipse cx="200" cy="501" rx="99" ry="10" fill="#443e49" opacity=".14"/>`)
+ return backdrop(mode)
+}
+function lighting(){
+ const k=fit.light??0
+ if(!choosingSpace||!k)return ''
+ const tone=['','#fff0bd','#c7e5ff','#fff8dc'][k]
+ return `<svg class="studioLight" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 550" preserveAspectRatio="none" aria-hidden="true">
+ <defs><radialGradient id="lightGlow" cx="${k===3?'50%':k===1?'12%':'88%'}" cy="${k===3?'48%':'8%'}" r="${k===3?'54%':'96%'}">
+ <stop stop-color="${tone}" stop-opacity="${k===3?.06:.44}"/><stop offset=".63" stop-color="${tone}" stop-opacity=".09"/><stop offset="1" stop-color="#101429" stop-opacity="${k===3?.68:.13}"/></radialGradient></defs>
+ <rect width="400" height="550" fill="url(#lightGlow)"/>
+ ${k===3?'<path d="M162 0H238L358 500H42Z" fill="#fffada" opacity=".1"/><ellipse cx="200" cy="497" rx="158" ry="22" fill="#fff" opacity=".24"/>':''}</svg>`
+}
 function sceneButtons(){
- const names=['패션 무대','컬러 배경','옷장','배경 없음']
- const cards=[3,0,1,2].map(i=>{
-  const pic=i===2?'<span class="cabinet sampleRoom"></span>':backdrop(i)
-  return `<button aria-pressed="${(fit.scene??3)===i}" onclick="fit.scene=${i};refreshFit()">${pic}${names[i]}</button>`
+ const names=['클래식 가든','컬러 배경','옷장','배경 없음','런웨이','스튜디오']
+ const active=fit.scene??3
+ const cards=[3,1,4,5,0,2].map(i=>{
+  const pic=i===2?'<span class="cabinet sampleRoom"></span>':setBackdrop(i,true)
+  return `<button aria-pressed="${active===i}" onclick="fit.scene=${i};refreshFit()">${pic}${names[i]}</button>`
  }).join('')
- return `<section class="spacePicker"><h2>코디에 어울리는 공간을 골라 보세요</h2>
- <div class="spaceList">${cards}</div>
+ const colors=active===1?`<div class="paletteDots walls">${types[fitTone].colors.map(([name,c],i)=>`<button aria-label="배경 ${name}" title="${name}" style="background:${c}" aria-pressed="${(fit.wall??1)===i}" onclick="fit.wall=${i};refreshFit()"></button>`).join('')}</div>`:''
+ const lights=['조명 끄기','웜 라이트','쿨 라이트','스포트라이트'].map((name,i)=>`<button aria-pressed="${(fit.light??0)===i}" onclick="fit.light=${i};refreshFit()">${name}</button>`).join('')
+ return `<section class="spacePicker"><h2>공간 선택</h2>
+ <div class="spaceList">${cards}</div>${colors}
+ <div class="lightList" role="group" aria-label="조명">${lights}</div>
  <button class="filmBtn" onclick="fashionFilm()">▶ 내 코디 영상 보기</button></section>`
 }
+
 const symbols={
  pose:'M15 4a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0M3 14l5-5 7 1 5-7M12 10l-2 6-6 5M10 16l6 1 2 5',
  makeup:'M6 22h11V12H6zM8 12V6l6-4q1 0 1 2v8M8 8h7M6 15h11',
@@ -729,7 +771,7 @@ function refreshFit(){
  const t=types[fitTone],view=currentView()
  target.innerHTML=`${paletteHeader(t.name)}
  <div class="studio ${choosingSpace?'finished':''}"><div class="mirror">
- <div class="cabinet ${sceneId===2?'':sceneId===3?'theatre clean':'theatre'}">${sceneId===2?'':backdrop(sceneId)}<div class="figure">${plate(visible,view)}</div>
+ <div class="cabinet ${sceneId===2?'':sceneId===3?'theatre clean':'theatre'}">${sceneId===2?'':setBackdrop(sceneId)}<div class="figure">${plate(visible,view)}</div>${lighting()}
  ${sceneId===2?'<div class="doors" onclick="wardrobeDoor()"><i></i><i></i></div>':''}</div>
  ${sceneId===2?tool('closet','옷장 닫기','wardrobeDoor()','doorSwitch'):''}${choosingSpace?'':tool(bust?'shrink':'zoom',bust?'전신 보기':'상반신 보기','bust=!bust;refreshFit()','zoom')}
  <div class="shelfActions">${tool('heart','보관','keepLook()')}${tool('closet','내 옷장 '+outfits.length,'shelf()')}${choosingSpace?'':tool('undo','처음 옷','resetFit()')}${tool('print','인쇄','printDoll()','printDoll')}${tool('save','저장','exportFit(this)','downloadFit')}</div>
@@ -760,6 +802,12 @@ async function exportFit(btn){
  g.fillStyle='#252727';g.font='bold 33px sans-serif';g.fillText('KFTA    /    '+name,65,78)
  const height=scene?1210:920, width=height*svg.viewBox.baseVal.width/svg.viewBox.baseVal.height
  g.drawImage(img,(1080-width)/2,scene?100:245,width,height)
+ if(lighting()){
+  const light=new Image()
+  light.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(lighting().replace('<svg ','<svg width="1080" height="1240" '))
+  await light.decode()
+  g.drawImage(light,0,90,1080,1240)
+ }
  types[fitTone].colors.forEach(([,v],i)=>{
   g.fillStyle=v;g.fillRect(60+78*i+(i>=8?24:0),1340,78,58)
  })
@@ -839,7 +887,7 @@ const looksKey='kfta-paper-closet-v1'
 let outfits=[],shut=false
 function validLook(o){
  const f=o?.fit,valid=(i,n)=>Number.isInteger(i)&&i>=0&&i<n
- return f&&valid(f.liner??0,lines.length)&&valid(f.ink??0,inks.length)
+ return f&&valid(f.scene??3,6)&&valid(f.light??0,4)&&valid(f.wall??1,17)&&valid(f.liner??0,lines.length)&&valid(f.ink??0,inks.length)
  &&(!f.extras||Object.entries(f.extras).every(([key,v])=>valid(+key,groups.length)&&Array.isArray(v)&&valid(v[0],groups[key].length)&&valid(v[1],17)&&Number.isInteger(v[2])&&v[2]>=65&&v[2]<=155))
  &&(!f.legacy||Array.isArray(f.legacy)&&f.legacy.length===5&&f.legacy.every(v=>v===null||valid(v,12)))&&valid(o.type,8)&&valid(o.sex,2)&&valid(f.shape,faces.length)&&valid(f.cm,206)&&f.cm>=140&&valid(f.print??0,4)&&valid(f.pose??0,poses.length)&&valid(f.makeup??0,makeupLooks.length)&&(!('baseLip' in f)||/^#[a-f0-9]{6}$/i.test(f.baseLip))
  &&[f.skin,f.hair,f.eye,f.lipColor].every(v=>typeof v==='string'&&/^#[a-f0-9]{6}$/i.test(v))
@@ -855,7 +903,7 @@ function storeLooks(){
 }
 function keepLook(){
  const copy=structuredClone(fit)
- if(!choosingSpace)copy.scene=3
+ if(!choosingSpace){copy.scene=3;copy.light=0}
  if(hideCoat)copy.cut[1]=0
  const saved={fit:copy,type:fitTone,sex:male,board:1}
  const note=document.getElementById('kept')
@@ -886,7 +934,7 @@ function restoreLook(i){
  const o=outfits[i]
  document.getElementById('savedLooks').close()
  if(male!==o.sex){male=o.sex;style=catalogs[male][0];start(tone);fitting()}
- fit=structuredClone(o.fit);choosingSpace=fit.scene!=null&&fit.scene!==3;fitTone=o.type;hideCoat=false;category=0;bust=false;refreshFit()
+ fit=structuredClone(o.fit);choosingSpace=!!fit.light||(fit.scene!=null&&fit.scene!==3);fitTone=o.type;hideCoat=false;category=0;bust=false;refreshFit()
 }
 function wardrobeDoor(){
  shut=!shut

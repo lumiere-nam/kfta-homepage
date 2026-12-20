@@ -371,7 +371,60 @@ body:has(.paperCover) header{padding-left:55px;padding-right:55px}
 .lightList button{font-size:clamp(10px,2.9vw,13px)}
 #atelier .finished .mirror{position:sticky;top:0}
 }
-.edition .chosenPalette{margin:12px auto 0}</style>
+.edition .chosenPalette{margin:12px auto 0}
+/* Style selection — shared masthead and lookbook grid */
+body:has(.edition) header,main:has(.edition){width:min(91%,960px)}
+body:has(.edition) header{justify-content:space-between;align-items:center;padding:0;min-height:62px;border-bottom:1px solid #d5d8d1;font-size:12px;font-weight:600}
+body:has(.edition) header b{font:600 23px/1 Georgia,serif;letter-spacing:-1.5px}
+body:has(.edition) #homeBtn{position:static;order:2;font-size:13px;font-weight:500;min-height:44px;padding:0 3px 0 12px;gap:6px}
+body:has(.edition) #homeBtn svg{width:18px;height:18px}
+main:has(.edition){max-width:960px;padding:0 0 22px}
+.edition .lookHead{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:clamp(20px,4svh,48px) 0 clamp(20px,3.5svh,35px);text-align:left}
+.paperCover.edition .lookHead h1{font:normal clamp(48px,6vw,76px)/1.05 Georgia,'Times New Roman',serif;letter-spacing:-.065em;margin:0 0 8px;color:#193d32}
+.lookHead h1 em{font-style:italic}
+.lookHead #styleGuide{margin:0;color:#505950;font-size:17px;line-height:1.5;font-weight:500;letter-spacing:-.035em}
+.edition .lookHead .pills{margin:0;padding:4px;background:#e8e9e4;display:flex;flex-shrink:0;gap:0}
+.lookHead .pills button{min-width:88px;padding:10px 16px;font-size:15px;line-height:1.4}
+.paperCover.edition .sheet{gap:clamp(12px,1.6vw,22px);grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:1fr;width:100%;height:clamp(325px,58svh,545px)}
+.paperCover.edition .sheet.mens{grid-template-columns:repeat(3,minmax(0,1fr));max-width:730px}
+.edition .sheet button{gap:10px}
+.edition .sheet i{transition:transform .2s ease}
+.edition .sheet i:before{background:linear-gradient(160deg,#efe6d9,#e2d7c9);inset:0 0 4%}
+.edition .sheet button:nth-child(2) i:before{background:linear-gradient(160deg,#e9e9ea,#d9dce0)}
+.edition .sheet:not(.mens) button:nth-child(3) i:before{background:linear-gradient(160deg,#f4e5e0,#e7d5d2)}
+.edition .sheet button:last-child i:before{background:linear-gradient(160deg,#e6eee7,#d3e1d9)}
+.edition .sheet button i svg{height:96%;margin:0 auto;position:relative;top:4%}
+.edition .sheet button[aria-pressed=false] span{box-shadow:none;background:transparent}
+.edition .sheet button span{font-size:16px;line-height:1.4;padding:8px 16px}
+.edition .sheet button[aria-pressed=false] span:after{margin-left:8px;color:#526f64}
+.edition .sheet button[aria-pressed=true] i:before{box-shadow:0 0 0 2px #254438}
+.edition .chosenPalette,.edition .go{width:min(100%,420px);margin:14px auto 0}
+@media(max-width:700px),(max-aspect-ratio:4/5){
+ body:has(.edition) header{min-height:48px;font-size:11px}
+ body:has(.edition) header b{font-size:20px}
+ .edition .lookHead{flex-direction:column;gap:12px;margin:16px 0;text-align:center}
+ .paperCover.edition .lookHead h1{font-size:clamp(38px,10.8vw,58px);margin-bottom:4px}
+ .lookHead #styleGuide{font-size:15px;justify-content:center}
+ .lookHead .pills button{font-size:14px;padding:8px 12px;min-width:82px}
+ .paperCover.edition .sheet{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));height:clamp(380px,58svh,725px);width:min(100%,50svh);gap:10px 15px}
+ .paperCover.edition .sheet.mens{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:1fr;width:100%;height:clamp(220px,36svh,460px);gap:8px}
+ .edition .sheet button{gap:3px}
+ .edition .sheet button span{font-size:14px;padding:6px 10px}
+ .edition .sheet.mens button span{font-size:13px;padding:6px 4px}
+ .edition .sheet.mens button i:before{inset:0 0 4%}
+ .edition .sheet button[aria-pressed=false] span:after{margin-left:3px}
+}
+@media(prefers-reduced-motion:reduce){.edition .sheet i{transition:none}}
+.lookActions{display:flex;width:100%;align-items:center;justify-content:center;gap:14px}
+.lookActions:has(.go){margin:18px 0 0}
+.edition .lookActions :is(.chosenPalette,.go){margin:0;min-height:52px;padding-block:10px;max-width:420px}
+@media(max-width:700px),(max-aspect-ratio:4/5){
+ .lookActions{flex-direction:column;gap:9px}
+ .lookActions:has(.go){margin-top:12px}
+ .edition .lookActions :is(.chosenPalette,.go){min-height:44px}
+ .edition .lookActions .go{font-size:15px}
+}
+</style>
 <header><button id="homeBtn" onclick="goHome()" aria-label="홈"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 11L12 2L22 11M5 8V21H10V15H14V21H19V8"/></svg>홈</button><div><b>KFTA</b> 한국패션테라피협회</div><button id="nav">8타입 보기 ↗</button></header>
 <main id="app" tabindex="-1"></main>
 <footer><span>COLOR CLOSET　/　KFTA</span><span>사진·이름 없이 참여</span></footer>
@@ -956,13 +1009,17 @@ function home(){
  fitTone=hasStyle?Math.max(0,carried):0
  const sportOn=hasStyle&&['season3','season4','active','yogamen'].includes(style)
  show(`<section class="paperCover edition">
- <h1 lang="en">Color <em>Closet</em></h1>
- <h2 id="styleGuide"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14a7 7 0 1 1 10 0M12 20V10a2 2 0 0 1 4 0v7c0-4 4-4 4-1v2c0-3 4-3 4 0v1c1-2 4-1 4 1v3l-3 7H13L5 20c-1-2 1-4 3-3l4 3Z"/></svg>입고 싶은 스타일을 골라 보세요</h2>
+ <div class="lookHead">
+ <div><h1 lang="en">Color <em>Closet</em></h1>
+ <h2 id="styleGuide">입고 싶은 스타일을 골라 보세요</h2></div>
  ${tabs(['여성복','남성복'],male,'gender')}
+ </div>
  ${fashionPlate()}
  ${sportOn?tabs(['데일리 스포츠','요가·필라테스'],+['season4','yogamen'].includes(style),'sport'):''}
+ <div class="lookActions">
  ${hasStyle&&carried>=0?`<button class="chosenPalette" onclick="selectPalette()" aria-haspopup="dialog">${types[carried].name}${swatchBar(types[carried])}<span>변경</span></button>`:''}
  ${hasStyle?`<button class="go" onclick="if(carried<0)selectPalette();else start(carried,true)">${carried<0?'내 퍼스널컬러 적용하기':types[carried].name+' · '+names[style]+' 꾸미기'} <span>→</span></button>`:''}
+ </div>
  ${draft?'<button class="link" onclick="resumeFit()">↩ 이전 코디 이어서 꾸미기</button>':''}
  </section>`,home,'')
 }

@@ -1030,13 +1030,15 @@ function knownColor(){
  document.getElementById('knowType').setAttribute('aria-expanded','true')
  panel.scrollIntoView({block:'nearest'})
 }
+const checkedColor=carried>=0&&new URLSearchParams(location.search).get('from')==='check'
 function paletteStep(open=false){
+ open=open||checkedColor
  const key=male+'-'+style
  const link='personal-color.html?outfit='+key
  const cards=types.map((t,i)=>`<button aria-pressed="${carried===i}" onclick="previewPalette(${i})">${t.name}${fullPalette(i)}</button>`).join('')
  return `<section class="colorQuestion" aria-labelledby="colorPrompt">
- <h2 id="colorPrompt">내 퍼스널컬러는?</h2>
- <div class="colorPaths">
+ <h2 id="colorPrompt">${checkedColor?"코디에 사용할 내 색":"내 퍼스널컬러는?"}</h2>
+ <div class="colorPaths" ${checkedColor?'style="display:none"':''}>
  <button id="knowType" aria-expanded="${open}" aria-controls="knownColor" onclick="knownColor()">알고 있어요<span>내 색으로 코디하기 →</span></button>
  <a href="${link}">잘 모르겠어요<span>내 색 찾기 →</span></a>
  </div>
@@ -1046,7 +1048,7 @@ function paletteStep(open=false){
  <button class="chosenPalette" onclick="togglePalettes()" aria-controls="allPalettes" aria-expanded="false">${types[carried].name}${fullPalette(carried)}<span>변경</span></button>
  <button class="go" onclick="applyPalette(carried);start(carried,true)">다음 <span>→</span></button>
  </div>`:''}</div>
- <details class="phoneQR"><summary>휴대폰으로 진단하기 · QR</summary>
+ <details class="phoneQR" ${checkedColor?'hidden':''}><summary>휴대폰으로 진단하기 · QR</summary>
  <img width="190" height="190" alt="내 색 찾기 QR" src="${diagnosisCodes[key]}"></details></section>`
 }
 function fashionPlate(showChosen=false){

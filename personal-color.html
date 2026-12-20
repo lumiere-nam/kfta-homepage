@@ -107,7 +107,22 @@ footer{font-size:11px;flex-wrap:wrap}progress{margin-bottom:20px}
 .enlarge{justify-content:center;margin-bottom:7px;font-size:15px}
 .pad button[aria-pressed=true]{outline:2px solid #204435}
 .pad .test button{background:var(--tone);color:var(--ink)}
-.words .answer{justify-content:center}.easy h2{max-width:16em;margin-inline:auto;text-wrap:balance}.grid .strip{display:flex;height:12px;margin-top:9px}.grid .strip i{flex:1}</style>
+.words .answer{justify-content:center}.easy h2{max-width:16em;margin-inline:auto;text-wrap:balance}.grid .strip{display:flex;height:12px;margin-top:9px}.grid .strip i{flex:1}
+.season{background:#f7f6f1;border-radius:18px;padding:22px 12px;color:#203e33}
+.season .wheel{display:grid;place-items:center;width:156px;aspect-ratio:1;border-radius:50%;margin:14px auto;background:linear-gradient(90deg,var(--a) 50%,var(--b) 50%)}
+.season .wheel h2{display:grid;place-content:center;background:#fffefa;width:116px;height:116px;border-radius:50%;font-size:21px;margin:0;letter-spacing:-.05em}
+.season .wheel em{font:italic 14px Georgia;letter-spacing:0;display:block;margin-top:3px}
+.season strong{font-size:20px}.season p{margin:6px auto 0;max-width:400px}
+.panel .season+.grid{margin-top:12px}
+.grid .shade{display:block;font-size:14px;font-weight:400;color:#52645c}
+.programs{margin:20px auto;padding:18px 20px 8px;text-align:left;background:#f3f6f3;border-radius:14px}
+.programs b{font-size:14px;color:#486456;display:block;padding-bottom:10px}
+.programs a{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #d6dfd9;padding:14px 0;color:#1f3b30;text-decoration:none;font-weight:700}
+.programs a:after{content:'↗'}.programs a:hover{text-decoration:underline}
+.test .share{background:#e4eee7;color:#1b4234}
+#shareNote:not(:empty){display:block;font-size:14px;margin:10px}
+@media print{.programs,#shareNote{display:none}}
+</style>
 <header><div><strong>KFTA</strong> 한국패션테라피협회</div><button class="link" id="nav"></button></header>
 <main id="app" tabindex="-1" style="outline:none"></main>
 <footer><span>© 한국패션테라피협회</span><span>퍼스널컬러 스타일링 자가진단</span></footer>
@@ -170,8 +185,8 @@ function collection(){
 function home(){
  screen=home
  render(`<section class="hero"><div class="copy"><div class="eyebrow">KFTA &nbsp; / &nbsp; COLOR CLOSET</div>
- <h1>퍼스널컬러 찾기</h1>
- <p>내 모습과 평소 경험을 체크하고<br>거울로 두 가지 색을 비교해 보세요.</p>
+ <h1>퍼스널컬러 자가진단</h1>
+ <p>평소 모습과 거울 속 얼굴빛을 살펴보세요.<br>나와 가까운 색을 찾아 옷과 소품에 매치해 봐요.</p>
  <button class="primary" onclick="start(true)">내 색 찾기 시작 <span>10문항 &nbsp; →</span></button>
  <button class="link alternate" onclick="start(false)">거울로만 비교하기 · 2문항 ↗</button></div>${collection()}</section>`,'8타입 보기 ↗',gallery)
 }
@@ -269,15 +284,39 @@ function candidates(votes){
  })
 }
 function edit(){step=questions.length-1;quiz()}
+
+const siteRoot='https://xn--3e0bu4ql8h0sq7fckteigx7cw5a.kr/'
+const seasons=[
+ ['Warm Spring','따뜻하고 생기 있는 봄빛','크림색 위에 피치를 더하면 부드럽고, 코랄을 더하면 한층 경쾌해요.'],
+ ['Cool Summer','맑고 부드러운 여름빛','회색 하의에 연한 소라색을 입으면 맑고, 블루 그레이를 입으면 차분해요.'],
+ ['Warm Autumn','포근하고 깊이 있는 가을빛','베이지 셔츠에 올리브를 더하면 편안하고, 짙은 청록을 더하면 깊이감이 생겨요.'],
+ ['Cool Winter','선명하고 또렷한 겨울빛','흰 셔츠에 체리색을 더하면 강렬하고, 와인색을 더하면 차분하고 깊어 보여요.']
+]
+const shades=['부드러운 피치','경쾌한 코랄','맑은 소라색','차분한 블루 그레이','편안한 올리브','깊은 청록','선명한 체리','짙은 와인']
+function seasonCard(i){
+ const k=Math.floor(i/2),[en,title,tip]=seasons[k],a=types[k*2],b=types[k*2+1],j=[1,3,4,1][k]
+ return `<div class="season"><div class="eyebrow">KFTA · 퍼스널컬러 자가진단</div>
+ <div class="wheel" style="--a:${a.colors[j][1]};--b:${b.colors[j][1]}"><h2>${a.name.split(' ')[0]} ${a.tone}<em>${en}</em></h2></div>
+ <strong>${title}</strong><p>${tip}</p></div>`
+}
+async function sharePalette(i){
+ const t=types[i],url=siteRoot+'personal-color.html?palette='+t.en.toLowerCase().replace(' ','-')
+ const note=$('shareNote')
+ if(navigator.share){
+  try{await navigator.share({title:'KFTA · '+t.name,text:t.name+' 팔레트와 코디 팁을 함께 보세요. 한국패션테라피협회',url});return}
+  catch(e){if(e.name==='AbortError')return}
+ }
+ try{await navigator.clipboard.writeText(url);note.textContent='링크를 복사했어요. 카카오톡 대화창에 붙여 넣으세요.'}
+ catch{window.prompt('아래 링크를 복사해 공유하세요.',url)}
+}
 function finish(){
  screen=finish
  const ids=candidates(answers)
 
  const few=ids.length>2
- render(`<section class="panel"><h2>${few?'조금 더 비교해 볼까요?':types[ids[0]].name.split(' ')[0]+' 팔레트 두 가지'}</h2>
- <p>${few?'건너뛴 질문을 다시 보거나 색을 직접 둘러보세요.':'내 답을 바탕으로 고른 두 타입이에요. 눌러서 코디를 살펴보세요.'}</p>
- <div class="test"><button onclick="step=firstStep;quiz()">답 살펴보기</button><button onclick="home()">처음으로</button></div>
- <div class="grid">${ids.map(i=>`<button onclick="result(${i},false,true)">${outfit(i)}${types[i].name}<div class="strip">${types[i].colors.map(c=>`<i style="background:${c[1]}"></i>`).join('')}</div></button>`).join('')}</div></section>`,'← 응답 수정',edit)
+ render(`<section class="panel">
+ ${few?'<h2>조금 더 비교해 볼까요?</h2><p>건너뛴 질문을 다시 보거나 색을 직접 둘러보세요.</p>':seasonCard(ids[0])+'<p>코디에 쓸 팔레트를 하나 골라 보세요.</p>'}
+ <div class="grid">${ids.map(i=>`<button onclick="result(${i},false,true)">${outfit(i)}${types[i].name}<span class="shade">${shades[i]}</span><div class="strip">${types[i].colors.map(c=>`<i style="background:${c[1]}"></i>`).join('')}</div></button>`).join('')}</div><div class="test"><button onclick="step=firstStep;quiz()">답 살펴보기</button><button onclick="home()">처음으로</button></div></section>`,'← 응답 수정',edit)
 }
 function showColor(i){
  $('checkPoint').textContent=questions[step].title
@@ -305,14 +344,24 @@ const returnToLook=/^(0-(season[0234]|edit0)|1-(suit|season0|active|yogamen))$/.
 function result(i,personal,fromList=false){
  if(personal||fromList)rememberPalette(i)
  const t=types[i]
- render(`<section class="panel">${colorCover(i,`<a class="primary continue" onclick="rememberPalette(${i})" href="color-play.html?v=21&${returnToLook?'outfit='+outfitParam+'&':''}palette=${t.en.toLowerCase().replace(' ','-')}">${returnToLook?'선택한 옷으로 코디하기':'내 색으로 스타일 고르기'} <span>→</span></a>`)}<div class="eyebrow">${personal?'MY PERSONAL COLOR':'COLOR LIBRARY'} · 0${i+1}</div>
+ const dress=`<a class="primary continue" onclick="rememberPalette(${i})" href="color-play.html?v=22&from=check&${returnToLook?'outfit='+outfitParam+'&':''}palette=${t.en.toLowerCase().replace(' ','-')}">${returnToLook?'선택한 옷으로 코디하기':'이 색으로 코디하기'} <span>→</span></a>`
+ render(`<section class="panel">${colorCover(i,dress)}<div class="eyebrow">${personal?'MY PERSONAL COLOR':'COLOR LIBRARY'} · 0${i+1}</div>
  <div class="result"><h2>${t.name}</h2>
  <em>${t.tone} · ${t.en}</em><p class="mood">${t.mood}</p><div class="duo">${outfit(i)}
  <div class="swatches">${t.colors.map(([n,c])=>`<div><i style="background:${c}"></i>${n}</div>`).join('')}</div>
  </div><b class="caption">${captions[i]}</b></div>
 
- <div class="test"><button onclick="saveCard(${i})">결과 카드 저장 ↓</button><button onclick="gallery()">8타입 보기</button></div>
+ <div class="test"><button onclick="saveCard(${i})">결과 카드 저장 ↓</button><button class="share" onclick="sharePalette(${i})">결과 공유하기 ↗</button></div>
+ <span id="shareNote" role="status"></span>
  ${styling(i)}
+ ${dress}
+ <nav class="programs" aria-label="한국패션테라피협회 프로그램">
+ <b>한국패션테라피협회와 함께하기</b>
+ <a target="_blank" rel="noopener" href="${siteRoot}academy_oneday_color.html">원데이 클래스 · 나의 컬러 팔레트 맵</a>
+ <a target="_blank" rel="noopener" href="${siteRoot}consulting_mindcolor.html">1:1 마인드 컬러 컨설팅</a>
+ <a target="_blank" rel="noopener" href="${siteRoot}contact.html">기업·학교·기관 출강 문의</a>
+ </nav>
+ <div class="test"><button onclick="gallery()">8타입 보기</button><button onclick="start(true)">${fromList?'다시 진단하기':'내 색 찾기 시작'}</button></div>
  <button class="primary" onclick="home()">${personal?'다시 하기':'처음으로'} <span>→</span></button><small>${fromList?'자가 체크로 살펴보는 참고용 팔레트예요.':'조명과 화면에 따라 달라지는 참고 결과예요.'}</small></section>`,personal?'← 응답 수정':'← 목록으로',personal?edit:fromList?finish:gallery)
 }
 async function saveCard(i){
@@ -340,6 +389,9 @@ async function saveCard(i){
  label('헤어  '+t.hair+'    /    소재  '+t.texture,1440,33,65,'')
  const a=document.createElement('a');a.href=c.toDataURL();a.download='KFTA-'+t.name+'.png';a.click()
 }
-home()
+const sharedPalette=new URLSearchParams(location.search).get('palette')
+const sharedIndex=types.findIndex(t=>t.en.toLowerCase().replace(' ','-')===sharedPalette)
+if(sharedIndex>=0)result(sharedIndex,false)
+else home()
 </script>
 </html>

@@ -424,6 +424,20 @@ main:has(.edition){max-width:960px;padding:0 0 22px}
  .edition .lookActions :is(.chosenPalette,.go){min-height:44px}
  .edition .lookActions .go{font-size:15px}
 }
+#allPalettes{width:100%;margin:18px 0 4px;text-align:left}
+.paletteChoices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
+.edition .paletteChoices button{background:white;border:1px solid #dadcd5;border-radius:10px;padding:10px;color:#1c382e;font-size:14px;text-align:left}
+.edition .paletteChoices button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #254438}
+.paletteChoices button[aria-pressed=true]:before{content:'✓ '}
+.allTones{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));height:36px;overflow:hidden;border-radius:5px;margin-top:6px}
+.chosenPalette .allTones{flex:1;margin:0;height:32px}
+.edition .lookActions .chosenPalette{padding-block:8px}
+@media(min-width:701px) and (min-aspect-ratio:4/5){
+.edition .lookActions .chosenPalette{max-width:580px}
+.edition .lookActions .go{max-width:190px}
+.chosenPalette .allTones{grid-template-columns:repeat(12,1fr)}
+}
+@media(max-width:700px){.paletteChoices{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.edition .paletteChoices button{padding:8px}}
 </style>
 <header><button id="homeBtn" onclick="goHome()" aria-label="홈"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 11L12 2L22 11M5 8V21H10V15H14V21H19V8"/></svg>홈</button><div><b>KFTA</b> 한국패션테라피협회</div><button id="nav">8타입 보기 ↗</button></header>
 <main id="app" tabindex="-1"></main>
@@ -980,9 +994,35 @@ function choose(k){
  style=k;hasStyle=true;home()
  const choice=app.querySelector('.sheet [aria-pressed=true]')
  choice.focus({preventScroll:true})
- app.querySelector('.edition .go').scrollIntoView({block:'nearest'})
+ app.querySelector('.edition .go, #allPalettes:not([hidden])').scrollIntoView({block:'nearest'})
 }
 function sport(i){choose((male?['active','yogamen']:['season3','season4'])[i])}
+function fullPalette(i){
+ return `<span class="allTones">${types[i].colors.map(([name,c])=>`<i title="${name}" style="background:${c}"></i>`).join('')}</span>`
+}
+function previewPalette(i){
+ carried=i
+ home()
+ const next=app.querySelector('.lookActions .go')
+ next.focus({preventScroll:true})
+ next.scrollIntoView({block:'nearest'})
+}
+function togglePalettes(){
+ const list=app.querySelector('#allPalettes')
+ list.hidden=!list.hidden
+ app.querySelector('.chosenPalette').setAttribute('aria-expanded',String(!list.hidden))
+ if(!list.hidden)list.scrollIntoView({block:'nearest'})
+}
+function paletteStep(){
+ const cards=types.map((t,i)=>`<button aria-pressed="${carried===i}" onclick="previewPalette(${i})">${t.name}${fullPalette(i)}</button>`).join('')
+ return `<div id="allPalettes" ${carried>=0?'hidden':''}>
+ <b>내 퍼스널컬러를 골라 보세요</b>
+ <div class="paletteChoices">${cards}</div></div>
+ ${carried>=0?`<div class="lookActions">
+ <button class="chosenPalette" onclick="togglePalettes()" aria-controls="allPalettes" aria-expanded="false">${types[carried].name}${fullPalette(carried)}<span>변경</span></button>
+ <button class="go" onclick="applyPalette(carried);start(carried,true)">다음 <span>→</span></button>
+ </div>`:''}`
+}
 function fashionPlate(){
  // Recolor only the selected look, after an explicit style choice.
  const looks={
@@ -1016,10 +1056,7 @@ function home(){
  </div>
  ${fashionPlate()}
  ${sportOn?tabs(['데일리 스포츠','요가·필라테스'],+['season4','yogamen'].includes(style),'sport'):''}
- <div class="lookActions">
- ${hasStyle&&carried>=0?`<button class="chosenPalette" onclick="selectPalette()" aria-haspopup="dialog">${types[carried].name}${swatchBar(types[carried])}<span>변경</span></button>`:''}
- ${hasStyle?`<button class="go" onclick="if(carried<0)selectPalette();else start(carried,true)">${carried<0?'내 퍼스널컬러 적용하기':types[carried].name+' · '+names[style]+' 꾸미기'} <span>→</span></button>`:''}
- </div>
+ ${hasStyle?paletteStep():''}
  ${draft?'<button class="link" onclick="resumeFit()">↩ 이전 코디 이어서 꾸미기</button>':''}
  </section>`,home,'')
 }

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>협회 기본정보 및 증빙 | KFTA</title>
+    <!-- Tailwind CSS (Play CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              kftaGreen: '#3B4B38',
+              kftaRed: '#8B1A1A',
+              kftaBeige: '#E8E3D9',
+              kftaLight: '#F9F8F6',
+              kftaBorder: '#D1C9BB'
+            },
+            fontFamily: {
+              serif: ['Pretendard', '-apple-system', 'sans-serif'],
+              sans: ['Pretendard', '-apple-system', 'sans-serif'],
+            }
+          }
+        }
+      }
+    </script>
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+    <style>
+        /* 사이트 전체 단일 프리미엄 폰트(Pretendard)로 100% 일원화 */
+        body, h1, h2, h3, h4, h5, h6, p, li, a, span, div, button, input, textarea,
+        .font-serif, [class*="font-serif"],
+        .font-sans, [class*="font-sans"] {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+        }
+
+        /* 한글 단어가 줄 끝에서 잘리지 않게 */
+        body, h1, h2, h3, h4, h5, h6, p, li, span, a, td, th, button {
+            word-break: keep-all;
+            overflow-wrap: break-word;
+        }
+    </style>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/mobile-nav.js?v=261221" defer></script>
+<link rel="stylesheet" href="assets/kfta-info.css">
+</head>
+<body class="font-sans text-gray-800 bg-kftaLight antialiased selection:bg-kftaRed selection:text-white">
+
+    <!-- Header -->
+                <header class="sticky top-0 bg-kftaBeige/90 backdrop-blur-md z-50 border-b border-kftaBorder animate__animated animate__fadeInDown">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-3 hover:opacity-80 transition-opacity z-50">
+                <img src="assets/kfta-logo-real.png" alt="KFTA Logo" class="h-12 w-auto">
+
+            </a>
+            <nav class="hidden md:flex gap-8 relative z-50 h-full">
+                <div class="group relative flex items-center h-full">
+                    <a href="index.html" class="text-sm font-bold text-kftaGreen uppercase tracking-wide hover:text-kftaRed">ABOUT</a>
+                    <div class="absolute left-0 top-full hidden group-hover:block w-48 bg-white shadow-xl rounded-lg py-2 border border-gray-100">
+                        <a href="association.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">협회 기본정보</a><a href="personal-color.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">퍼스널컬러 진단</a><a href="color-play.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">컬러 클로젯</a><a href="research.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">연구·교육 콘텐츠</a><a href="index.html#greeting" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Greeting</a>
+                        <a href="index.html#vision" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Philosophy</a>
+                        <a href="index.html#methodology" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Methodology</a>
+                        <a href="index.html#location" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Education System</a>
+                    </div>
+                </div>
+                <div class="group relative flex items-center h-full">
+                    <a href="academy.html?v=2" class="text-sm font-bold text-kftaGreen uppercase tracking-wide hover:text-kftaRed">CLASS</a>
+                    <div class="absolute left-0 top-full hidden group-hover:block w-48 bg-white shadow-xl rounded-lg py-2 border border-gray-100">
+                        <a href="academy.html?v=2#oneday" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">One Day Class</a>
+                        <a href="academy.html?v=2#kids" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Kids & Family Class</a>
+                        <a href="academy.html?v=2#weekly" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Weekly Talks</a>
+                        <a href="academy.html?v=2#kpop" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Fashion in K-POP</a>
+                    </div>
+                </div>
+                <div class="group relative flex items-center h-full">
+                    <a href="certification.html" class="text-sm font-bold text-kftaGreen uppercase tracking-wide hover:text-kftaRed">CERTIFICATION</a>
+                    <div class="absolute left-0 top-full hidden group-hover:block w-56 bg-white shadow-xl rounded-lg py-2 border border-gray-100 z-50">
+                          <a href="certification.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Overview</a>
+                          <a href="cert_level1.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Level 1 Foundation</a>
+                          <a href="cert_level2.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Level 2 Practitioner</a>
+                          <a href="cert_level3.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Level 3 Master Practitioner</a>
+                          <a href="cert_trainer.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Trainer</a>
+                          <a href="cert_master.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Master Trainer</a>
+                      </div>
+                </div>
+                <div class="group relative flex items-center h-full">
+                    <a href="consulting.html" class="text-sm font-bold text-kftaGreen uppercase tracking-wide hover:text-kftaRed">CONSULTING</a>
+                </div>
+                <div class="group relative flex items-center h-full">
+                    <a href="corporate.html" class="text-sm font-bold text-kftaGreen uppercase tracking-wide hover:text-kftaRed">CORPORATE</a>
+                </div>
+                <div class="group relative flex items-center h-full">
+                    <a href="shop.html" class="text-sm font-bold text-kftaGreen uppercase tracking-wide hover:text-kftaRed">SHOP</a>
+                    <div class="absolute left-0 top-full hidden group-hover:block w-48 bg-white shadow-xl rounded-lg py-2 border border-gray-100">
+                        <a href="shop.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Books</a>
+                        <a href="shop.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Therapy Tools</a>
+                    </div>
+                </div>
+                <div class="group relative flex items-center h-full">
+                    <a href="community.html" class="text-sm font-bold text-kftaGreen uppercase tracking-wide hover:text-kftaRed">COMMUNITY</a>
+                    <div class="absolute left-0 top-full hidden group-hover:block w-48 bg-white shadow-xl rounded-lg py-2 border border-gray-100">
+                        <a href="community.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Notice</a>
+                        <a href="schedule.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Schedule</a>
+                        <a href="community.html#contact" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Contact</a>
+                        <a href="community.html#gallery" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Gallery</a>
+                        <a href="community.html#reviews" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Reviews</a>
+                        <a href="community.html#faq" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">F&Q</a>
+                    </div>
+                </div>
+                <a href="contact.html" class="self-center shrink-0 ml-4 font-bold text-white bg-kftaGreen hover:bg-green-900 px-4 py-1.5 text-xs rounded-full transition-colors whitespace-nowrap">문의</a>
+            </nav>
+        </div>
+    </header>
+<main class="k-info"><p>KFTA　 /　 한국패션테라피협회</p><h1>협회 기본정보 및 증빙</h1><p>한국패션테라피협회 · Korea Fashion Therapy Association</p>
+<p>비영리단체　|　대표자 남미화<br>고유번호 111-82-75786　|　고유번호증 발급일 2026년 10월 30일<br>소재지　경기도 용인시 처인구 포곡읍 성산로 667, 102동 2층 203호 A구역 (솔빛마을)</p>
+<p><a href="index.html#history">협회 연혁 보기 →</a>　<a href="index.html#greeting">협회장 소개 →</a></p>
+<h2>교육과 운영은 어떻게 나뉘나요?</h2>
+<p><b>한국패션테라피협회</b>는 교육과정과 교구를 연구·개발하고 교육 및 출강을 주관합니다. 수료증 발급 대상 과정은 이수 기준을 충족하면 협회 명의로 수료증을 발급합니다. 수료증은 교육 이수 사실을 확인하는 문서입니다.</p>
+<p><b>캄온(calm:on)</b>은 교육 신청 접수와 수료 행정, 수강료 결제·정산 및 교재·교구 판매와 배송을 담당합니다. 기관 출강의 계약·정산은 캄온이 지원하며 실제 계약 당사자는 견적서와 계약서에서 확인해 주세요.</p>
+<h2>기관 제출용 서류가 필요하신가요?</h2><p>기관명과 제출 목적, 필요한 서류를 알려 주세요. 고유번호증 등 제공 가능한 서류와 전달 방법을 안내해 드립니다.</p>
+<p><a href="contact.html">증빙 서류 문의 →</a>　<a href="corporate.html">출강 프로그램 및 견적 →</a></p></main><nav class="k-links" aria-label="협회 안내"><a href="association.html">협회 기본정보</a><a href="corporate.html">기업·기관 출강</a><a href="research.html">연구·교육 콘텐츠</a></nav><footer class="bg-kftaGreen text-kftaLight pt-16 pb-12 px-6"><nav aria-label="주요 서비스" class="max-w-7xl mx-auto flex flex-wrap gap-5 text-sm text-white mb-8"><a href="personal-color.html">내 색 찾기 ↗</a><a href="color-play.html">컬러 클로젯 ↗</a><a href="association.html">협회 기본정보·증빙</a><a href="corporate.html">기관 출강</a><a href="research.html">연구·교육 콘텐츠</a></nav>
+        <div class="max-w-7xl mx-auto space-y-10">
+            <!-- 1. Top Section: Brand & SNS Channels -->
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 pb-8 border-b border-white/10">
+                <div>
+                    <h2 class="font-serif text-2xl font-bold tracking-wider text-white">한국패션테라피협회</h2>
+                    <p class="text-white/50 text-[11px] tracking-[0.25em] uppercase mt-1">Korea Fashion Therapy Association</p>
+                </div>
+                <!-- SNS Channels -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <a href="https://www.youtube.com/@fashiontherapynam" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white/80 hover:text-white text-xs transition-colors duration-200">YouTube</a>
+                    <a href="https://www.instagram.com/fashiontherapy.nam/" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white/80 hover:text-white text-xs transition-colors duration-200">Instagram</a>
+                    <a href="https://blog.naver.com/fashiontherapy_" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white/80 hover:text-white text-xs transition-colors duration-200">네이버 블로그</a>
+                    <a href="https://pf.kakao.com/_vxitxaX" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white/80 hover:text-white text-xs transition-colors duration-200">카카오채널</a>
+                </div>
+            </div>
+
+            <!-- 2. Middle Section: Structured Business & Entity Information -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-xs text-white/60 leading-relaxed">
+                <!-- Left: Entity & Business Credentials -->
+                <div class="space-y-2">
+                    <p class="text-white/85 font-medium">
+                        <span class="text-white/40 font-normal mr-2">교육·연구 주관</span>한국패션테라피협회(KFTA) &middot; 대표 남미화 &middot; 비영리단체 &middot; 고유번호 111-82-75786
+                    </p>
+                    <p class="text-white/85 font-medium">
+                        <span class="text-white/40 font-normal mr-2">교육 운영 및 결제</span>캄온(calm:on) &middot; 대표 남미화
+                    </p>
+                    <p>
+                        사업자등록번호 395-44-01406 &middot; 통신판매업신고 제2026-용인처인-01969호　<a class="underline text-white" target="_blank" rel="noopener noreferrer" href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=3954401406">사업자정보 확인 ↗</a>
+                    </p>
+                    <p class="text-white/50 text-[11px] pt-0.5 leading-relaxed">
+                        협회가 교육을 주관하고, 캄온이 접수·결제·정산과 교재 및 교구 판매·배송을 담당합니다.
+                    </p>
+                </div>
+
+                <!-- Right: Location, Contact & Legal Notice -->
+                <div class="space-y-2 md:text-right">
+                    <p>경기도 용인시 처인구 포곡읍 성산로 667, 102동 2층 203호 A구역 (솔빛마을)</p>
+                    <p>Tel. 050-6023-0410 &nbsp;&middot;&nbsp; E-mail. cs@calmon.co.kr</p>
+                    <p class="text-white/45 text-[11px] pt-0.5">
+                        「한국패션테라피협회」 명칭 및 KFTA 로고는 상표출원 중입니다. (제40-2026-0177049호)
+                    </p>
+                </div>
+            </div>
+
+            <!-- 3. Bottom Bar: Policy Links & Copyright -->
+            <div class="pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
+                <div class="flex items-center gap-4 text-white/70">
+                    <a href="terms.html" class="hover:text-white transition-colors">이용약관 · 개정 안내</a>
+                    <span class="text-white/20">|</span>
+                    <a href="privacy.html" class="text-white font-semibold hover:underline">개인정보처리방침 · 개정 안내</a>
+                    <span class="text-white/20">|</span>
+                    <a href="refund.html" class="hover:text-white transition-colors">환불 규정</a>
+                </div>
+                <p class="text-white/40 text-[11px]">&copy; 2026 KFTA · calm:on. 각 콘텐츠의 저작권은 해당 권리자에게 있습니다.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

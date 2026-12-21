@@ -4,7 +4,11 @@
 
 (function () {
     const MENU = [
+        { label: '내 색 찾기 · 퍼스널컬러 진단', href: 'personal-color.html' },
+        { label: '컬러 클로젯 · 내 코디 완성하기', href: 'color-play.html' },
+        { label: '연구·교육 콘텐츠', href: 'research.html' },
         { label: 'ABOUT', href: 'index.html', sub: [
+            { label: '협회 기본정보', href: 'association.html' },
             { label: 'Greeting',    href: 'index.html#greeting' },
             { label: 'Philosophy',   href: 'index.html#vision' },
             { label: 'Methodology',  href: 'index.html#methodology' },
@@ -25,7 +29,7 @@
             { label: 'Master Trainer',             href: 'cert_master.html' },
         ]},
         { label: 'CONSULTING', href: 'consulting.html' },
-        { label: 'CORPORATE',  href: 'corporate.html' },
+        { label: '기업·기관 교육',  href: 'corporate.html' },
         { label: 'SHOP', href: 'shop.html', sub: [
             { label: 'Books',         href: 'shop.html' },
             { label: 'Therapy Tools', href: 'shop.html' },
@@ -90,8 +94,8 @@
             }
         });
         html +=
-            '<a href="login.html" id="mNavAuth" class="mt-7 block text-center bg-kftaGreen text-white ' +
-               'font-bold py-4 rounded-full text-base">로그인</a>' +
+            '<a href="contact.html" class="mt-7 block text-center bg-kftaGreen text-white ' +
+               'font-bold py-4 rounded-full text-base">문의</a>' +
         '</nav>';
         panel.innerHTML = html;
         document.body.appendChild(panel);
@@ -156,15 +160,6 @@
             if (e.key === 'Escape' && open) setOpen(false);
         });
 
-        // 로그인 상태 반영 (auth.js가 있을 때)
-        if (typeof Auth !== 'undefined' && Auth.isLoggedIn && Auth.isLoggedIn()) {
-            const a = document.getElementById('mNavAuth');
-            if (a) {
-                a.textContent = '마이 페이지';
-                a.setAttribute('href', 'mypage.html');
-                a.className = a.className.replace('bg-kftaGreen', 'bg-kftaRed');
-            }
-        }
     }
 
     if (document.readyState === 'loading') {

@@ -22,7 +22,7 @@ var KFTA_QUAL = {
     bizNo:  '395-44-01406',
     ceo:    '남미화',
     tel:    '050-6023-0410',
-    email:  'calmon_official@naver.com',
+    email:  'lumierenam@gmail.com',
     addr:   '경기도 용인시 처인구 포곡읍 성산로 667, 102동 2층 203호 A구역',
 
     // ── 등급별 비용 (등록 후 기준: 교육비 + 응시료 + 자격증 발급비) ──

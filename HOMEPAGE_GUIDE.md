@@ -7,7 +7,7 @@
 ## 1. 대표 고객센터 & 공식 문의처
 
 * **대표 전화번호**: `050-6023-0410` (전화 걸기: `tel:05060230410`)
-* **공식 CS 이메일**: `calmon_official@naver.com` (메일 쓰기: `mailto:calmon_official@naver.com`)
+* **공식 CS 이메일**: `lumierenam@gmail.com` (메일 쓰기: `mailto:lumierenam@gmail.com`)
 * **사업장 소재지**: 경기도 용인시 처인구 포곡읍 성산로 667, 102동 2층 203호 A구역 (솔빛마을)
 
 ---

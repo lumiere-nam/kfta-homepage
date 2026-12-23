@@ -1,5 +1,5 @@
 ﻿<!DOCTYPE html>
-<html lang="ko" class="scroll-smooth">
+<html lang="ko" class="scroll-smooth" data-art="consult">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,7 +9,7 @@
         tailwind.config = {
             theme: {
                 extend: {
-                    colors: { kftaGreen: '#3B4B38', kftaRed: '#8B1A1A', kftaBeige: '#E8E3D9', kftaLight: '#F9F8F6', kftaBorder: '#D1C9BB' },
+                    colors: { kftaGreen: '#0F5F63', kftaRed: '#C3182A', kftaBeige: '#F6E7C8', kftaLight: '#FBF1DE', kftaBorder: '#E2CFA8' },
                     fontFamily: { serif: ['Pretendard', '-apple-system', 'sans-serif'], sans: ['Pretendard', '-apple-system', 'sans-serif'] }
                 }
             }
@@ -31,8 +31,9 @@
         }
     </style>
     <script src="assets/js/auth.js"></script>
-    <script src="assets/js/mobile-nav.js?v=261221" defer></script>
+    <script src="assets/js/mobile-nav.js?v=261223" defer></script>
 
+    <link rel="stylesheet" href="assets/kfta-art.css">
 </head>
 <body class="font-sans text-gray-800 bg-kftaLight antialiased flex flex-col min-h-screen">
     <header class="sticky top-0 bg-kftaBeige/90 backdrop-blur-md z-50 border-b border-kftaBorder animate__animated animate__fadeInDown">
@@ -45,7 +46,7 @@
                 <div class="group relative flex items-center h-full">
                     <a href="index.html" class="text-sm font-bold text-kftaGreen uppercase tracking-wide hover:text-kftaRed">ABOUT</a>
                     <div class="absolute left-0 top-full hidden group-hover:block w-48 bg-white shadow-xl rounded-lg py-2 border border-gray-100">
-                        <a href="association.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">협회 기본정보</a><a href="personal-color.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">퍼스널컬러 진단</a><a href="color-play.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">컬러 클로젯</a><a href="research.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">연구·교육 콘텐츠</a><a href="index.html#greeting" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Greeting</a>
+                        <a href="association.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">About KFTA</a><a href="research.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Research &amp; Contents</a><a href="index.html#greeting" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Greeting</a>
                         <a href="index.html#vision" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Philosophy</a>
                         <a href="index.html#methodology" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Methodology</a>
                         <a href="index.html#location" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Location</a>
@@ -92,27 +93,29 @@
                         <a href="community.html#contact" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Contact</a>
                         <a href="community.html#gallery" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Gallery</a>
                         <a href="community.html#reviews" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Reviews</a>
-                        <a href="community.html#faq" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">F&Q</a>
+                        <a href="community.html#faq" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">FAQ</a>
                     </div>
                 </div>
+                <div class="art-app group relative flex items-center h-full"><button type="button" aria-haspopup="true">WEB APP</button><div class="absolute right-0 top-full hidden group-hover:block group-focus-within:block w-56 bg-white shadow-xl rounded-lg py-2 border border-gray-100"><a href="personal-color.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Personal Color</a><a href="color-play.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Color Closet</a></div></div>
                 <a href="contact.html" class="self-center shrink-0 ml-4 font-bold text-white bg-kftaGreen hover:bg-green-900 px-4 py-1.5 text-xs rounded-full transition-colors whitespace-nowrap">문의</a>
             </nav>
         </div>
     </header>
 
-    <section class="bg-kftaRed text-white py-24 px-6 animate__animated animate__fadeIn">
+    <section class="art-top bg-kftaRed text-white py-24 px-6 animate__animated animate__fadeIn">
     <div class="max-w-7xl mx-auto text-center">
         <h1 class="font-serif font-bold text-5xl md:text-6xl mb-8">Consulting</h1>
         <p class="text-base sm:text-lg md:text-xl opacity-90 leading-relaxed break-keep">나에게 딱 맞는 컬러와 스타일,<br>KFTA 전문가와 함께 찾아보세요.</p>
     </div>
 </section>
+<div class="art-band"><img src="assets/art/b_consult.webp" alt="" loading="lazy"></div>
 <section class="bg-kftaLight py-16 px-6">
 
         <div class="w-full max-w-[1400px] px-4 mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
             
             <!-- Card 1 -->
-<div class="bg-white rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.1)] transition-shadow duration-300 flex flex-col border border-gray-100">
-    <img src="assets/consulting_1.jpg" class="w-full h-56 object-cover" alt="마인드 컬러 컨설팅">
+<div class="art-tile bg-white rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.1)] transition-shadow duration-300 flex flex-col border border-gray-100">
+    <img src="assets/art/x_f2.webp" class="w-full h-56 object-cover" alt="마인드 컬러 컨설팅">
     <div class="p-7 flex-grow flex flex-col text-left">
         <h3 class="font-sans font-bold text-xl text-gray-900 mb-4 leading-snug">마인드 컬러 컨설팅</h3>
         <p class="font-sans text-sm font-bold text-kftaRed mb-5 bg-red-50 self-start px-4 py-2 rounded-full border border-red-100">250,000원</p>
@@ -129,8 +132,8 @@
 </div>
 
 <!-- Card 2 -->
-<div class="bg-white rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.1)] transition-shadow duration-300 flex flex-col border border-gray-100">
-    <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="w-full h-56 object-cover" alt="옷장 다이어트 컨설팅">
+<div class="art-tile bg-white rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.1)] transition-shadow duration-300 flex flex-col border border-gray-100">
+    <img src="assets/art/v_closet.webp" class="w-full h-56 object-cover" alt="옷장 다이어트 컨설팅">
     <div class="p-7 flex-grow flex flex-col text-left">
         <h3 class="font-sans font-bold text-xl text-gray-900 mb-4 leading-snug">옷장 다이어트 컨설팅</h3>
         <p class="font-sans text-sm font-bold text-kftaRed mb-5 bg-red-50 self-start px-4 py-2 rounded-full border border-red-100">400,000원</p>
@@ -147,8 +150,8 @@
 </div>
 
 <!-- Card 3 -->
-<div class="bg-white rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.1)] transition-shadow duration-300 flex flex-col border border-gray-100">
-    <img src="assets/consulting_3_new.png" class="w-full h-56 object-cover" alt="퍼스널 이미지 브랜딩 컨설팅">
+<div class="art-tile bg-white rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.1)] transition-shadow duration-300 flex flex-col border border-gray-100">
+    <img src="assets/art/x_f1.webp" class="w-full h-56 object-cover" alt="퍼스널 이미지 브랜딩 컨설팅">
     <div class="p-7 flex-grow flex flex-col text-left">
         <h3 class="font-sans font-bold text-xl text-gray-900 mb-4 leading-snug">퍼스널 이미지 브랜딩 컨설팅</h3>
         <p class="font-sans text-sm font-bold text-kftaRed mb-5 bg-red-50 self-start px-4 py-2 rounded-full border border-red-100">500,000원</p>
@@ -165,8 +168,8 @@
 </div>
 
 <!-- Card 4 -->
-<div class="bg-white rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.1)] transition-shadow duration-300 flex flex-col border border-gray-100">
-    <img src="assets/class_mom_profile.png" class="w-full h-56 object-cover" alt="엄마프사 프로젝트">
+<div class="art-tile bg-white rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.1)] transition-shadow duration-300 flex flex-col border border-gray-100">
+    <img src="assets/art/x_mom.webp" class="w-full h-56 object-cover" alt="엄마프사 프로젝트">
     <div class="p-7 flex-grow flex flex-col text-left">
         <h3 class="font-sans font-bold text-xl text-gray-900 mb-4 leading-snug">엄마프사 프로젝트</h3>
         <p class="font-sans text-sm font-bold text-kftaRed mb-5 bg-red-50 self-start px-4 py-2 rounded-full border border-red-100">400,000원</p>
@@ -250,6 +253,7 @@
             </div>
         </div>
     </footer>
+<script src="assets/js/kfta-art.js" defer></script>
 </body>
 </html>
 

@@ -1,11 +1,11 @@
 ﻿<!DOCTYPE html>
-<html lang="ko" class="scroll-smooth">
+<html lang="ko" class="scroll-smooth" data-art="comm">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Community | KFTA</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>tailwind.config = { theme: { extend: { colors: { kftaGreen: '#3B4B38', kftaRed: '#8B1A1A', kftaBeige: '#E8E3D9', kftaLight: '#F9F8F6', kftaBorder: '#D1C9BB' }, fontFamily: { serif: ['Pretendard', '-apple-system', 'sans-serif'], sans: ['Pretendard', '-apple-system', 'sans-serif'] } } } }</script>
+    <script>tailwind.config = { theme: { extend: { colors: { kftaGreen: '#0F5F63', kftaRed: '#C3182A', kftaBeige: '#F6E7C8', kftaLight: '#FBF1DE', kftaBorder: '#E2CFA8' }, fontFamily: { serif: ['Pretendard', '-apple-system', 'sans-serif'], sans: ['Pretendard', '-apple-system', 'sans-serif'] } } } }</script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
     <style>
         /* 사이트 전체 단일 프리미엄 폰트(Pretendard)로 100% 일원화 */
@@ -23,9 +23,10 @@
     </style>
     <script src="assets/js/auth.js"></script>
     <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
-    <script src="assets/js/mobile-nav.js?v=261221" defer></script>
+    <script src="assets/js/mobile-nav.js?v=261223" defer></script>
 
 
+    <link rel="stylesheet" href="assets/kfta-art.css">
 </head>
 <body class="font-sans text-gray-800 bg-kftaLight antialiased">
                 <header class="sticky top-0 bg-kftaBeige/90 backdrop-blur-md z-50 border-b border-kftaBorder animate__animated animate__fadeInDown">
@@ -38,7 +39,7 @@
                 <div class="group relative flex items-center h-full">
                     <a href="index.html" class="text-sm font-bold text-kftaGreen uppercase tracking-wide hover:text-kftaRed">ABOUT</a>
                     <div class="absolute left-0 top-full hidden group-hover:block w-48 bg-white shadow-xl rounded-lg py-2 border border-gray-100">
-                        <a href="association.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">협회 기본정보</a><a href="personal-color.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">퍼스널컬러 진단</a><a href="color-play.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">컬러 클로젯</a><a href="research.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">연구·교육 콘텐츠</a><a href="index.html#greeting" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Greeting</a>
+                        <a href="association.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">About KFTA</a><a href="research.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Research &amp; Contents</a><a href="index.html#greeting" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Greeting</a>
                         <a href="index.html#vision" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Philosophy</a>
                         <a href="index.html#methodology" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Methodology</a>
                         <a href="index.html#location" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Location</a>
@@ -85,28 +86,30 @@
                         <a href="community.html#contact" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Contact</a>
                         <a href="community.html#gallery" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Gallery</a>
                         <a href="community.html#reviews" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Reviews</a>
-                        <a href="community.html#faq" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">F&Q</a>
+                        <a href="community.html#faq" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">FAQ</a>
                     </div>
                 </div>
+                <div class="art-app group relative flex items-center h-full"><button type="button" aria-haspopup="true">WEB APP</button><div class="absolute right-0 top-full hidden group-hover:block group-focus-within:block w-56 bg-white shadow-xl rounded-lg py-2 border border-gray-100"><a href="personal-color.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Personal Color</a><a href="color-play.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Color Closet</a></div></div>
                 <a href="contact.html" class="self-center shrink-0 ml-4 font-bold text-white bg-kftaGreen hover:bg-green-900 px-4 py-1.5 text-xs rounded-full transition-colors whitespace-nowrap">문의</a>
             </nav>
         </div>
     </header>
 
-    <section class="bg-kftaRed text-white py-24 px-6 animate__animated animate__fadeIn">
+    <section class="art-top bg-kftaRed text-white py-24 px-6 animate__animated animate__fadeIn">
 
         <div class="max-w-7xl mx-auto text-center">
             <h1 class="font-serif font-bold text-5xl md:text-6xl mb-8">Community & Reviews</h1>
             <p class="text-base sm:text-lg md:text-xl opacity-90 leading-relaxed break-keep">패션테라피와 함께하는 회원들이<br>만들어가는 소통과 성장의 공간입니다.</p>
         </div>
     </section>
+<div class="art-band"><img src="assets/art/b_comm.webp" alt="" loading="lazy"></div>
 
         <section class="bg-white py-24 px-6 border-b border-gray-100">
         <div class="max-w-7xl mx-auto">
             <div class="max-w-xl mx-auto mb-24">
                 <a href="schedule.html" class="block bg-kftaBeige border-2 border-kftaBorder rounded-2xl px-8 py-8 text-center hover:border-kftaRed hover:shadow-md transition-all">
                     <p class="text-[11px] tracking-[0.25em] text-kftaRed font-bold mb-3">SCHEDULE</p>
-                    <p class="font-serif font-bold text-2xl text-kftaGreen mb-2 leading-snug">2026년 10월 클래스 일정</p>
+                    <p class="font-serif font-bold text-2xl text-kftaGreen mb-2 leading-snug">이달의 클래스 일정</p>
                     <p class="text-sm text-gray-600 mb-6">매주 토요일 진행 &middot; 소수 정예</p>
                     <span class="inline-block bg-kftaRed text-white font-bold px-8 py-2.5 rounded-full text-sm shadow-sm">월별 일정 보기 &rarr;</span>
                 </a>
@@ -180,19 +183,19 @@
             <h2 class="font-serif font-bold text-4xl text-kftaGreen mb-12 text-center">Review</h2>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
                 <div class="bg-white p-8 rounded-3xl shadow-lg relative pt-14">
-                    <img src="assets/review_1.png" alt="Reviewer 1" class="w-20 h-20 rounded-full object-cover border-4 border-white shadow-md absolute -top-10 left-1/2 -translate-x-1/2">
+                    <img src="assets/art/n_s1.webp" alt="" class="w-20 h-20 rounded-full object-cover border-4 border-white shadow-md absolute -top-10 left-1/2 -translate-x-1/2">
                     <div class="text-yellow-400 text-center text-xl mb-4">★★★★★</div>
                     <p class="text-gray-700 italic text-sm leading-relaxed text-center">"매 시간 열정적으로... 새로운 삶의 모습에 큰 변화를 가져보는 좋은 기회였습니다. 복지관에 개설하면 인기가 폭발하겠는데요!"</p>
                     <p class="text-center font-bold text-kftaGreen mt-6">- 김*영 수강생 -</p>
                 </div>
                 <div class="bg-white p-8 rounded-3xl shadow-lg relative pt-14">
-                    <img src="assets/review_2.png" alt="Reviewer 2" class="w-20 h-20 rounded-full object-cover border-4 border-white shadow-md absolute -top-10 left-1/2 -translate-x-1/2">
+                    <img src="assets/art/n_f4.webp" alt="" class="w-20 h-20 rounded-full object-cover border-4 border-white shadow-md absolute -top-10 left-1/2 -translate-x-1/2">
                     <div class="text-yellow-400 text-center text-xl mb-4">★★★★★</div>
                     <p class="text-gray-700 italic text-sm leading-relaxed text-center">"즐거운 학습으로 기대되는 수업입니다! 잠든 내면의 나를 발견하여 새롭게 도전해보고 남은 삶 속에서 나를 위로하고 사랑하며 자신감있게 사는 나를 되찾는 시간이었어요."</p>
                     <p class="text-center font-bold text-kftaGreen mt-6">- 박*아 수강생 -</p>
                 </div>
                 <div class="bg-white p-8 rounded-3xl shadow-lg relative pt-14">
-                    <img src="assets/review_3.png" alt="Reviewer 3" class="w-20 h-20 rounded-full object-cover border-4 border-white shadow-md absolute -top-10 left-1/2 -translate-x-1/2">
+                    <img src="assets/art/n_s5.webp" alt="" class="w-20 h-20 rounded-full object-cover border-4 border-white shadow-md absolute -top-10 left-1/2 -translate-x-1/2">
                     <div class="text-yellow-400 text-center text-xl mb-4">★★★★★</div>
                     <p class="text-gray-700 italic text-sm leading-relaxed text-center">"사진 찍기 위해 예쁘게 꾸며 주시고 일생에 가장 멋진 사진 촬영과 만화 작업으로 남겨주셔서 감사합니다. 제 인생 최고의 날이었습니다!"</p>
                     <p class="text-center font-bold text-kftaGreen mt-6">- 이*희 수강생 -</p>
@@ -295,6 +298,7 @@
             </div>
         </div>
     </footer>
+<script src="assets/js/kfta-art.js" defer></script>
 </body>
 </html>
 

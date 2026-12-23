@@ -1,16 +1,16 @@
 ﻿<!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-art="home">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>VOD Player | KFTA</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
-      tailwind.config = { theme: { extend: { colors: { kftaGreen: '#3B4B38', kftaRed: '#8B1A1A', kftaBeige: '#E8E3D9', kftaLight: '#F9F8F6', kftaBorder: '#D1C9BB' } } } }
+      tailwind.config = { theme: { extend: { colors: { kftaGreen: '#0F5F63', kftaRed: '#C3182A', kftaBeige: '#F6E7C8', kftaLight: '#FBF1DE', kftaBorder: '#E2CFA8' } } } }
     </script>
     <script src="assets/js/auth.js"></script>
     <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
-    <script src="assets/js/mobile-nav.js" defer></script>
+    <script src="assets/js/mobile-nav.js?v=261223" defer></script>
 
 
     <style>
@@ -26,6 +26,7 @@
             overflow-wrap: break-word;
         }
     </style>
+    <link rel="stylesheet" href="assets/kfta-art.css">
 </head>
 <body class="bg-black text-white min-h-screen flex flex-col">
     <!-- Player Header -->
@@ -86,7 +87,7 @@
                         <a href="community.html#contact" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Contact</a>
                         <a href="community.html#gallery" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Gallery</a>
                         <a href="community.html#reviews" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Reviews</a>
-                        <a href="community.html#faq" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">F&Q</a>
+                        <a href="community.html#faq" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">FAQ</a>
                     </div>
                 </div>
                 <a href="login.html" id="navAuth" class="self-center shrink-0 ml-4 font-bold text-white bg-kftaGreen hover:bg-green-900 px-4 py-1.5 text-xs rounded-full transition-colors whitespace-nowrap">로그인</a>
@@ -153,6 +154,7 @@
             `;
         }
     </script>
+<script src="assets/js/kfta-art.js" defer></script>
 </body>
 </html>
 

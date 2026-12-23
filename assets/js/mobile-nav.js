@@ -4,17 +4,19 @@
 
 (function () {
     const MENU = [
-        { label: '내 색 찾기 · 퍼스널컬러 진단', href: 'personal-color.html' },
-        { label: '컬러 클로젯 · 내 코디 완성하기', href: 'color-play.html' },
-        { label: '연구·교육 콘텐츠', href: 'research.html' },
+        { label: 'WEB APP', href: 'index.html#webapp', sub: [
+            { label: 'Personal Color', href: 'personal-color.html' },
+            { label: 'Color Closet',   href: 'color-play.html' },
+        ]},
         { label: 'ABOUT', href: 'index.html', sub: [
-            { label: '협회 기본정보', href: 'association.html' },
+            { label: 'About KFTA', href: 'association.html' },
+            { label: 'Research & Contents', href: 'research.html' },
             { label: 'Greeting',    href: 'index.html#greeting' },
             { label: 'Philosophy',   href: 'index.html#vision' },
             { label: 'Methodology',  href: 'index.html#methodology' },
             { label: 'Location',     href: 'index.html#location' },
         ]},
-        { label: 'ACADEMY', href: 'academy.html?v=2', sub: [
+        { label: 'CLASS', href: 'academy.html?v=2', sub: [
             { label: 'One Day Class',       href: 'academy.html?v=2#oneday' },
             { label: 'Kids & Family Class', href: 'academy.html?v=2#kids' },
             { label: 'Weekly Talks',        href: 'academy.html?v=2#weekly' },
@@ -29,7 +31,7 @@
             { label: 'Master Trainer',             href: 'cert_master.html' },
         ]},
         { label: 'CONSULTING', href: 'consulting.html' },
-        { label: '기업·기관 교육',  href: 'corporate.html' },
+        { label: 'CORPORATE',  href: 'corporate.html' },
         { label: 'SHOP', href: 'shop.html', sub: [
             { label: 'Books',         href: 'shop.html' },
             { label: 'Therapy Tools', href: 'shop.html' },
@@ -40,7 +42,7 @@
             { label: 'Contact',  href: 'community.html#contact' },
             { label: 'Gallery',  href: 'community.html#gallery' },
             { label: 'Reviews',  href: 'community.html#reviews' },
-            { label: 'F&Q',      href: 'community.html#faq' },
+            { label: 'FAQ',      href: 'community.html#faq' },
         ]},
     ];
 

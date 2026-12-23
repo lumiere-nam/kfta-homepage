@@ -1,5 +1,5 @@
 ﻿<!DOCTYPE html>
-<html lang="ko" class="scroll-smooth">
+<html lang="ko" class="scroll-smooth" data-art="cert">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,7 +7,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
-        theme: { extend: { colors: { kftaGreen: '#3B4B38', kftaRed: '#8B1A1A', kftaBeige: '#E8E3D9', kftaLight: '#F9F8F6', kftaBorder: '#D1C9BB' }, fontFamily: { serif: ['Pretendard', '-apple-system', 'sans-serif'], sans: ['Pretendard', '-apple-system', 'sans-serif'] } } }
+        theme: { extend: { colors: { kftaGreen: '#0F5F63', kftaRed: '#C3182A', kftaBeige: '#F6E7C8', kftaLight: '#FBF1DE', kftaBorder: '#E2CFA8' }, fontFamily: { serif: ['Pretendard', '-apple-system', 'sans-serif'], sans: ['Pretendard', '-apple-system', 'sans-serif'] } } }
       }
     </script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
@@ -27,10 +27,11 @@
     </style>
     <script src="assets/js/auth.js"></script>
     <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
-    <script src="assets/js/mobile-nav.js?v=261221" defer></script>
+    <script src="assets/js/mobile-nav.js?v=261223" defer></script>
     <script src="assets/js/qualification.js" defer></script>
 
 
+    <link rel="stylesheet" href="assets/kfta-art.css">
 </head>
 <body class="font-sans text-gray-800 bg-kftaLight antialiased selection:bg-kftaRed selection:text-white">
                 <header class="sticky top-0 bg-kftaBeige/90 backdrop-blur-md z-50 border-b border-kftaBorder animate__animated animate__fadeInDown">
@@ -43,7 +44,7 @@
                 <div class="group relative flex items-center h-full">
                     <a href="index.html" class="text-sm font-bold text-kftaGreen uppercase tracking-wide hover:text-kftaRed">ABOUT</a>
                     <div class="absolute left-0 top-full hidden group-hover:block w-48 bg-white shadow-xl rounded-lg py-2 border border-gray-100">
-                        <a href="association.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">협회 기본정보</a><a href="personal-color.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">퍼스널컬러 진단</a><a href="color-play.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">컬러 클로젯</a><a href="research.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">연구·교육 콘텐츠</a><a href="index.html#greeting" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Greeting</a>
+                        <a href="association.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">About KFTA</a><a href="research.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Research &amp; Contents</a><a href="index.html#greeting" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Greeting</a>
                         <a href="index.html#vision" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Philosophy</a>
                         <a href="index.html#methodology" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Methodology</a>
                         <a href="index.html#location" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Location</a>
@@ -90,20 +91,22 @@
                         <a href="community.html#contact" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Contact</a>
                         <a href="community.html#gallery" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Gallery</a>
                         <a href="community.html#reviews" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Reviews</a>
-                        <a href="community.html#faq" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">F&Q</a>
+                        <a href="community.html#faq" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">FAQ</a>
                     </div>
                 </div>
+                <div class="art-app group relative flex items-center h-full"><button type="button" aria-haspopup="true">WEB APP</button><div class="absolute right-0 top-full hidden group-hover:block group-focus-within:block w-56 bg-white shadow-xl rounded-lg py-2 border border-gray-100"><a href="personal-color.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Personal Color</a><a href="color-play.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Color Closet</a></div></div>
                 <a href="contact.html" class="self-center shrink-0 ml-4 font-bold text-white bg-kftaGreen hover:bg-green-900 px-4 py-1.5 text-xs rounded-full transition-colors whitespace-nowrap">문의</a>
             </nav>
         </div>
     </header>
 
-    <section class="bg-kftaGreen text-white py-24 px-6 animate__animated animate__fadeIn">
+    <section class="art-top bg-kftaGreen text-white py-24 px-6 animate__animated animate__fadeIn">
         <div class="max-w-7xl mx-auto text-center">
             <h1 class="font-serif font-bold text-5xl md:text-6xl mb-8">Certification</h1>
             <p class="text-base sm:text-lg md:text-xl opacity-90 leading-relaxed break-keep">패션테라피 전문가를 위한<br>체계적인 교육 과정</p>
         </div>
     </section>
+<div class="art-band"><img src="assets/art/b_cert.webp" alt="" loading="lazy"></div>
 
             <!-- Persuasive Intro Section (Inspired by IT Color Reference) -->
     <section class="bg-white py-24 px-6 border-b border-gray-100">
@@ -128,7 +131,7 @@
                 <div class="bg-kftaLight p-8 rounded-2xl text-center hover:-translate-y-2 transition-transform duration-300">
                     <div class="w-16 h-16 bg-kftaGreen text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-6">2</div>
                     <h3 class="font-bold text-xl text-gray-900 mb-3">현장 활용 중심 교구</h3>
-                    <p class="text-gray-600 text-sm leading-relaxed">자체 개발된 분석보드, 마음챙김 카드, 감정 다이어리 등 현장에서 즉시 고객의 반응을 이끌어내는 특화 교구 활용법을 마스터합니다.</p>
+                    <p class="text-gray-600 text-sm leading-relaxed">분석보드, 마음챙김 카드, 감정 다이어리 등 현장에서 즉시 고객의 반응을 이끌어내는 특화 교구 활용법을 마스터합니다.</p>
                 </div>
                 <div class="bg-kftaLight p-8 rounded-2xl text-center hover:-translate-y-2 transition-transform duration-300">
                     <div class="w-16 h-16 bg-kftaGreen text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-6">3</div>
@@ -152,16 +155,16 @@
         <section class="bg-kftaLight pt-12 px-6" id="overview">
         <div class="max-w-7xl mx-auto text-center">
             <h2 class="font-serif text-4xl text-kftaGreen mb-12">과정 한눈에 보기</h2>
-            <img src="assets/cert_steps.jpg" alt="Process Flowchart" class="w-full h-auto mx-auto object-contain">
+            <img src="assets/art/cert_steps.webp" alt="Process Flowchart" class="w-full h-auto mx-auto object-contain">
         </div>
     </section>
 
         <section class="bg-kftaLight py-24 px-6">
-        <div class="max-w-7xl mx-auto space-y-32">
+        <div class="art-levels max-w-7xl mx-auto space-y-32">
             <!-- Level 1 -->
-            <div class="flex flex-col md:flex-row bg-white rounded-2xl overflow-hidden shadow-lg group">
+            <div class="art-level flex flex-col md:flex-row bg-white rounded-2xl overflow-hidden shadow-lg group">
                 <div class="w-full md:w-1/3">
-                    <img src="assets/cert_level1_bg.jpg" alt="Level 1" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <img src="assets/art/l_1.webp" alt="Level 1" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 </div>
                 <div class="w-full md:w-2/3 p-8 sm:p-10 lg:p-14 flex flex-col justify-center">
                     <h2 class="font-serif text-3xl sm:text-4xl text-kftaRed mb-5 leading-snug">Level 1: 파운데이션</h2>
@@ -180,7 +183,7 @@
             <!-- Level 2 -->
             <div class="flex flex-col md:flex-row-reverse bg-white rounded-2xl overflow-hidden shadow-lg group">
                 <div class="w-full md:w-1/3">
-                    <img src="assets/cert_level2_bg.jpg" alt="Level 2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <img src="assets/art/l_2.webp" alt="Level 2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 </div>
                 <div class="w-full md:w-2/3 p-8 sm:p-10 lg:p-14 flex flex-col justify-center">
                     <h2 class="font-serif text-3xl sm:text-4xl text-kftaRed mb-5 leading-snug">Level 2: 프랙티셔너</h2>
@@ -197,9 +200,9 @@
             </div>
             
             <!-- Level 3 -->
-            <div class="flex flex-col md:flex-row bg-white rounded-2xl overflow-hidden shadow-lg group">
+            <div class="art-level flex flex-col md:flex-row bg-white rounded-2xl overflow-hidden shadow-lg group">
                 <div class="w-full md:w-1/3">
-                    <img src="assets/cert_level3_bg.jpg" alt="Level 3" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <img src="assets/art/l_3.webp" alt="Level 3" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 </div>
                 <div class="w-full md:w-2/3 p-8 sm:p-10 lg:p-14 flex flex-col justify-center">
                     <h2 class="font-serif text-3xl sm:text-4xl text-kftaRed mb-5 leading-snug">Level 3: 마스터 프랙티셔너</h2>
@@ -218,7 +221,7 @@
             <!-- Trainer -->
             <div class="flex flex-col md:flex-row-reverse bg-white rounded-2xl overflow-hidden shadow-lg group">
                 <div class="w-full md:w-1/3">
-                    <img src="assets/cert_trainer_bg.jpg" alt="Trainer" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <img src="assets/art/l_4.webp" alt="Trainer" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 </div>
                 <div class="w-full md:w-2/3 p-8 sm:p-10 lg:p-14 flex flex-col justify-center">
                     <h2 class="font-serif text-3xl sm:text-4xl text-kftaRed mb-5 leading-snug">강사 (Trainer)</h2>
@@ -235,9 +238,9 @@
             </div>
 
             <!-- Master Trainer -->
-            <div class="flex flex-col md:flex-row bg-white rounded-2xl overflow-hidden shadow-lg group">
+            <div class="art-level flex flex-col md:flex-row bg-white rounded-2xl overflow-hidden shadow-lg group">
                 <div class="w-full md:w-1/3">
-                    <img src="assets/cert_master_bg.jpg" alt="Master Trainer" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <img src="assets/art/l_5.webp" alt="Master Trainer" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 </div>
                 <div class="w-full md:w-2/3 p-8 sm:p-10 lg:p-14 flex flex-col justify-center">
                     <h2 class="font-serif text-3xl sm:text-4xl text-kftaRed mb-5 leading-snug">마스터 강사 (Master Trainer)</h2>
@@ -321,6 +324,7 @@
             </div>
         </div>
     </footer>
+<script src="assets/js/kfta-art.js" defer></script>
 </body>
 </html>
 

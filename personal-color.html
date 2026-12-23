@@ -145,6 +145,7 @@ footer{font-size:11px;flex-wrap:wrap}progress{margin-bottom:20px}
 <dialog id="viewer"><div id="field"></div><div class="pad"><p><b id="checkPoint"></b><br>거울 앞에서 화면을 턱 아래에 대고<br>두 색을 번갈아 눌러 보세요.</p>
 <div class="test"><button onclick="showColor(0)" id="a"></button><button onclick="showColor(1)" id="b"></button></div>
 <button class="primary" onclick="viewer.close()">닫고 색 고르기 <span>✓</span></button></div></dialog>
+<script src="assets/js/kfta-research.js?v=1"></script>
 <script>
 const types=[
 ['봄 라이트','Spring Light','햇살처럼 가벼운 복숭아빛','크림 블라우스와 베이지 팬츠에 피치색 가방을 더해 보세요.|얇은 실크 소재가 은은한 광택을 더해 줘요.','크림 FFF0CA|피치 FFB995|살구 FFCE8E|레몬 FFE488|민트 9DE3C2|하늘 9FDCE9'],
@@ -372,6 +373,12 @@ function selectLook(i){
  go.removeAttribute('aria-disabled')
  go.setAttribute('aria-label',types[i].name+' 내 코디 완성하기')
 }
+// 참여하기를 누른 사람의 답만, 이름 없이 넘긴다.
+function researchData(ids){
+ const keys=['hair','eyes','sun','skin','metal','lip','tee','word','mirror1','mirror2'],d={season:ids.length>2?'정하지 못함':types[ids[0]].name.split(' ')[0]+' '+types[ids[0]].tone,palette:chosenLook===null?'':types[chosenLook].name}
+ questions.forEach((q,i)=>{d[keys[i]]=answers[i]==null?'':q.options[answers[i]]})
+ return d
+}
 function finish(){
  reviewing=false
  screen=finish
@@ -386,6 +393,7 @@ function finish(){
  ${resultTools()}
  <div class="test reviewNav"><button onclick="reviewAnswers()">내 답 확인·수정</button><button onclick="home()">처음으로</button></div>
  ${programLinks()}</section>`,'← 내 답 확인·수정',reviewAnswers)
+ window.KFTAResearch?.mount(app.querySelector('.programs'),'color',()=>researchData(ids))
  if(ids.includes(chosenLook))selectLook(chosenLook)
  else chosenLook=null
 }

@@ -1,12 +1,12 @@
 ﻿<!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-art="home">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>회원가입 | KFTA 한국패션테라피협회</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
-      tailwind.config = { theme: { extend: { colors: { kftaGreen: '#3B4B38', kftaRed: '#8B1A1A', kftaBeige: '#E8E3D9', kftaLight: '#F9F8F6', kftaBorder: '#D1C9BB' }, fontFamily: { serif: ['Pretendard', '-apple-system', 'sans-serif'], sans: ['Pretendard', '-apple-system', 'sans-serif'] } } } }
+      tailwind.config = { theme: { extend: { colors: { kftaGreen: '#0F5F63', kftaRed: '#C3182A', kftaBeige: '#F6E7C8', kftaLight: '#FBF1DE', kftaBorder: '#E2CFA8' }, fontFamily: { serif: ['Pretendard', '-apple-system', 'sans-serif'], sans: ['Pretendard', '-apple-system', 'sans-serif'] } } } }
     </script>
     <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
     <script src="assets/js/auth.js"></script>
@@ -23,6 +23,7 @@
             overflow-wrap: break-word;
         }
     </style>
+    <link rel="stylesheet" href="assets/kfta-art.css">
 </head>
 <body class="bg-kftaLight min-h-screen flex items-center justify-center p-6">
 
@@ -159,5 +160,6 @@
             window.location.href = redirect ? redirect : 'mypage.html';
         });
     </script>
+<script src="assets/js/kfta-art.js" defer></script>
 </body>
 </html>

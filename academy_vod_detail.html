@@ -1,5 +1,5 @@
 ﻿<!DOCTYPE html>
-<html lang="ko" class="scroll-smooth">
+<html lang="ko" class="scroll-smooth" data-art="class">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,11 +15,11 @@
                         serif: ['"Noto Serif KR"', 'serif'],
                     },
                     colors: {
-                        kftaGreen: '#29465B',
-                        kftaRed: '#A94442',
-                        kftaBeige: '#EBE6DF',
-                        kftaLight: '#F5F5F5',
-                        kftaBorder: '#D1C9BB'
+                        kftaGreen: '#0F5F63',
+                        kftaRed: '#C3182A',
+                        kftaBeige: '#F6E7C8',
+                        kftaLight: '#FBF1DE',
+                        kftaBorder: '#E2CFA8'
                     }
                 }
             }
@@ -27,7 +27,7 @@
     </script>
     <script src="assets/js/auth.js"></script>
     <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
-    <script src="assets/js/mobile-nav.js?v=261221" defer></script>
+    <script src="assets/js/mobile-nav.js?v=261223" defer></script>
 
 
     <style>
@@ -43,6 +43,7 @@
             overflow-wrap: break-word;
         }
     </style>
+    <link rel="stylesheet" href="assets/kfta-art.css">
 </head>
 <body class="bg-kftaLight font-sans text-gray-800 antialiased pt-20 pb-24">
 
@@ -57,7 +58,7 @@
                 <div class="group relative flex items-center h-full">
                     <a href="index.html" class="text-sm font-bold text-kftaGreen uppercase tracking-wide hover:text-kftaRed">ABOUT</a>
                     <div class="absolute left-0 top-full hidden group-hover:block w-48 bg-white shadow-xl rounded-lg py-2 border border-gray-100">
-                        <a href="association.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">협회 기본정보</a><a href="personal-color.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">퍼스널컬러 진단</a><a href="color-play.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">컬러 클로젯</a><a href="research.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">연구·교육 콘텐츠</a><a href="index.html#greeting" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Greeting</a>
+                        <a href="association.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">About KFTA</a><a href="research.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Research &amp; Contents</a><a href="index.html#greeting" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Greeting</a>
                         <a href="index.html#vision" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Philosophy</a>
                         <a href="index.html#methodology" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Methodology</a>
                         <a href="index.html#location" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Location</a>
@@ -104,22 +105,23 @@
                         <a href="community.html#contact" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Contact</a>
                         <a href="community.html#gallery" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Gallery</a>
                         <a href="community.html#reviews" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Reviews</a>
-                        <a href="community.html#faq" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">F&Q</a>
+                        <a href="community.html#faq" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">FAQ</a>
                     </div>
                 </div>
+                <div class="art-app group relative flex items-center h-full"><button type="button" aria-haspopup="true">WEB APP</button><div class="absolute right-0 top-full hidden group-hover:block group-focus-within:block w-56 bg-white shadow-xl rounded-lg py-2 border border-gray-100"><a href="personal-color.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Personal Color</a><a href="color-play.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-kftaBeige hover:text-kftaGreen">Color Closet</a></div></div>
                 <a href="contact.html" class="self-center shrink-0 ml-4 font-bold text-white bg-kftaGreen hover:bg-green-900 px-4 py-1.5 text-xs rounded-full transition-colors whitespace-nowrap">문의</a>
             </nav>
         </div>
     </header>
 
-    <main class="bg-kftaLight py-12 px-6 relative font-sans text-gray-800">
-        <div class="max-w-5xl mx-auto bg-white shadow-2xl rounded-3xl overflow-hidden border border-gray-200">
+    <main class="art-detail bg-kftaLight py-12 px-6 relative font-sans text-gray-800">
+        <div class="art-card max-w-5xl mx-auto bg-white shadow-2xl rounded-3xl overflow-hidden border border-gray-200">
             <!-- Boxed Header -->
-            <div class="bg-kftaGreen p-10 text-white relative">
+            <div class="art-head no bg-kftaGreen p-10 text-white relative">
                 <p class="text-sm text-kftaBeige mb-2 font-semibold tracking-widest uppercase relative z-10">Online VOD Class</p>
                 <h1 id="hero-title" class="font-serif font-bold text-4xl lg:text-5xl mb-4 relative z-10">패션테라피 VOD 클래스</h1>
                 <p class="text-lg opacity-90 relative z-10">나만의 고유한 에너지 컬러를 찾아 내면의 마음을 돌보고<br>진정한 '나다움'을 완성하는 패션테라피의 비밀</p>
-                <div class="absolute top-0 left-0 w-full h-full opacity-10 bg-[url('assets/class_personal_branding.png')] bg-cover bg-center mix-blend-overlay z-0"></div>
+                <div class="absolute top-0 left-0 w-full h-full opacity-10 bg-[url('assets/art/v_brand.webp')] bg-cover bg-center mix-blend-overlay z-0"></div>
             </div>
             
             <!-- Content -->
@@ -137,7 +139,7 @@
                 </div>
 
                 <!-- Visual Divider -->
-                <div class="w-full h-80 rounded-2xl bg-[url('assets/class_color_gradient.png')] bg-cover bg-center shadow-inner"></div>
+                <div class="w-full h-80 rounded-2xl bg-[url('assets/art/c_palette.webp')] bg-cover bg-center shadow-inner"></div>
 
                 <!-- Details Section -->
                 <div class="text-center space-y-8 bg-kftaBeige/30 p-10 rounded-2xl border border-kftaBorder/50">
@@ -253,6 +255,7 @@
         // Set checkout link
         document.getElementById('checkout-btn').href = `checkout_vod.html?title=${encodeURIComponent(rawTitle)}&price=${priceNum}`;
     </script>
+<script src="assets/js/kfta-art.js" defer></script>
 </body>
 </html>
 

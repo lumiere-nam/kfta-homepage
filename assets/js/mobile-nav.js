@@ -4,7 +4,7 @@
 
 (function () {
     const MENU = [
-        { label: 'WEB APP', href: 'index.html#webapp', sub: [
+        { label: '무료 테스트', href: 'index.html#webapp', sub: [
             { label: 'Personal Color', href: 'personal-color.html' },
             { label: 'Color Closet',   href: 'color-play.html' },
         ]},

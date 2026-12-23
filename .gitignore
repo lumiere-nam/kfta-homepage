@@ -7,3 +7,18 @@ backup/
 *.zip
 *.bak
 ampersand_comparison.png
+
+# 홈페이지에 올리지 않는 작업 파일 (컴퓨터에만 둠)
+/*.ps1
+/*.py
+/*.txt
+!/robots.txt
+/*.bat
+/*.pl
+/*.zip
+/*.docx
+/*.pdf
+/*.md
+/docx_temp/
+/.claude/
+/detail.html

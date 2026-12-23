@@ -73,6 +73,17 @@
           { key:'컬러 카드 18종',          price:10000 },
         ];
 
+        /* 카드 결제 주소 — 그로블에서 받은 상품 주소를 상품 이름 옆 따옴표 안에 넣으면
+           그 상품에만 「카드·간편결제로 구매하기」 단추가 나타납니다. 비워 두면 나타나지 않습니다.
+           이름은 checkout.html?item= 뒤에 오는 이름과 똑같아야 합니다. */
+        const PAY = {
+          '립페이스 색상분석판': '',
+        };
+        const payUrl = name => {
+            const u = Object.prototype.hasOwnProperty.call(PAY, name) ? PAY[name].trim() : '';
+            return /^https:\/\/(www\.)?groble\.im\/\S+$/.test(u) ? u : '';
+        };
+
         document.addEventListener("DOMContentLoaded", () => {
             const params = new URLSearchParams(window.location.search);
             const itemName = params.get("item") || "";
@@ -98,6 +109,16 @@
                         const txt = "[구매 신청]\n상품: " + itemName + "\n수량: 1개\n상품 금액: " + won(hit.price) + "\n배송비: " + won(hit.ship) + "\n합계: " + won(hit.price + hit.ship);
                         if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => { document.getElementById("buy-msg").textContent = "주문 내용을 복사했습니다. 대화창에 붙여 넣어 주세요."; }).catch(() => {});
                     });
+                }
+                const pay = payUrl(itemName);
+                if (pay) {
+                    document.getElementById("co-title").textContent = "구매하기";
+                    document.getElementById("co-sub").textContent = "상품과 금액을 확인해 주세요.";
+                    document.getElementById("pay-btn").href = pay;
+                    document.getElementById("pay-ship").textContent = hit.ship ? "배송비 " + hit.ship.toLocaleString("ko-KR") + "원이 더해집니다." : "";
+                    document.getElementById("pay-box").hidden = false;
+                    document.getElementById("buy-box").hidden = true;
+                    document.getElementById("ask-box").hidden = true;
                 }
             } else {
                 // 가격표에 없는 상품은 임의 금액을 노출하지 않는다
@@ -127,7 +148,7 @@
     <script src="assets/js/mobile-nav.js?v=261224" defer></script>
 
 <link rel="stylesheet" href="assets/kfta-info.css">
-    <link rel="stylesheet" href="assets/kfta-art.css?v=261229">
+    <link rel="stylesheet" href="assets/kfta-art.css?v=261230">
 </head>
 <body class="font-sans text-gray-800 bg-kftaLight antialiased flex flex-col min-h-screen">
 
@@ -214,11 +235,17 @@
                     </div>
                 </div>
 
+                <div id="pay-box" hidden>
+                    <a id="pay-btn" target="_blank" rel="noopener" class="block w-full text-center font-bold text-lg py-4 text-white" style="background:#21151a">카드·간편결제로 구매하기</a>
+                    <p class="text-sm text-gray-600 mt-3 text-center leading-relaxed">캄온(calm:on)이 판매하며, 결제는 그로블 화면에서 합니다.<br><span id="pay-ship"></span></p>
+                    <p class="text-sm text-center mt-5"><a class="underline" href="refund.html">교환·환불 안내</a><span class="mx-3 text-gray-300">|</span><a class="underline" href="https://pf.kakao.com/_vxitxaX/chat" target="_blank" rel="noopener">카카오채널로 묻기</a></p>
+                </div>
                 <div id="buy-box" hidden>
                     <p class="text-lg font-bold mb-3">주문은 카카오채널에서 받습니다</p>
                     <ol class="list-decimal pl-6 space-y-1 text-gray-700 mb-6"><li>아래 단추를 누르면 주문 내용이 복사됩니다.</li><li>대화창에 붙여 넣어 보내 주세요.</li><li>받으실 곳과 입금 방법을 안내해 드립니다.</li></ol>
                     <a id="buy-btn" href="https://pf.kakao.com/_vxitxaX/chat" target="_blank" rel="noopener" class="block w-full text-center font-bold text-lg py-4" style="background:#fee500;color:#191600">카카오채널로 구매하기</a>
                     <p id="buy-msg" role="status" class="text-sm text-gray-600 mt-3 text-center">배송비 4,500원은 따로 냅니다.</p>
+                    <p class="text-sm text-center mt-4"><a class="underline" href="refund.html">교환·환불 안내</a></p>
                 </div>
                 <div id="ask-box" class="k-note"><p>현재 온라인 결제는 제공하지 않습니다. 위 상품명을 알려 주시면 신청 가능 여부와 비용을 안내해 드립니다.</p><br><a href="contact.html">신청·구매 문의하기 →</a></div>
             </div>

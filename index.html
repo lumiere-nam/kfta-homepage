@@ -54,7 +54,7 @@
     <script src="assets/js/auth.js"></script>
     <script src="assets/js/mobile-nav.js?v=261224" defer></script>
 <link rel="stylesheet" href="assets/kfta-info.css">
-    <link rel="stylesheet" href="assets/kfta-art.css?v=261229">
+    <link rel="stylesheet" href="assets/kfta-art.css?v=261230">
 </head>
 <body class="font-sans text-gray-800 bg-kftaLight antialiased selection:bg-kftaRed selection:text-white">
 
@@ -653,9 +653,10 @@
             <div id="studio" class="flex flex-col lg:flex-row gap-12 lg:gap-16 items-center pt-8 border-t border-kftaBorder/60">
                 <!-- Left: Map Image -->
                 <div class="flex-1 w-full">
-                    <div class="rounded-3xl overflow-hidden shadow-lg border-2 border-white bg-white p-3">
-                        <img src="assets/kfta-location-map-trans.png" alt="KFTA Headquarters Map" class="w-full h-auto object-contain">
-                    </div>
+                    <picture>
+                        <source media="(max-width:640px)" srcset="assets/location-map-m.webp">
+                        <img src="assets/location-map.webp" width="1800" height="1125" alt="한국패션테라피협회 오시는 길 그림 지도. 전대·에버랜드역에서 성산로 667 솔빛마을까지" loading="lazy" class="block w-full h-auto">
+                    </picture>
                 </div>
 
                 <!-- Right: Studio Info & Legal Protection Callout -->
@@ -716,11 +717,12 @@
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
                                 <span>Public Transit</span>
                             </div>
-                            <p class="text-xs text-gray-700 break-keep">
-                                <strong>지하철:</strong> 에버라인 '전대·에버랜드역' 하차<br>
-                                <strong>버스:</strong> '전대3리' 또는 '에버랜드' 하차<br>
-                                <span class="text-gray-500 text-[11px]">(5002, 5700, 1500-2, 66번)</span>
-                            </p>
+                            <ul class="kfta-walk">
+                                <li><span><strong>지하철</strong> 에버라인 전대·에버랜드역</span><b>걸어서 약 14분</b></li>
+                                <li><span><strong>버스</strong> 전대3리 정류장</span><b>걸어서 약 3분</b></li>
+                                <li><span><strong>버스</strong> 에버랜드 정류장</span><b>걸어서 약 20분</b></li>
+                            </ul>
+                            <p class="text-gray-500 text-[11px] mt-2">버스 5002, 5700, 1500-2, 66번</p>
                         </div>
 
                         <!-- Call -->

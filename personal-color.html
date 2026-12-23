@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>퍼스널컬러 찾기 | 한국패션테라피협회</title>
+<title>내 색 찾기 | 한국패션테라피협회</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;color:#202421;background:#fff;font:16px/1.55 'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all;letter-spacing:-.035em}
@@ -15,11 +15,11 @@ button{font:inherit;color:inherit;background:white;border:1px solid #c8ccc9;bord
 button:hover{background:#f5f6f5}
 button:focus-visible{outline:3px solid #b95928;outline-offset:3px}
 .link{font-size:14px;border:0;padding:10px 0}
-.primary{background:#1e332c;color:white;width:100%;padding:17px 22px}
-.primary:hover{background:#345446}
+.primary{background:#0f6f74;color:white;width:100%;padding:17px 22px}
+.primary:hover{background:#0f6f74}
 .hero{display:grid;grid-template-columns:46% 54%;align-items:center;min-height:76vh;padding:50px 0}
 .collection{display:flex;align-items:end;justify-content:center;width:100%}
-.look{display:block;overflow:hidden;filter:drop-shadow(1px 3px 2px #35271922)}.collection .look{background:linear-gradient(#eae7e0,#f2efe9);border-radius:180px 180px 0 0;padding:1.5% 0 0}.collection{gap:2%}.collection svg:nth-child(2){background:#e3ebe5}.hero h1{color:#193d32}
+.look{display:block;overflow:hidden;filter:drop-shadow(1px 3px 2px #35271922)}.collection .look{background:linear-gradient(#eae7e0,#f2efe9);border-radius:180px 180px 0 0;padding:1.5% 0 0}.collection{gap:2%}.collection svg:nth-child(2){background:#e3ebe5}.hero h1{color:#21151a}
 .collection svg{width:33%;height:auto}
 .collection svg:nth-child(2){width:31%;margin:0 -1% 3%}
 .copy{max-width:425px}
@@ -32,12 +32,12 @@ p,small,footer{color:#626963}
 small{display:block;font-size:13px;margin-top:12px}
 footer{border-top:1px solid #dedfdd;padding:18px 0 26px;font-size:12px}
 .panel{max-width:610px;margin:32px auto 45px;text-align:center}
-progress{width:100%;height:3px;border:0;accent-color:#345944;display:block;margin:9px 0 30px;overflow:hidden}
+progress{width:100%;height:3px;border:0;accent-color:#0f6f74;display:block;margin:9px 0 30px;overflow:hidden}
 progress::-webkit-progress-bar{background:#e5e6de}
-progress::-webkit-progress-value{background:#345944}
+progress::-webkit-progress-value{background:#0f6f74}
 .pair,.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0 15px}
 .choice{padding:0;border:0;overflow:hidden}
-.choice[aria-pressed=true]{outline:2px solid #214639;outline-offset:3px}
+.choice[aria-pressed=true]{outline:2px solid #0f6f74;outline-offset:3px}
 .chip{display:block;height:clamp(175px,34vh,350px);margin-bottom:8px}
 .choice b{display:block;padding-bottom:6px}
 .test{display:flex;gap:10px;margin:14px 0}
@@ -49,7 +49,7 @@ dialog::backdrop{background:#19291fe0}
 .strip{display:flex;margin:10px auto 0;max-width:185px}
 .strip i{flex:1;height:18px}
 .grid button{border:1px solid #e7e7e7;padding:14px}
-.grid button:hover{border-color:#214639}
+.grid button:hover{border-color:#0f6f74}
 .grid svg{width:100%;height:260px;margin:0 auto 12px}
 .result{max-width:480px;margin:12px auto}
 .result h2{margin:0}
@@ -80,10 +80,10 @@ footer{font-size:11px;flex-wrap:wrap}progress{margin-bottom:20px}
 .easy h2{font-size:clamp(21px,5vw,29px);margin:22px 0}
 .answer{display:flex;align-items:center;justify-content:space-between;width:100%;padding:16px 20px;margin:10px 0}
 .answer span{font-size:24px;line-height:1;color:#62746b}
-.answer[aria-pressed=true]{background:#edf3ef;border-color:#1e332c}
-.skip,.alternate{margin-top:9px;font-weight:500;color:#52645a;text-decoration:underline;text-underline-offset:4px}
+.answer[aria-pressed=true]{background:#ffe6a8;border-color:#0f6f74}
+.skip,.alternate{margin-top:9px;font-weight:500;color:#21151a;text-decoration:underline;text-underline-offset:4px}
 .neither{width:100%;padding:14px;margin-top:3px;font-size:15px}
-.neither[aria-pressed=true]{background:#edf3ef;border-color:#1e332c}
+.neither[aria-pressed=true]{background:#ffe6a8;border-color:#0f6f74}
 .skip[aria-pressed=true]{font-weight:bold}
 .compare{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .compare .answer{display:block;text-align:center;font-size:15px;padding:4px 4px 18px}
@@ -98,54 +98,54 @@ footer{font-size:11px;flex-wrap:wrap}progress{margin-bottom:20px}
 .combo{display:flex;align-items:center;margin:16px 0;font-size:13px;gap:20px}
 .combo strong{font:600 14px sans-serif}
 .combo>div{flex:1}.combo .strip{max-width:none;margin:0 0 4px}.combo i{height:32px}.combo i:first-child{flex:2}
-.continue{margin-top:18px;text-decoration:none;font-size:clamp(15px,4vw,18px);font-weight:bold;border-radius:6px}.panel>.primary:last-of-type:is(button){background:transparent;color:#314a40;border:1px solid #bec8c1}.colorCover{max-width:380px;margin:auto;text-align:center;padding:0 0 24px}.colorCover h2{margin:12px 0;font-size:30px}.bands{display:flex;height:20px;margin:10px 0}.bands i{flex:1}.colorCover a,.colorCover .go{display:flex;justify-content:space-between;margin:14px auto 0;background:#222;color:white;font-weight:bold;padding:15px 18px;font-size:16px;width:100%;text-decoration:none;border-radius:7px;box-sizing:border-box}@media print{.colorCover{display:none}}
+.continue{margin-top:18px;text-decoration:none;font-size:clamp(15px,4vw,18px);font-weight:bold;border-radius:6px}.panel>.primary:last-of-type:is(button){background:transparent;color:#21151a;border:1px solid #bec8c1}.colorCover{max-width:380px;margin:auto;text-align:center;padding:0 0 24px}.colorCover h2{margin:12px 0;font-size:30px}.bands{display:flex;height:20px;margin:10px 0}.bands i{flex:1}.colorCover a,.colorCover .go{display:flex;justify-content:space-between;margin:14px auto 0;background:#222;color:white;font-weight:bold;padding:15px 18px;font-size:16px;width:100%;text-decoration:none;border-radius:7px;box-sizing:border-box}@media print{.colorCover{display:none}}
 @media screen{.colorCover+.eyebrow,.colorCover~.result>h2{display:none}}.easy canvas,.easy svg,.tone{display:block;width:100%;margin:0 auto 12px;border-radius:5px}
 .easy canvas{width:86%;margin-top:12px}
 .easy h2{margin:20px 0 8px}
 .easy p{font-size:15px;margin:0 0 18px}
 .tone{height:clamp(110px,24vh,195px)}
 .enlarge{justify-content:center;margin-bottom:7px;font-size:15px}
-.pad button[aria-pressed=true]{outline:2px solid #204435}
+.pad button[aria-pressed=true]{outline:2px solid #0f6f74}
 .pad .test button{background:var(--tone);color:var(--ink)}
 .words .answer{justify-content:center}.easy h2{max-width:16em;margin-inline:auto;text-wrap:balance}.grid .strip{display:flex;height:12px;margin-top:9px}.grid .strip i{flex:1}
-.season{background:#f7f6f1;border-radius:18px;padding:22px 12px;color:#203e33}
+.season{background:#f7f6f1;border-radius:18px;padding:22px 12px;color:#21151a}
 .season .wheel{display:grid;place-items:center;width:156px;aspect-ratio:1;border-radius:50%;margin:14px auto;background:linear-gradient(90deg,var(--a) 50%,var(--b) 50%)}
 .season .wheel h2{display:grid;place-content:center;background:#fffefa;width:116px;height:116px;border-radius:50%;font-size:21px;margin:0;letter-spacing:-.05em}
 .season .wheel em{font:italic 14px Georgia;letter-spacing:0;display:block;margin-top:3px}
 .season strong{font-size:20px}.season p{margin:6px auto 0;max-width:400px}
 .panel .season+.grid{margin-top:12px}
-.grid .shade{display:block;font-size:14px;font-weight:400;color:#52645c}
-.programs{margin:20px auto;padding:18px 20px 8px;text-align:left;background:#f3f6f3;border-radius:14px}
-.programs b{font-size:14px;color:#486456;display:block;padding-bottom:10px}
-.programs a{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #d6dfd9;padding:14px 0;color:#1f3b30;text-decoration:none;font-weight:700}
+.grid .shade{display:block;font-size:14px;font-weight:400;color:#21151a}
+.programs{margin:20px auto;padding:18px 20px 8px;text-align:left;background:#ffefc4;border-radius:14px}
+.programs b{font-size:14px;color:#21151a;display:block;padding-bottom:10px}
+.programs a{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #d6dfd9;padding:14px 0;color:#21151a;text-decoration:none;font-weight:700}
 .programs a:after{content:'↗'}.programs a:hover{text-decoration:underline}
-.test .share{background:#e4eee7;color:#1b4234}
+.test .share{background:#ffe6a8;color:#21151a}
 #shareNote:not(:empty){display:block;font-size:14px;margin:10px}
 @media print{.programs,#shareNote{display:none}}
 .pickLook{display:flex;flex-direction:column;gap:6px}
 .pickLook .pickPalette{position:relative;width:100%;flex:1}
-.pickPalette[aria-pressed=true]{border-color:#214639;box-shadow:inset 0 0 0 2px #214639;background:#f3f8f5}
-.pickPalette[aria-pressed=true]::after{content:'✓';position:absolute;right:7px;top:7px;border-radius:50%;width:25px;line-height:25px;background:#214639;color:white}
-.grid .moreTips{padding:9px 0;font-size:14px;color:#365948;border:0;text-decoration:underline;text-underline-offset:4px}
+.pickPalette[aria-pressed=true]{border-color:#0f6f74;box-shadow:inset 0 0 0 2px #0f6f74;background:#ffefc4}
+.pickPalette[aria-pressed=true]::after{content:'✓';position:absolute;right:7px;top:7px;border-radius:50%;width:25px;line-height:25px;background:#0f6f74;color:white}
+.grid .moreTips{padding:9px 0;font-size:14px;color:#21151a;border:0;text-decoration:underline;text-underline-offset:4px}
 #goCloset{justify-content:center;border-radius:6px;margin:0;text-decoration:none;font-weight:700}
-#goCloset[aria-disabled=true]{background:#e2e9e5;color:#41564c;cursor:default}
+#goCloset[aria-disabled=true]{background:#eee2c9;color:#41564c;cursor:default}
 .reviewNav button:first-child{flex:1.55}
 .responses{margin:18px 0}
 .responses button{display:flex;align-items:center;text-align:left;justify-content:space-between;width:100%;border:0;border-top:1px solid #dedfd9;border-radius:0;padding:14px 4px;gap:15px;font-size:15px;font-weight:400}
-.responses strong{display:block;color:#214639;margin-top:5px;font-size:17px}
+.responses strong{display:block;color:#0f6f74;margin-top:5px;font-size:17px}
 .responses u{flex:none;font-size:14px}
 @media print{#goCloset,.moreTips{display:none}}
 .resultTools button:disabled{color:#606963;background:#f5f6f5;cursor:default}
-.panel .reviewNav button{flex:1;background:transparent;border:0;color:#365348;text-decoration:underline;text-underline-offset:4px}
+.panel .reviewNav button{flex:1;background:transparent;border:0;color:#21151a;text-decoration:underline;text-underline-offset:4px}
 .reviewNav{margin:0}
-</style>
-<header><div><strong>KFTA</strong> 한국패션테라피협회</div><button class="link" id="nav"></button></header>
+</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css"><link rel="stylesheet" href="assets/kfta-app.css?v=1">
+<header><a class="lg" href="index.html" aria-label="한국패션테라피협회 홈페이지"><img src="assets/kfta-logo-real.png" alt="한국패션테라피협회" width="161" height="44"></a><button class="link" id="nav"></button></header>
 <main id="app" tabindex="-1" style="outline:none"></main>
-<footer><span>© 한국패션테라피협회</span><span>퍼스널컬러 스타일링 자가진단</span></footer>
+<footer><span>© 한국패션테라피협회</span><span>내 색 찾기</span></footer>
 <dialog id="viewer"><div id="field"></div><div class="pad"><p><b id="checkPoint"></b><br>거울 앞에서 화면을 턱 아래에 대고<br>두 색을 번갈아 눌러 보세요.</p>
 <div class="test"><button onclick="showColor(0)" id="a"></button><button onclick="showColor(1)" id="b"></button></div>
 <button class="primary" onclick="viewer.close()">닫고 색 고르기 <span>✓</span></button></div></dialog>
-<script src="assets/js/kfta-research.js?v=1"></script>
+<script src="assets/js/kfta-research.js?v=2"></script>
 <script>
 const types=[
 ['봄 라이트','Spring Light','햇살처럼 가벼운 복숭아빛','크림 블라우스와 베이지 팬츠에 피치색 가방을 더해 보세요.|얇은 실크 소재가 은은한 광택을 더해 줘요.','크림 FFF0CA|피치 FFB995|살구 FFCE8E|레몬 FFE488|민트 9DE3C2|하늘 9FDCE9'],
@@ -201,11 +201,11 @@ function collection(){
 }
 function home(){
  screen=home
- render(`<section class="hero"><div class="copy"><div class="eyebrow">KFTA &nbsp; / &nbsp; COLOR CLOSET</div>
- <h1>퍼스널컬러 자가진단</h1>
- <p>평소 모습과 거울 속 얼굴빛을 살펴보세요.<br>나와 가까운 색을 찾아 옷과 소품에 매치해 봐요.</p>
- <button class="primary" onclick="start(true)">내 색 찾기 시작 <span>10문항 &nbsp; →</span></button>
- <button class="link alternate" onclick="start(false)">거울로만 비교하기 · 2문항 ↗</button></div>${collection()}</section>`,'8타입 보기 ↗',gallery)
+ render(`<section class="hero"><div class="copy"><div class="eyebrow">무료 테스트</div>
+ <h1>내 색 <br>찾기</h1>
+ <p>열 가지만 고르면<br>나와 가까운 색을 알려 드려요.</p>
+ <button class="primary" onclick="start(true)">시작하기 <span>→</span></button>
+ <button class="link alternate" onclick="start(false)">거울로만 비교하기 · 2문항</button></div><div class="faces">${['n_f3','n_s1','n_m1','n_f4'].map(n=>`<img src="assets/art/${n}.webp" alt="">`).join('')}</div></section>`,'8타입 보기 ↗',gallery)
 }
 const captions=["크림 블라우스 · 베이지 팬츠 · 피치 백", "다홍 티셔츠 · 바닐라 스커트 · 캐러멜 백", "소라 셔츠 · 회색 팬츠 · 화이트 백", "로즈 톱 · 회색 스커트 · 모브 백", "오트밀 셔츠 · 올리브 팬츠 · 카멜 백", "숲색 니트 · 브라운 스커트 · 벽돌색 백", "코발트 셔츠 · 블랙 팬츠 · 체리 백", "아이스 니트 · 블랙 팬츠 · 와인 백"]
 function outfit(i){
@@ -242,6 +242,9 @@ const questions=[
 ]
 let firstStep=0
 function start(mode){
+ if(window.KFTAResearch)KFTAResearch.ask(()=>begin(mode));else begin(mode)
+}
+function begin(mode){
  chosenLook=null;reviewing=false;easy=mode; answers=[]; firstStep=mode?0:questions.findIndex(q=>q.kind==='mirror');step=firstStep;quiz()
 }
 function illustration(q,i){
@@ -313,7 +316,7 @@ const seasons=[
 const shades=['부드러운 피치','경쾌한 코랄','맑은 소라색','차분한 블루 그레이','편안한 올리브','깊은 청록','선명한 체리','짙은 와인']
 function seasonCard(i){
  const k=Math.floor(i/2),[en,title,tip]=seasons[k],a=types[k*2],b=types[k*2+1],j=[1,3,4,1][k]
- return `<div class="season"><div class="eyebrow">KFTA · 퍼스널컬러 자가진단</div>
+ return `<div class="season"><div class="eyebrow">나와 가까운 색</div>
  <div class="wheel" style="--a:${a.colors[j][1]};--b:${b.colors[j][1]}"><h2>${a.name.split(' ')[0]} ${a.tone}<em>${en}</em></h2></div>
  <strong>${title}</strong><p>${tip}</p></div>`
 }
@@ -360,7 +363,7 @@ function reviewAnswers(){
   const n=firstStep+k,v=answers[n]
   return `<button onclick="step=${n};reviewing=true;quiz()"><span>${k+1}. ${q.title}<strong>${v==null?'건너뜀':q.options[v]}</strong></span><u>수정</u></button>`
  }).join('')
- render(`<section class="panel"><h2>내가 고른 답</h2><p>바꾸고 싶은 답을 누르세요.</p><div class="responses">${rows}</div><button class="primary" onclick="finish()">진단 결과 보기 <span>→</span></button><button class="link skip" onclick="home()">처음으로</button></section>`,'← 진단 결과',finish)
+ render(`<section class="panel"><h2>내가 고른 답</h2><p>바꾸고 싶은 답을 누르세요.</p><div class="responses">${rows}</div><button class="primary" onclick="finish()">결과 보기 <span>→</span></button><button class="link skip" onclick="home()">처음으로</button></section>`,'← 결과',finish)
 }
 let chosenLook=null
 function selectLook(i){
@@ -372,8 +375,9 @@ function selectLook(i){
  go.href=closetUrl(i)
  go.removeAttribute('aria-disabled')
  go.setAttribute('aria-label',types[i].name+' 내 코디 완성하기')
+ if(answers.length===questions.length)window.KFTAResearch?.hold('color',researchData(candidates(answers)))
 }
-// 참여하기를 누른 사람의 답만, 이름 없이 넘긴다.
+// 동의한 사람의 답만, 이름 없이 넘긴다.
 function researchData(ids){
  const keys=['hair','eyes','sun','skin','metal','lip','tee','word','mirror1','mirror2'],d={season:ids.length>2?'정하지 못함':types[ids[0]].name.split(' ')[0]+' '+types[ids[0]].tone,palette:chosenLook===null?'':types[chosenLook].name}
  questions.forEach((q,i)=>{d[keys[i]]=answers[i]==null?'':q.options[answers[i]]})
@@ -393,9 +397,9 @@ function finish(){
  ${resultTools()}
  <div class="test reviewNav"><button onclick="reviewAnswers()">내 답 확인·수정</button><button onclick="home()">처음으로</button></div>
  ${programLinks()}</section>`,'← 내 답 확인·수정',reviewAnswers)
- window.KFTAResearch?.mount(app.querySelector('.programs'),'color',()=>researchData(ids))
  if(ids.includes(chosenLook))selectLook(chosenLook)
  else chosenLook=null
+ window.KFTAResearch?.hold('color',researchData(ids))
 }
 function showColor(i){
  $('checkPoint').textContent=questions[step].title
@@ -434,7 +438,7 @@ function result(i,personal,fromList=false,shared=false){
  ${styling(i)}
  ${fromList?'<button class="link skip" onclick="reviewAnswers()">내 답 확인·수정</button>':''}
  ${programLinks()}
- <div class="test"><button onclick="gallery()">8타입 보기</button><button onclick="start(true)">${fromList?'다시 진단하기':'내 색 찾기 시작'}</button></div>
+ <div class="test"><button onclick="gallery()">8타입 보기</button><button onclick="start(true)">${fromList?'다시 찾기':'내 색 찾기 시작'}</button></div>
  <button class="primary" onclick="home()">${personal?'다시 하기':'처음으로'} <span>→</span></button><small>${fromList?'자가 체크로 살펴보는 참고용 팔레트예요.':'조명과 화면에 따라 달라지는 참고 결과예요.'}</small></section>`,personal?'← 응답 수정':'← 목록으로',personal?edit:fromList?finish:gallery)
 }
 const paletteCodes={

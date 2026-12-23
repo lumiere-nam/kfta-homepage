@@ -1048,12 +1048,12 @@ function syncBookAction(){
  add.querySelector('span').textContent=label
  add.title=label;add.setAttribute('aria-label',label)
 }
-// 참여하기를 누른 사람의 코디만, 이름 없이 넘긴다.
-function researchCard(note,o){
+// 동의한 사람의 코디만, 이름 없이 넘긴다.
+function researchCard(o){
  const f=o.fit,t=types[o.type],cut=i=>collections[i][f.cut[i]],hue=i=>cut(i)==='없음'?'':t.colors[f.hues[i]][0]
  const items=Object.entries(f.extras||{}).filter(([,v])=>v[0]).map(([k,v])=>groups[k][0]+' '+groups[k][v[0]])
  if(cut(4)!=='없음')items.unshift(cut(4))
- window.KFTAResearch?.mount(note,'closet',()=>({line:o.sex?'남성복':'여성복',style:names[o.style],palette:t.name,top:cut(0),topColor:hue(0),outer:cut(1),outerColor:hue(1),bottom:cut(2),bottomColor:hue(2),shoes:cut(3),shoesColor:hue(3),items:items.join(', ')}))
+ window.KFTAResearch?.hold('closet',{line:o.sex?'남성복':'여성복',style:names[o.style],palette:t.name,top:cut(0),topColor:hue(0),outer:cut(1),outerColor:hue(1),bottom:cut(2),bottomColor:hue(2),shoes:cut(3),shoesColor:hue(3),items:items.join(', ')},1500)
 }
 function keepLook(){
  const saved=currentBookLook()
@@ -1071,7 +1071,7 @@ function keepLook(){
   outfits.unshift(saved)
   bookCount('saved');bookCount('style'+saved.sex+saved.style)
   const ok=storeLooks()
-  if(note?.isConnected)researchCard(note,saved)
+  researchCard(saved)
   feedback(ok?'내 스타일북에 담았어요.':'이 창에만 담았어요. 이미지로도 저장해 주세요.',ok)
  })
 }

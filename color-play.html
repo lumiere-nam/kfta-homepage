@@ -354,6 +354,13 @@ body:has(.paperCover) header{padding-left:55px;padding-right:55px}
  .spaceList svg,#atelier .spaceList .sampleRoom{height:10svh;margin-bottom:4px}
  .spacePicker h2{font-size:17px;margin:4px 0 10px}
 }
+.wardrobe .beautyTabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:10px 0 14px}
+.wardrobe .beautyTabs button{padding:12px 0;font-size:14px;font-weight:700;white-space:nowrap;letter-spacing:-.04em}
+.wardrobe .tones svg{height:auto;aspect-ratio:74/42}
+.wardrobe .tones button{padding:4px 4px 0;overflow:hidden}
+.wardrobe .tones span{display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;margin:7px 0 8px;letter-spacing:-.03em;white-space:nowrap}
+.wardrobe .tones i{flex:none;width:14px;height:14px;border-radius:50%}
+@media(max-width:740px){.wardrobe .beautyTabs button{font-size:13px}.wardrobe .tones span{font-size:12px;gap:4px}.wardrobe .tones i{width:11px;height:11px}}
 .wardrobe .linerOff{display:block;width:100%;margin:12px 0;padding:12px;border:1px solid #a4b6ad;border-radius:10px;background:white;color:#0f6f74;font-size:15px;font-weight:700}
 .wardrobe .linerOff[aria-pressed=true]{background:#0f6f74;color:white;outline:none}
 .studioLight{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -1373,7 +1380,7 @@ async function save(btn){
  }catch(e){btn.textContent='다시 저장하기'}finally{btn.disabled=false}
 }
 </script>
-<script src="assets/js/kfta-research.js?v=2"></script><script src="assets/closet/fitting.js?v=28"></script>
+<script src="assets/js/kfta-research.js?v=2"></script><script src="assets/closet/fitting.js?v=29"></script>
 <script>
 filterPink(new URLSearchParams(location.search).get('pink')==='0')
 const returnStyle=new URLSearchParams(location.search).get('outfit')

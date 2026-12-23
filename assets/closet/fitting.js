@@ -11,6 +11,24 @@ const makeupLooks=[
  ['소프트 스모키','#965654','#a554453a','#423244b0',2.6],
  ['클래식 레드','#bd1424','#e75e4c36','#8f5e403f',2.1]
 ]
+// [이름, 색, 분홍 계열인지]
+const cosmetics={
+ lipColor:{name:'립스틱',off:'#b66e60',list:[['살구빛','#ef785c'],['주황빛 빨강','#ee512e'],['연한 분홍','#f487a1',1],['차분한 장미','#bb586e',1],['로즈 베이지','#ba6755'],['벽돌색','#ac3624'],['체리색','#cf1238'],['와인색','#861935'],['초콜릿 브라운','#6f3328']]},
+ blush:{name:'블러셔',off:'#00000000',list:[['연한 살구','#f79a6c8c'],['산호색','#f4664a80'],['벚꽃색','#f58cab8c',1],['말린 장미','#c4607280',1],['살구 베이지','#cf835a80'],['진한 살구','#dc6a3a85'],['선명한 분홍','#ea3f7f73',1],['자줏빛 분홍','#b03a6c73',1],['황토빛 브라운','#a65a3480']]},
+ shadow:{name:'아이섀도',off:'#00000000',list:[['샴페인 베이지','#d6a878b0'],['복숭아빛 금색','#e39a5cb8'],['연보라','#a98bd0b0'],['회갈색','#8a7268b8'],['연한 갈색','#a8734fb8'],['구릿빛 갈색','#9a4f28c0'],['은회색','#7f8798c0'],['자줏빛 갈색','#6e3550c0'],['짙은 초록','#2f6b58b8']]}
+}
+const cosmeticKeys=['lipColor','blush','shadow']
+function cosmeticPanel(key){
+ const {name,off,list}=cosmetics[key]
+ const now=fit[key]??makeupLooks[fit.makeup??0][key==='blush'?2:3]
+ return `<button class="linerOff" aria-pressed="${now===off}" onclick="setCosmetic('${key}','${off}')">${now===off?'✓':'⊘'} ${name} 안 함</button>
+ <div class="sets cosmetics tones">${list.filter(v=>!(noPink&&v[2])).map(([label,color],i)=>`<button aria-pressed="${now===color}" onclick="setCosmetic('${key}','${color}')">${uniqueArt({...fit,[key]:color},key==='lipColor'?'138 88 44 27':key==='blush'?'121 62 78 50':'123 57 74 37',6,key+i)}<span><i style="background:${color.slice(0,7)}"></i>${label}</span></button>`).join('')}</div>`
+}
+function setCosmetic(key,color){
+ fit[key]=color
+ if(key==='lipColor'&&!fit.makeup)fit.baseLip=color
+ refreshFit()
+}
 const poses=['정면','한 손 허리에','손 흔들기','양손 허리에']
 function stylingCards(){
  const makeup=category===10
@@ -19,7 +37,7 @@ function stylingCards(){
  const list=makeup?makeupLooks.map(v=>v[0]):poses
  return `<div class="sets variations ${makeup?'cosmetics':''}">${list.map((label,i)=>{
   const f={...model}
-  if(makeup){f.makeup=i;f.lipColor=makeupLooks[i][1]??fit.baseLip??fit.lipColor}
+  if(makeup){delete f.blush;delete f.shadow;f.makeup=i;f.lipColor=makeupLooks[i][1]??fit.baseLip??fit.lipColor}
   else f.pose=i
   const art=uniqueArt(f,makeup?'101 14 118 122':'0 -6 320 716',makeup?6:-1,'choice'+category+'n'+i)
   return `<button aria-pressed="${(fit[makeup?'makeup':'pose']??0)===i}" onclick="applyStyle(${i})">${art}<span>${label}</span></button>`
@@ -28,6 +46,7 @@ function stylingCards(){
 function applyStyle(i){
  if(category===10){
   if(!fit.makeup)fit.baseLip=fit.lipColor
+  delete fit.blush;delete fit.shadow
   fit.makeup=i
   fit.lipColor=makeupLooks[i][1]??fit.baseLip
  }else fit.pose=i
@@ -220,8 +239,9 @@ function piecePanel(){
  <div class="dcuts details">${groups[slot].map((name,i)=>`<button aria-pressed="${i===n}" ${i?`data-piece="${i}"`:''} onclick="if(!this.dataset.dragged)setPiece(0,${i})">${i?pieceArt(slot,i,h):icon('cross')}<span>${i?name:'빼기'}</span></button>`).join('')}</div>`
 }
 function beautyTools(){
- const tabsBar=tabs(['메이크업','아이라이너'],makeTab,'beautyTab')
+ const tabsBar=tabs(['한 번에','립스틱','블러셔','아이섀도','아이라이너'],makeTab,'beautyTab').replace('pills','pills beautyTabs')
  if(!makeTab)return tabsBar+stylingCards()
+ if(makeTab<4)return tabsBar+cosmeticPanel(cosmeticKeys[makeTab-1])
  const off=fit.liner===1
  const toggle=`<button class="linerOff" aria-pressed="${off}" onclick="fit.liner=1;refreshFit()">${off?'✓':'⊘'} 아이라이너 안 함</button>`
  return tabsBar+toggle+`<div class="paletteDots inks" ${off?'style="display:none"':''} >${inks.map((v,i)=>`<button style="background:${v}" aria-label="${['블랙','브라운','그레이','버건디','네이비','딥 그린'][i]}" aria-pressed="${(fit.ink??0)===i}" onclick="fit.ink=${i};refreshFit()"></button>`).join('')}</div>
@@ -363,7 +383,7 @@ function plate(state,view='0 0 320 710',only=-1){
  'L190 92L174 115L146 115L130 92Z'
  ][shape]
  const shapeWidth=[1,1.1,1.08,.92,1.04,1,1.02,1.09,.96,1,1.08,.97][shape]
- const [, ,blush,shadow,liner]=makeupLooks[state.makeup??0]
+ const [, ,setBlush,setShadow,liner]=makeupLooks[state.makeup??0],blush=state.blush??setBlush,shadow=state.shadow??setShadow
  const face=`<g transform="translate(160 106) scale(${(male?1.06:1)*shapeWidth} 1) translate(-160 -106)">`+
  duo(path('M130 77Q118 65 126 87Q128 93 133 90',f))+
  cloth('M129 59Q129 30 159 30Q193 30 191 64'+jaw,f)+
@@ -975,6 +995,7 @@ let outfits=[],shut=false
 function validLook(o){
  const f=o?.fit,valid=(i,n)=>Number.isInteger(i)&&i>=0&&i<n
  return f&&valid(f.scene??3,6)&&valid(f.light??0,4)&&valid(f.wall??1,17)&&valid(f.liner??0,lines.length)&&valid(f.ink??0,inks.length)
+ &&['blush','shadow'].every(k=>f[k]===undefined||/^#[a-f0-9]{8}$/i.test(f[k]))
  &&(!f.extras||Object.entries(f.extras).every(([key,v])=>valid(+key,groups.length)&&Array.isArray(v)&&valid(v[0],groups[key].length)&&valid(v[1],17)&&Number.isInteger(v[2])&&v[2]>=65&&v[2]<=155))
  &&(!f.legacy||Array.isArray(f.legacy)&&f.legacy.length===5&&f.legacy.every(v=>v===null||valid(v,12)))&&valid(o.type,8)&&valid(o.sex,2)&&valid(f.shape,faces.length)&&valid(f.cm,206)&&f.cm>=140&&valid(f.print??0,4)&&valid(f.pose??0,poses.length)&&valid(f.makeup??0,makeupLooks.length)&&(!('baseLip' in f)||/^#[a-f0-9]{6}$/i.test(f.baseLip))
  &&[f.skin,f.hair,f.eye,f.lipColor].every(v=>typeof v==='string'&&/^#[a-f0-9]{6}$/i.test(v))

@@ -147,14 +147,14 @@ footer{font-size:11px;flex-wrap:wrap}progress{margin-bottom:20px}
 .resultTools button:disabled{color:#606963;background:#f5f6f5;cursor:default}
 .panel .reviewNav button{flex:1;background:transparent;border:0;color:#21151a;text-decoration:underline;text-underline-offset:4px}
 .reviewNav{margin:0}
-</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css"><link rel="stylesheet" href="assets/kfta-app.css?v=1">
+</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css"><link rel="stylesheet" href="assets/kfta-app.css?v=2">
 <header><a class="lg" href="index.html" aria-label="한국패션테라피협회 홈페이지"><img src="assets/kfta-logo-real.png" alt="한국패션테라피협회" width="161" height="44"></a><button class="link" id="nav"></button></header>
 <main id="app" tabindex="-1" style="outline:none"></main>
 <footer><span>© 한국패션테라피협회</span><span>내 색 찾기</span></footer>
 <dialog id="viewer"><div id="field"></div><div class="pad"><p><b id="checkPoint"></b><br>거울 앞에서 화면을 턱 아래에 대고<br>두 색을 번갈아 눌러 보세요.</p>
 <div class="test"><button onclick="showColor(0)" id="a"></button><button onclick="showColor(1)" id="b"></button></div>
 <button class="primary" onclick="viewer.close()">닫고 색 고르기 <span>✓</span></button></div></dialog>
-<script src="assets/js/kfta-research.js?v=2"></script>
+<script src="assets/js/kfta-research.js?v=3"></script>
 <script>
 const types=[
 ['봄 라이트','Spring Light','햇살처럼 가벼운 복숭아빛','크림 블라우스와 베이지 팬츠에 피치색 가방을 더해 보세요.|얇은 실크 소재가 은은한 광택을 더해 줘요.','크림 FFF0CA|피치 FFB995|살구 FFCE8E|레몬 FFE488|민트 9DE3C2|하늘 9FDCE9'],
@@ -251,7 +251,7 @@ const questions=[
 ]
 let firstStep=0
 function start(mode){
- if(window.KFTAResearch)KFTAResearch.ask(()=>begin(mode));else begin(mode)
+ if(window.KFTAResearch)KFTAResearch.ask(()=>{KFTAResearch.count('color.start');begin(mode)});else begin(mode)
 }
 function begin(mode){
  chosenLook=null;reviewing=false;easy=mode; answers=[]; firstStep=mode?0:questions.findIndex(q=>q.kind==='mirror');step=firstStep;quiz()
@@ -405,7 +405,10 @@ function finish(){
  <a class="primary" id="goCloset" aria-disabled="true" onclick="if(chosenLook!==null)rememberPalette(chosenLook)">내 코디 완성하기 →</a>
  ${resultTools()}
  <div class="test reviewNav"><button onclick="reviewAnswers()">내 답 확인·수정</button><button onclick="home()">처음으로</button></div>
+ <div id="krReview"></div>
  ${programLinks()}</section>`,'← 내 답 확인·수정',reviewAnswers)
+ window.KFTAResearch?.count('color.finish')
+ window.KFTAResearch?.review('color',$('krReview'))
  if(ids.includes(chosenLook))selectLook(chosenLook)
  else chosenLook=null
  window.KFTAResearch?.hold('color',researchData(ids))

@@ -854,7 +854,7 @@ function refreshFit(){
  ${sceneId===2?'<div class="doors" onclick="wardrobeDoor()"><i></i><i></i></div>':''}</div>
  ${sceneId===2?tool('closet','옷장 닫기','wardrobeDoor()','doorSwitch'):''}${choosingSpace?'':tool(bust?'shrink':'zoom',bust?'전신 보기':'상반신 보기','bust=!bust;refreshFit()','zoom')}
  <div class="shelfActions">${tool('heart','스타일북에 담기','keepLook()','addBook')}${tool('closet','스타일북 보기 ('+outfits.length+')','shelf()','viewBook')}${choosingSpace?'':tool('undo','처음 옷','resetFit()')}${tool('print','인쇄','printDoll()','printDoll')}${choosingSpace?'':tool('save','이미지 저장','exportFit(this)','downloadFit')}</div>
- ${choosingSpace?'':'<button class="filmBtn nextSpace" onclick="spaceStep(true)">코디 완성 · 공간 선택 →</button>'}<div id="kept" role="status"></div>
+ ${choosingSpace?'':'<button class="filmBtn nextSpace" onclick="spaceStep(true)">코디 완성 · 공간 선택 →</button>'}<div id="kept" role="status"></div><div id="krReview"></div>
  </div>${choosingSpace?sceneButtons():`<div class="wardrobe">${menu([8,0,1,2,3,4])}${menu([6,5,7,9,10])}${closetControls()}</div>`}</div>`
  bindDoll(target)
  syncBookAction()
@@ -1093,6 +1093,8 @@ function keepLook(){
   bookCount('saved');bookCount('style'+saved.sex+saved.style)
   const ok=storeLooks()
   researchCard(saved)
+  window.KFTAResearch?.count('closet.save')
+  window.KFTAResearch?.review('closet',document.getElementById('krReview'))
   feedback(ok?'내 스타일북에 담았어요.':'이 창에만 담았어요. 이미지로도 저장해 주세요.',ok)
  })
 }

@@ -530,7 +530,7 @@ main:has(.edition){max-width:960px;padding:0 0 22px}
  #atelier .finished .shelfActions .viewBook .ico{display:none}
 }
 @media(max-width:360px){#atelier .finished .shelfActions .addBook .ico{display:none}}
-</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css"><link rel="stylesheet" href="assets/kfta-app.css?v=1">
+</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css"><link rel="stylesheet" href="assets/kfta-app.css?v=2">
 <header><button id="homeBtn" onclick="goHome()" aria-label="홈"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 11L12 2L22 11M5 8V21H10V15H14V21H19V8"/></svg>홈</button><a class="lg" href="index.html" aria-label="한국패션테라피협회 홈페이지"><img src="assets/kfta-logo-real.png" alt="한국패션테라피협회" width="161" height="44"></a><button id="nav">8타입 보기 ↗</button></header>
 <main id="app" tabindex="-1"></main>
 <footer><span>COLOR CLOSET　/　KFTA</span><span>사진·이름 없이 참여</span></footer>
@@ -1083,7 +1083,7 @@ function gender(i){
  male=i;style=catalogs[i][0];hasStyle=false;home()
 }
 function choose(k){
- if(window.KFTAResearch)KFTAResearch.ask(()=>pickStyle(k));else pickStyle(k)
+ if(window.KFTAResearch)KFTAResearch.ask(()=>{KFTAResearch.count('closet.start');pickStyle(k)});else pickStyle(k)
 }
 function pickStyle(k){
  style=k;hasStyle=true;home()
@@ -1133,7 +1133,7 @@ function paletteStep(open=false){
  <div id="allPalettes" ${carried>=0?'hidden':''}><div class="paletteChoices">${cards}</div></div>
  ${carried>=0?`<div class="lookActions">
  <button class="chosenPalette" onclick="togglePalettes()" aria-controls="allPalettes" aria-expanded="false">${types[carried].name}${fullPalette(carried)}<span class="changeTone">색 변경</span></button>
- <button class="go" onclick="applyPalette(carried);start(carried,true);window.KFTAResearch?.ask(()=>{})">다음 <span>→</span></button>
+ <button class="go" onclick="applyPalette(carried);start(carried,true);window.KFTAResearch?.ask(()=>KFTAResearch.count('closet.start'))">다음 <span>→</span></button>
  </div>`:''}</div>
  <details class="phoneQR" ${checkedColor?'hidden':''}><summary>휴대폰으로 내 색 찾기 · QR</summary>
  <img width="190" height="190" alt="내 색 찾기 QR" src="${diagnosisCodes[key]}"></details></section>`
@@ -1389,7 +1389,7 @@ async function save(btn){
  }catch(e){btn.textContent='다시 저장하기'}finally{btn.disabled=false}
 }
 </script>
-<script src="assets/js/kfta-research.js?v=2"></script><script src="assets/closet/fitting.js?v=29"></script>
+<script src="assets/js/kfta-research.js?v=3"></script><script src="assets/closet/fitting.js?v=30"></script>
 <script>
 filterPink(new URLSearchParams(location.search).get('pink')==='0')
 const returnStyle=new URLSearchParams(location.search).get('outfit')

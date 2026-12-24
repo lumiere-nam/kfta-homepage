@@ -530,7 +530,18 @@ main:has(.edition){max-width:960px;padding:0 0 22px}
  #atelier .finished .shelfActions .viewBook .ico{display:none}
 }
 @media(max-width:360px){#atelier .finished .shelfActions .addBook .ico{display:none}}
-</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css"><link rel="stylesheet" href="assets/kfta-app.css?v=3">
+/* 남성복: 셔츠·넥타이·벨트·시계 */
+.wardrobe .gentTabs{grid-template-columns:repeat(6,minmax(0,1fr))}.gentTabs svg{height:52px;border-radius:6px}.gentTabs button{font-weight:700}
+.wardrobe .gentTabs~.iconTabs{grid-template-columns:repeat(6,minmax(0,1fr))}.wardrobe .iconTabs.gentTabs+.iconTabs button{background:#fff}.wardrobe .iconTabs.gentTabs+.iconTabs svg{width:100%;height:40px}
+.flatBox svg{display:block;width:100%;height:auto;border-radius:12px;margin:4px 0 12px}.moods span{font-size:12px;opacity:.75}.moods b{display:block;font-size:13px;line-height:1.3}.wardrobe .sets.moods{grid-template-columns:repeat(3,minmax(0,1fr))}.suitGo{width:100%;margin:4px 0 10px}.shoeBox{background:#efe6d8;border-radius:12px;padding:14px 12px 16px;text-align:center;margin:4px 0 12px}.shoeBox svg{display:block;width:min(100%,280px);height:auto;margin:0 auto 6px}.shoeBox b{display:block;font-size:18px}.shoeBox span{font-size:15px}.matchBelt{min-height:46px;border:1px solid #21151a;border-radius:10px;background:#fff;font-size:15px;font-weight:700}.moodNote{margin:10px 2px 16px;padding:12px 14px;background:#fff;border-radius:10px;font-size:15px;line-height:1.55}.moodNote b{display:block}
+.sexPick{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:620px;margin:18px auto}.sexPick button{display:grid;justify-items:center;padding:0 0 16px;background:#fffdf6;border:2px solid #21151a;border-radius:0;overflow:hidden}.sexPick i{display:block;width:100%;background:#d9542b;margin-bottom:12px}.sexPick button+button i{background:#0f6f74}.sexPick svg{display:block;height:min(48svh,440px);width:100%;margin-top:14px}.sexPick b{font-size:24px}.sexPick span{font-size:14px;padding:4px 6px 0;word-break:keep-all}
+.carHead{margin:18px 0 8px}.carList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.carList button{background:#fff;border-radius:10px;padding:8px 4px;font-size:14px;border:1px solid #c9c2b8}.carList button[aria-pressed=true]{outline:3px solid #0f6f74}.carList svg{display:block;width:100%;height:auto}
+.gentHint{margin:0 0 10px;font-size:15px}
+.gentSubs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:14px 0 4px}.gentSubs button{min-height:44px;padding:6px 2px;border-radius:10px;background:#fff;border:1px solid #c9c2b8;font-size:15px;font-weight:600}.wardrobe .gentSubs button[aria-pressed=true]{background:#0f6f74;color:#fff;outline:none}
+.wardrobe .shirtParts{grid-template-columns:repeat(3,minmax(0,1fr))}.wardrobe .shirtParts svg{height:auto;max-height:110px;border-radius:6px}.wardrobe .tall svg:not(.ico){height:96px}
+.gentRow{display:flex;align-items:center;gap:10px;margin:12px 2px 4px;font-size:15px}.gentRow b{white-space:nowrap}.gentRow .pills{flex:1;margin:0}
+.wardrobe .shirtParts button,.wardrobe .details button{font-size:14px}
+.decoMen svg{background:#d5dbdd;border-radius:8px}.decoGroup{font-size:16px;margin:16px 0 8px;text-align:left}.lookBar{display:flex;gap:8px;margin:0 0 10px;overflow-x:auto}.lookBar button{flex:1 1 0;min-height:46px;padding:8px 6px;border:2px solid #21151a;border-radius:0;background:#fffaf0;color:#21151a;font-size:15px;font-weight:700;white-space:nowrap}.lookBar button[aria-pressed=true]{background:#0f6f74;border-color:#0f6f74;color:#fff}.lookBar .back{background:#21151a;color:#f2b01e}</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css"><link rel="stylesheet" href="assets/kfta-app.css?v=3">
 <header><button id="homeBtn" onclick="goHome()" aria-label="홈"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 11L12 2L22 11M5 8V21H10V15H14V21H19V8"/></svg>홈</button><a class="lg" href="index.html" aria-label="한국패션테라피협회 홈페이지"><img src="assets/kfta-logo-real.png" alt="한국패션테라피협회" width="161" height="44"></a><button id="nav">8타입 보기 ↗</button></header>
 <main id="app" tabindex="-1"></main>
 <footer><span>COLOR CLOSET　/　KFTA</span><span>사진·이름 없이 참여</span></footer>
@@ -1075,12 +1086,16 @@ function applyPalette(i){
  try{
   const address=new URL(location.href)
   address.searchParams.set('palette',slug)
-  history.replaceState(null,'',address)
+  history.replaceState(history.state,'',address)
  }catch{}
 }
+let sexPicked=/^[01]$/.test(new URLSearchParams(location.search).get('wear'))
 function gender(i){
- if(male===i)return
- male=i;style=catalogs[i][0];hasStyle=false;home()
+ if(male===i&&sexPicked)return
+ sexPicked=true
+ male=i;style=catalogs[i][0];hasStyle=false
+ try{const address=new URL(location.href);if(address.searchParams.has('wear')){address.searchParams.set('wear',i);history.replaceState(history.state,'',address)}}catch{}
+ home()
 }
 function choose(k){
  if(window.KFTAResearch)KFTAResearch.ask(()=>{KFTAResearch.count('closet.start');pickStyle(k)});else pickStyle(k)
@@ -1153,16 +1168,25 @@ function fashionPlate(showChosen=false){
   const selected=style===k||(k==='season3'&&style==='season4')||(k==='active'&&style==='yogamen')
   const kind=selected?style:k
   const model=hasStyle&&selected&&carried>=0&&showChosen?newFit(kind):{shape:male?2:0,cm:male?175:165,cut:styleCut(kind),hues:[0,1,2,3,4],fabrics:looks[kind],
-   skin:skinTones[1],hair:'#302526',eye:'#51342a',lipColor:'#a63938'}
+   skin:skinTones[1],hair:'#302526',eye:'#51342a',lipColor:'#a63938',...(male?{gent:gentStart(kind)}:{})}
   const art=`<i>${uniqueArt(model,'24 0 272 710',-1,'editorial'+i)}</i>`
   return `<button aria-pressed="${hasStyle&&selected}" onclick="choose('${k}')">${art}<span>${names[k]}</span></button>`
  }).join('')
  return `<div class="sheet ${male?'mens':''}" role="group" aria-labelledby="styleGuide">${illustrations}</div>`
 }
+// 첫 화면: 여성과 남성을 같은 크기로 나란히 놓고 고르게 한다.
+function pickSex(){
+ const keep=male,keepTone=fitTone
+ fitTone=6
+ const art=[0,1].map(s=>{male=s;return uniqueArt(s?{...newFit('suit'),cut:[1,1,17,12,0,3]}:{...newFit('edit0')},'24 0 272 710',-1,'sex'+s)})
+ male=keep;fitTone=keepTone
+ return `<div class="sexPick" role="group" aria-label="여성복 남성복 고르기">${['여성','남성'].map((n,s)=>`<button onclick="gender(${s})"><i>${art[s]}</i><b>${n}</b><span>${s?'정장 · 셔츠 · 넥타이 · 구두까지':'데일리부터 이브닝까지'}</span></button>`).join('')}</div>`
+}
 function home(reveal=false){
  fit=null;screen=home;lipPage=0;lip=null;useOwn=false;beauty=false;alternate=false;examples=[];step=0;answers=[];me=[]
  fitTone=hasStyle?Math.max(0,carried):0
  const sportOn=hasStyle&&['season3','season4','active','yogamen'].includes(style)
+ if(!sexPicked)return show(`<section class="paperCover edition"><div class="lookHead"><div><h1 lang="en">Color <em>Closet</em></h1><h2 id="styleGuide">누구의 옷을 골라 볼까요?</h2></div></div>${pickSex()}${outfits.length?`<button id="homeShelf" onclick="shelf()">♡ 내 스타일북 · ${outfits.length}벌</button>`:''}${draft?'<button class="link" onclick="sexPicked=true;resumeFit()">↩ 이전 코디 이어서 꾸미기</button>':''}</section>`,home,'')
  show(`<section class="paperCover edition">
  <div class="lookHead">
  <div><h1 lang="en">Color <em>Closet</em></h1>
@@ -1216,6 +1240,7 @@ function changeBeauty(action){
  app.querySelector('.board').scrollIntoView({block:'start'})
 }
 function beautyPanel(){
+ if(male)return ''
  if(!beauty)return '<button class="link" onclick="changeBeauty()">＋ 추천 화장품 보기</button>'
  const recommended=noPink?[1,1,6,7,5,5,6,7][tone]:tone
  const blush=noPink?[0,1,0,4,4,5,1,5][tone]:tone
@@ -1336,6 +1361,12 @@ function start(i,doll=false){
  }
  return s
  })
+ // 남성복은 벨트·시계(포멀은 넥타이까지)를 처음부터 함께 보여 준다.
+ if(male&&!['active','yogamen'].includes(style))sets.forEach((s,r)=>{
+  if(style==='suit')s.넥타이='ties:'+(8+r)
+  s.벨트='ties:'+[4,5,6][r];s.시계='ties:'+[2,1,0][r]
+ })
+ else if(male)sets.forEach(s=>s.시계='ties:3')
  if(doll)fitting();else result()
 }
 function changeSport(i){style=(male?['active','yogamen']:['season3','season4'])[i];start(tone)}
@@ -1389,12 +1420,35 @@ async function save(btn){
  }catch(e){btn.textContent='다시 저장하기'}finally{btn.disabled=false}
 }
 </script>
-<script src="assets/js/kfta-research.js?v=3"></script><script src="assets/closet/fitting.js?v=31"></script>
+<script src="assets/js/kfta-research.js?v=3"></script><script src="assets/closet/gent.js?v=7"></script><script src="assets/closet/fitting.js?v=36"></script>
+<script src="assets/js/kfta-back.js?v=1"></script>
 <script>
+// 뒤로가기: 화면마다 이름을 붙여 두고, 돌아올 때 옷차림을 되살린다.
+{
+ const stash=()=>{if(fit)draft=snapFit()}
+ const wrap=(name,key,open)=>{const old=window[name];window[name]=(...a)=>{const r=old(...a);KFTABack.mark(key(a),open(a));return r}}
+ const fitBack=space=>()=>{if(!fit){if(!draft)return home();resumeFit()}screen=fitting;if(!document.getElementById('atelier'))fitting();spaceStep(space)}
+ wrap('home',()=>!sexPicked?'sex':hasStyle?'color':'style',()=>{const [s,h,m,k]=[sexPicked,hasStyle,male,style];return ()=>{stash();sexPicked=s;hasStyle=h;male=m;style=k;home()}})
+ wrap('fitting',()=>'fit',()=>fitBack(false))
+ wrap('spaceStep',a=>a[0]?'space':'fit',a=>fitBack(!!a[0]))
+ wrap('gallery',()=>'gallery',()=>()=>gallery())
+ wrap('showCover',a=>'cover'+a[0],a=>()=>showCover(...a))
+ wrap('result',()=>'photo',()=>()=>sets?.length?result():home())
+ KFTABack.home=()=>{stash();sexPicked=true;hasStyle=false;home()}
+ KFTABack.keep('kfta.closet.now',()=>fit?{on:screen===fitting,space:choosingSpace,look:snapFit()}:draft?{look:draft}:null)
+}
 filterPink(new URLSearchParams(location.search).get('pink')==='0')
 const returnStyle=new URLSearchParams(location.search).get('outfit')
 if(carried>=0&&Object.hasOwn(diagnosisCodes,returnStyle)){
- male=Number(returnStyle[0]);style=returnStyle.slice(2);hasStyle=true
+ sexPicked=true;male=Number(returnStyle[0]);style=returnStyle.slice(2);hasStyle=true
  applyPalette(carried);start(carried,true)
-}else home()
+}else{
+ // 내 색 찾기에서 고른 옷(여성복 0 · 남성복 1)을 이어받는다.
+ if(new URLSearchParams(location.search).get('wear')==='1'){male=1;sexPicked=true;style=catalogs[1][0]}
+ home()
+}
+{
+ const was=KFTABack.kept('kfta.closet.now')
+ if(was?.look){draft=was.look;sexPicked=true;male=draft.male;try{if(was.on){resumeFit();if(was.space)spaceStep(true)}else home()}catch{draft=null;fit=null;hasStyle=false;home()}}
+}
 </script></html>

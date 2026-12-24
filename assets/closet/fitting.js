@@ -1004,7 +1004,7 @@ function refreshFit(){
  <div class="cabinet ${sceneId===2?'':sceneId===3?'theatre clean':'theatre'}">${sceneId===2?'':setBackdrop(sceneId)}<div class="figure">${plate(visible,view)}</div>${lighting()}
  ${sceneId===2?'<div class="doors" onclick="wardrobeDoor()"><i></i><i></i></div>':''}</div>
  ${sceneId===2?tool('closet',shut?'옷장 문 열기':'옷장 문 닫기','wardrobeDoor()','doorSwitch'):''}${choosingSpace?'':tool(bust?'shrink':'zoom',bust?'전신 보기':'상반신 보기','bust=!bust;refreshFit()','zoom')}
- <div class="shelfActions">${tool('heart','스타일북에 담기','keepLook()','addBook')}${tool('closet','스타일북 ('+outfits.length+')','shelf()','viewBook')}${choosingSpace?'':tool('undo','처음 코디','resetFit()')}${tool('print','인쇄','printDoll()','printDoll')}${choosingSpace?'':tool('save','이미지 저장','exportFit(this)','downloadFit')}</div>
+ <div class="shelfActions">${tool('heart','스타일북에 담기','keepLook()','addBook')}${tool('closet','스타일북 ('+outfits.length+')','shelf()','viewBook')}${choosingSpace?'':tool('undo','코디 초기화','resetFit()')}${tool('print','인쇄','printDoll()','printDoll')}${choosingSpace?'':tool('save','이미지 저장','exportFit(this)','downloadFit')}</div>
  ${choosingSpace?'':'<button class="filmBtn nextSpace" onclick="spaceStep(true)">코디 완성 · 공간 선택 →</button>'}<div id="kept" role="status"></div><div id="krReview"></div>
  </div>${choosingSpace?sceneButtons():`<div class="wardrobe">${male?menMenus():menu([8,0,1,2,3,4])+(sporty()?menu([18,11,6,5,7,9,10]).replace('iconTabs','iconTabs seven'):menu([11,6,5,7,9,10]))}${closetControls()}</div>`}</div>`
  bindDoll(target)

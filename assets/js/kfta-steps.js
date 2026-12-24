@@ -15,3 +15,8 @@ function stepWait(btn){
  clearTimeout(stepWait.t)
  stepWait.t=setTimeout(()=>{note.textContent=''},3500)
 }
+// 맨 위 길잡이: 어느 화면에서나 같은 자리. now = 지금 있는 곳(0 내 색 찾기, 1 코디하기, 2 퍼스널 컬러 8가지)
+function appMenu(now){
+ const closet=!!document.getElementById('nav'),go=[closet?"location.href='personal-color.html'+(sexPicked?'?wear='+male:'')":'home()',closet?'goHome()':"location.href='color-play.html'+(wearKnown?'?wear='+wear:'')",'gallery()']
+ document.querySelector('.appMenu').innerHTML=['내 색 찾기','코디하기','퍼스널 컬러 8가지'].map((n,i)=>`<button type="button" ${i===now?'aria-current="page"':''} onclick="${go[i]}">${n}</button>`).join('')
+}

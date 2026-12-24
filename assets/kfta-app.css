@@ -107,3 +107,15 @@ body main .panel,body main .panel:has(.result){max-width:610px}
 body>header a.lg{margin-right:auto}main:not(:has(.edition)):not(:has(#atelier)) .stepBar{margin-bottom:24px}@media(max-width:500px){.stepBar em{font-size:12.5px;padding:0 4px}.sexPick{width:100%}}
 .krd .o.o-age,.krd .o.o-mood,.krd .o.o-gender{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}.krd .o-age button{grid-column:span 3;padding-inline:4px}.krd .o-age button:last-child{grid-column:span 6}.krd .o-gender button{grid-column:span 6}.krd .o-mood button{grid-column:span 4;padding-inline:4px}
 dialog.krd .no,dialog.krd .no:hover{color:#786b63!important;font-weight:500!important;border:1px solid #cdbfae!important;min-height:50px;font-size:17px;background:transparent!important}
+
+/* 맨 위 길잡이 */
+body>header{flex-wrap:wrap}body>header a.lg{order:0}
+body>header .appMenu{order:1;display:flex;gap:6px}
+body>header .appMenu button{min-height:44px;padding:0 16px;border:0;border-bottom:4px solid transparent;border-radius:0;background:none;color:#21151a;font-size:16px;font-weight:700;white-space:nowrap}
+body>header .appMenu button:not([aria-current]):hover{border-color:#21151a55}
+body>header .appMenu [aria-current]{border-color:#d5222c;color:#b31a24;font-weight:900}
+body>header #nav{order:2;text-decoration:underline;text-underline-offset:4px}
+body>header .toKfta{order:3;display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border:2px solid #21151a;background:#fffaf0;color:#21151a;font-size:15px;font-weight:800;text-decoration:none;white-space:nowrap}
+body>header .toKfta:hover{background:#21151a;color:#fffaf0}
+@media(max-width:820px){body>header.app,body>header{row-gap:8px!important;padding-bottom:0!important}body>header .appMenu{order:4;width:100%;display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:0;border-top:1px solid #21151a30}body>header .appMenu button{padding:0 2px;font-size:15px;min-height:46px}body>header .toKfta{min-height:40px;padding:0 10px;font-size:14px}}
+@media(max-width:360px){body>header .lg img{height:28px}body>header .appMenu button{font-size:14px}}

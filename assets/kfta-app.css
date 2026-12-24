@@ -79,3 +79,5 @@ main:has(.edition),body:has(.edition) header{max-width:none}main:has(.edition){w
 .krv .yes,.krv .kk{display:block;box-sizing:border-box;width:100%;margin:0;padding:14px;border:0;border-radius:0;background:var(--ye);color:var(--ink);font-weight:900;font-size:19px;text-align:center;text-decoration:none}.krv .yes:disabled{background:#eee2c9;color:#6b5a5e}
 .krv .err{margin:8px 0 0;color:#b3141f;font-weight:800}.krv .num{margin:16px 0 0;padding-top:14px;border-top:1px solid #21151a44}.krv .num b{font-size:22px;letter-spacing:.12em}.krv small{font-size:15px}
 @media print{.krv{display:none!important}}
+.lookKind{font-size:18px;margin:14px 2px 8px;text-align:left}
+.wardrobe .iconTabs+.iconTabs{grid-template-columns:repeat(6,minmax(0,1fr))}

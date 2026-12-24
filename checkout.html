@@ -78,6 +78,7 @@
            이름은 checkout.html?item= 뒤에 오는 이름과 똑같아야 합니다. */
         const PAY = {
           '립페이스 색상분석판': 'https://www.groble.im/products/8N967f',
+          '페이스 퍼스널컬러 분석판': 'https://www.groble.im/products/QZU8nF',
         };
         const payUrl = name => {
             const u = Object.prototype.hasOwnProperty.call(PAY, name) ? PAY[name].trim() : '';
@@ -115,7 +116,7 @@
                     document.getElementById("co-title").textContent = "구매하기";
                     document.getElementById("co-sub").textContent = "상품과 금액을 확인해 주세요.";
                     document.getElementById("pay-btn").href = pay;
-                    document.getElementById("pay-ship").textContent = hit.ship ? "배송비 " + hit.ship.toLocaleString("ko-KR") + "원이 더해집니다." : "";
+                    document.getElementById("pay-ship").textContent = hit.ship ? "배송비 " + hit.ship.toLocaleString("ko-KR") + "원이 더해집니다." : "무료배송입니다.";
                     document.getElementById("pay-box").hidden = false;
                     document.getElementById("buy-box").hidden = true;
                     document.getElementById("ask-box").hidden = true;

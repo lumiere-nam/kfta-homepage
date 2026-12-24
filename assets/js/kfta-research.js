@@ -2,7 +2,7 @@
 // ENDPOINT 가 비어 있으면 묻지 않고 바로 시작한다. (주소 뒤에 ?research=preview 를 붙이면 보내지 않고 모양만 본다)
 (() => {
   const ENDPOINT = 'https://script.google.com/macros/s/AKfycbwn1BJzLpHy6ozaLV7zFNgAUfCSUcs-nre1QV4T0_KfqCNLCrXZTsRX8OM_eZOLLkI/exec';
-  const NOTICE = '3';                       // 안내문 판 번호. 안내문을 바꾸면 올린다.
+  const NOTICE = '4';                       // 안내문 판 번호. 안내문을 바꾸면 올린다.
   const q = new URLSearchParams(location.search);
   const url = window.KFTA_RESEARCH_TEST || ENDPOINT;
   const FROM = ['littly', 'home', 'blog', 'instagram', 'youtube', 'share', 'class'];
@@ -12,33 +12,47 @@
   if (q.get('research') === 'preview') put('kfta.preview', '1');
   const preview = get('kfta.preview') === '1';
   const on = !!url || preview;
-  const live = !!url && (!preview || !!window.KFTA_RESEARCH_TEST);   // 미리보기에서는 아무것도 보내지 않는다
+  // 공개된 홈페이지에서만 보낸다. 내 컴퓨터에서 열어 시험한 것이 진짜 자료에 섞이지 않게 한다.
+  const live = !!window.KFTA_RESEARCH_TEST || !!url && !preview && location.protocol === 'https:' && location.hostname !== 'localhost';   // 미리보기에서는 아무것도 보내지 않는다
   let from = q.get('from') || (q.get('via') === 'share' ? 'share' : '');
   if (FROM.includes(from)) put('kfta.from', from); else from = get('kfta.from');
   if (!FROM.includes(from)) from = '';
   const ASK = [
-    ['age', '나이', ['10대', '20대', '30대', '40대', '50대', '60대', '70세 이상']],
+    ['age', '나이대', ['10대', '20대', '30대', '40대', '50대', '60대', '70세 이상']],
     ['gender', '성별', ['여성', '남성']],
-    ['mood', '지금 어떤 마음으로 입고 싶나요?', ['편안하게', '자신 있게', '산뜻하게', '차분하게', '눈에 띄게']]
+    // 네 갈래 세 가지씩: 돌봄 · 조화 · 생기 · 표현. 낱말을 바꾸면 구글 표 코드의 OK.mood 도 먼저 바꾼다.
+    ['mood', '오늘, 옷으로 채우고 싶은 마음은?', ['편안함', '안정감', '위로', '차분함', '다정함', '품격', '산뜻함', '활력', '설렘', '자신감', '개성', '존재감']]
   ];
   const KEY = 'kfta.join.' + NOTICE;        // 'no' 또는 고른 세 가지 답
-  // 시작 전에 한 번 묻는다. 참여하지 않아도 똑같이 시작된다.
-  function ask(next) {
+  // 시작 전에 한 번 묻는다. 참여하지 않아도 똑같이 시작된다. sex(0 여성, 1 남성)를 이미 골랐으면 성별은 다시 묻지 않는다.
+  function ask(next, sex) {
     if (!on || get(KEY)) return next();
-    const d = document.createElement('dialog'), pick = {};
+    const known = ['여성', '남성'][sex], d = document.createElement('dialog'), pick = known ? { gender: known } : {}, list = ASK.filter(([k]) => !pick[k]);
     d.className = 'krd'; d.setAttribute('aria-labelledby', 'kr-h');
-    d.innerHTML = `<form method="dialog"><h2 id="kr-h">색과 마음 연구에 함께해 주세요</h2><p>이름 없이, 세 가지만 고르면 됩니다.${preview && !live ? ' <b>(미리보기: 보내지 않습니다)</b>' : ''}</p>` +
-      ASK.map(([k, t, o]) => `<fieldset><legend>${t}</legend><div class="o">${o.map(v => `<button type="button" data-k="${k}" aria-pressed="false">${v}</button>`).join('')}</div></fieldset>`).join('') +
-      `<details><summary>무엇을 모으고, 어디에 쓰나요?</summary><ul><li>위 세 가지 답과, 「내 색 찾기」에서 고른 답과 결과 색, 「컬러 클로젯」에서 스타일북에 담은 옷과 색, 써 본 느낌, 참여한 날짜, 들어온 곳을 받습니다.</li><li>두 웹앱의 답을 잇기 위해 무작위 「참여 번호」를 붙입니다. 이 번호로는 누구인지 알 수 없습니다. 수업이나 상담에서 번호를 직접 알려 주시면 그때는 선생님이 누구의 답인지 알게 됩니다.</li><li>결과가 나온 뒤나 스타일북에 담을 때 저절로 보냅니다. 앱마다 한 번입니다. 써 본 느낌은 보내기를 누를 때만 보냅니다.</li><li>이름, 연락처, 얼굴 사진은 받지 않습니다.</li><li>한국패션테라피협회와 운영사 캄온이 연구, 교육과 서비스 만들기, 통계 발표, 데이터 사업에 씁니다. 다른 기관에는 통계나, 참여 번호를 뺀 이름 없는 자료로 제공할 수 있습니다.</li><li>지우고 싶으면 결과 화면의 참여 번호를 카카오채널로 알려 주세요.</li><li>참여하지 않아도 시작·완료·안내 단추를 누른 횟수는 숫자로만 셉니다. 누가 눌렀는지는 남기지 않습니다.</li></ul><a href="research-data.html" target="_blank" rel="noopener">자세한 안내</a></details>
-      <button type="button" class="yes" disabled>만 14세 이상이며, 동의하고 시작하기</button><button type="button" class="no">참여하지 않고 시작하기</button></form>`;
+    d.innerHTML = `<form method="dialog"><h2 id="kr-h">색과 마음 연구에 함께해 주세요</h2><p>이름 없이, ${known ? '두' : '세'} 가지만 고르면 됩니다.${preview && !live ? ' <b>(미리보기: 보내지 않습니다)</b>' : ''}</p>` +
+      list.map(([k, t, o]) => `<fieldset><legend>${t}</legend><div class="o o-${k}">${o.map(v => `<button type="button" data-k="${k}" aria-pressed="false">${v}</button>`).join('')}</div></fieldset>`).join('') +
+      `<details><summary>무엇을 모으고, 어디에 쓰나요?</summary><ul><li>나이대, 성별${known ? '(처음에 고른 ' + known + ')' : ''}, 마음 답과, 「내 색 찾기」에서 고른 답과 결과 색, 「컬러 클로젯」에서 스타일북에 담은 옷과 색, 써 본 느낌, 참여한 날짜, 들어온 곳을 받습니다.</li><li>두 웹앱의 답을 잇기 위해 무작위 「참여 번호」를 붙입니다. 이 번호로는 누구인지 알 수 없습니다. 수업이나 상담에서 번호를 직접 알려 주시면 그때는 선생님이 누구의 답인지 알게 됩니다.</li><li>결과가 나온 뒤나 스타일북에 담을 때 저절로 보냅니다. 앱마다 한 번입니다. 써 본 느낌은 보내기를 누를 때만 보냅니다.</li><li>이름, 연락처, 얼굴 사진은 받지 않습니다.</li><li>한국패션테라피협회와 운영사 캄온이 연구, 교육과 서비스 만들기, 통계 발표, 데이터 사업에 씁니다. 다른 기관에는 통계나, 참여 번호를 뺀 이름 없는 자료로 제공할 수 있습니다.</li><li>지우고 싶으면 결과 화면의 참여 번호를 카카오채널로 알려 주세요.</li><li>참여하지 않아도 시작·완료·안내 단추를 누른 횟수는 숫자로만 셉니다. 누가 눌렀는지는 남기지 않습니다.</li></ul><a href="research-data.html" target="_blank" rel="noopener">자세한 안내</a></details>
+      <p class="left" role="alert" hidden></p><button type="button" class="yes"><i aria-hidden="true">✓</i> 만 14세 이상이며, 동의하고 시작하기</button><button type="button" class="no">참여하지 않고 시작하기</button></form>`;
     const go = d.querySelector('.yes');
     d.querySelectorAll('[data-k]').forEach(b => b.onclick = () => {
       pick[b.dataset.k] = b.textContent;
       d.querySelectorAll(`[data-k=${b.dataset.k}]`).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-      go.disabled = !ASK.every(([k]) => pick[k]);
+      b.closest('fieldset').classList.remove('miss');
+      if (ASK.every(([k]) => pick[k])) d.querySelector('.left').hidden = true;
     });
     const end = v => { put(KEY, v); d.close(); next(); };
-    go.onclick = () => { if (!get('kfta.rid')) put('kfta.rid', newId()); end(JSON.stringify(pick)); };
+    go.onclick = () => {
+      // 덜 고르고 눌렀으면 시작하지 않고, 남은 질문을 알려 준다.
+      const left = list.filter(([k]) => !pick[k]);
+      if (left.length) {
+        const sets = [...d.querySelectorAll('fieldset')], say = d.querySelector('.left');
+        sets.forEach((f, i) => f.classList.toggle('miss', !pick[list[i][0]]));
+        say.textContent = left.map(([k]) => ({ age: '나이대', gender: '성별', mood: '마음' })[k]).join(', ') + '을(를) 골라 주세요.'.replace('을(를)', left.at(-1)[0] === 'age' ? '를' : '을');
+        say.hidden = false; sets[list.indexOf(left[0])].scrollIntoView({ block: 'center', behavior: 'smooth' });
+        return;
+      }
+      if (!get('kfta.rid')) put('kfta.rid', newId()); end(JSON.stringify(pick));
+    };
     d.querySelector('.no').onclick = () => end('no');
     d.addEventListener('close', () => d.remove());
     document.body.append(d); d.showModal(); d.scrollTop = 0;

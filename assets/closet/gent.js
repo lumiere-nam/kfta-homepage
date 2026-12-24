@@ -348,9 +348,9 @@ function suitPants(g,h){
 // ══ 남성 이미지 여섯 가지 ══ [이름,설명,[상의,겉옷,하의,신발,소품],[바라는 색 다섯],맞춤,소품]
 const menMoods=[
  ['클래식 · 테일러드','격식과 신뢰감',[1,1,17,12,0],['#ffffff','#232f4b','#232f4b','#2a1d18','#6b1f33'],{s:[0,0,0,0,4,0,0,0],l:[0,0],t:[2,13,0,1],b:[1,1,0],w:[1,1,0],f:[0,1],j:[12,0,1,0,0,0,0,1,0,1,0,0]},{5:[11,16,100]},'가죽 줄 시계 · 실크 넥타이와 타이바 · 흰 포켓치프 · 커프스단추 · 서류가방'],
- ['클린 캐주얼 · 폴로','산뜻하고 편안한',[25,0,17,12,0],['#26365c','#f2f1ec','#cdb58a','#f2f1ec','#a02533'],{...gentBase,b:[4,3,1],w:[7,2,0],f:[8,7]},{3:[1,'#26365c',100]},'폴로 셔츠와 면바지 · 볼캡 · 꼬임 벨트 · 천 줄 시계 · 흰 가죽 스니커즈'],
+ ['클린 캐주얼 · 폴로','산뜻하고 편안한',[25,0,17,12,0],['#26365c','#f2f1ec','#cdb58a','#f2f1ec','#a02533'],{...gentBase,b:[4,3,1],w:[7,2,0],f:[8,7]},{3:[1,'#26365c',100]},'폴로 셔츠와 치노 팬츠 · 볼캡 · 꼬임 벨트 · 천 줄 시계 · 흰 가죽 스니커즈'],
  ['미니멀 · 컨템포러리','덜어 낸 세련미',[2,20,17,12,0],['#f2efe9','#8d8780','#9a9ca0','#25232a','#8d8780'],{...gentBase,w:[3,0,0],r:[3,0],b:[2,0,0],f:[6,0],j:[14,0,0,0,0,0,1,1,0,0,0,1]},{2:[3,16,100],5:[1,16,100]},'숫자 없는 은색 시계 · 은 뱅글과 반지 · 사각 안경 · 장식 없는 토트백'],
- ['아메카지 · 워크웨어','편안하고 튼튼한',[1,11,18,12,0],['#e9d9b8','#66683f','#2f4a70','#6a4326','#a8743c'],{s:[4,1,1,0,0,0,1,1],l:[0,1],t:[0,12,0,0],b:[5,3,1],w:[7,2,3],f:[7,2]},{3:[5,'#8a3b2a',100],4:[7,'#a02533',100],5:[13,16,100]},'필드 워치 · 굵은 스티치 벨트 · 목에 두른 반다나 · 짧은 비니 · 메신저백'],
+ ['아메카지 · 워크웨어','편안하고 튼튼한',[1,11,18,12,0],['#e9d9b8','#66683f','#2f4a70','#6a4326','#a8743c'],{s:[4,1,1,0,0,0,1,1],l:[0,1],t:[0,12,0,0],b:[5,3,1],w:[7,2,3],f:[7,2]},{3:[5,'#8a3b2a',100],4:[7,'#a02533',100],5:[13,16,100]},'필드 워치 · 굵은 스티치 벨트 · 네커치프 · 짧은 비니 · 메신저백'],
  ['프레피 · 아이비','단정하고 경쾌한',[1,1,17,12,0],['#eaf1fb','#232f4b','#cdb58a','#5b3425','#a02533'],{s:[5,1,1,0,0,0,1,0],l:[0,1],t:[2,13,0,0],b:[4,2,1],w:[2,2,1],f:[4,2],j:[12,0,0,0,2,0,0,0,1,0,1,1]},{2:[2,'#5b3a24',100],5:[13,16,100]},'사선 줄 넥타이 · 갈색 뿔테 안경 · 금색 시계 · 꼬임 벨트 · 가죽 크로스백'],
  ['스트릿 · 고프코어','활동적이고 개성 있는',[22,21,10,8,0],['#8a8d92','#e8622c','#3a3c40','#2b2d33','#e8622c'],{...gentBase,w:[8,0,3],b:[7,0,3]},{1:[4,13,100],2:[10,16,100],3:[7,16,100],5:[12,16,100]},'디지털 시계 · 굵은 체인 목걸이 · 버킷햇 · 날렵한 선글라스 · 슬링백']
 ]
@@ -362,7 +362,7 @@ function menMood(i){
 function wearMood(i){fit=menMood(i);hideCoat=false;shut=false;bust=false;refreshFit()}
 const sameGent=(a,b)=>a.cut.slice(0,5).join()===b.cut.slice(0,5).join()&&a.hues.join()===b.hues.join()&&JSON.stringify(gentOf(a))===JSON.stringify(gentOf(b))
 function moodCards(){
- return '<h3 class="lookKind">'+(sporty()?'운동별 차림':'남성복 여섯 가지 이미지')+'</h3><div class="sets moods">'+moodList().map(([name,note],i)=>{const f=menMood(i);return `<button aria-pressed="${sameGent(f,fit)&&!hideCoat}" onclick="wearMood(${i})">${uniqueArt(f,'20 0 280 708',-1,'mood'+i)}<b>${name}</b><span>${note}</span></button>`}).join('')+'</div>'+moodList().map((m,i)=>sameGent(menMood(i),fit)&&!hideCoat?`<p class="moodNote"><b>${m[0]}</b>${m[6]}</p>`:'').join('')
+ return '<h3 class="lookKind">'+(sporty()?'종목별 스타일링':'패션 이미지별 스타일링')+'</h3><div class="sets moods">'+moodList().map(([name,note],i)=>{const f=menMood(i);return `<button aria-pressed="${sameGent(f,fit)&&!hideCoat}" onclick="wearMood(${i})">${uniqueArt(f,'20 0 280 708',-1,'mood'+i)}<b>${name}</b><span>${note}</span></button>`}).join('')+'</div>'+moodList().map((m,i)=>sameGent(menMood(i),fit)&&!hideCoat?`<p class="moodNote"><b>${m[0]}</b>${m[6]}</p>`:'').join('')
 }
 // 요즘 남성이 주로 입는 것만 보여 준다. 이미 입고 있는 것은 계속 보인다.
 const menPicks={
@@ -443,6 +443,9 @@ const carNames=['세단','SUV','스포츠카','오픈카','클래식카','소형
 const carHues=()=>[['화이트','#f2f1ec'],['블랙','#26272d'],['실버','#b9bec6'],['네이비','#2a3c61'],['레드','#b3262e'],['크림','#e9d8b0'],...types[fitTone].colors.slice(0,12)]
 const validCar=c=>c===undefined||Array.isArray(c)&&c.length===3&&[carNames.length,18,carPlaces.length].every((n,i)=>Number.isInteger(c[i])&&c[i]>=0&&c[i]<n)
 // 앞이 왼쪽인 옆모습. 바닥이 y=0, 폭은 약 380.
+const carGlass=[['M118 -68Q142 -97 176 -100H198V-68Z','M205 -100H230Q262 -98 286 -70L205 -68Z'],['M114 -88Q132 -122 152 -125H200V-88Z','M208 -125H266V-88H208Z','M274 -125H314Q334 -122 344 -88H274Z'],['M142 -63Q176 -84 206 -84H214V-62Z','M221 -84Q256 -82 284 -62L221 -61Z'],['M134 -61L160 -92L166 -91L152 -61Z'],['M126 -69Q140 -103 162 -106H200V-69Z','M207 -106H244Q268 -104 280 -70L207 -69Z'],['M116 -78Q138 -116 166 -119H204V-78Z','M211 -119H250Q286 -116 300 -78H211Z']]
+// 앞문이 여닫히는 자리: [앞 경첩, 뒤 끝, 앞 유리창, 문 위 끝, 앉은 사람 정수리, 유리 아래 끝]
+const carDoor=n=>{const [a,b,...rest]=[[118,200,-104,-94,-68],[114,201,-129,-116,-88],[140,215,-88,-80,-62],[134,213,-60,0,-60],[126,201,-110,-99,-69],[116,205,-123,-110,-78]][n];return [a,b,carGlass[n][0],...rest]}
 function carArt([n,hue],id){
  const c=carHues()[hue][1],K='#1c1d24',G='#bcd3de'
  const body=['M8 -24Q6 -48 26 -54Q64 -64 108 -66Q138 -102 176 -106H232Q272 -104 300 -70Q344 -66 366 -58Q378 -50 374 -22L360 -16H20Z',
@@ -451,7 +454,7 @@ function carArt([n,hue],id){
   'M6 -20Q4 -42 28 -48Q84 -60 134 -60L146 -62H296Q344 -62 370 -54Q380 -40 374 -20L360 -14H18Z',
   'M8 -26Q8 -50 30 -54Q74 -64 116 -66Q132 -108 160 -112H246Q276 -110 292 -68Q340 -64 364 -54Q380 -46 374 -26Z',
   'M44 -24Q40 -56 58 -64Q84 -72 104 -76Q130 -122 164 -126H252Q298 -122 316 -74Q332 -66 330 -24L318 -16H56Z'][n]
- const glass=[['M118 -68Q142 -97 176 -100H198V-68Z','M205 -100H230Q262 -98 286 -70L205 -68Z'],['M114 -88Q132 -122 152 -125H200V-88Z','M208 -125H266V-88H208Z','M274 -125H314Q334 -122 344 -88H274Z'],['M142 -63Q176 -84 206 -84H214V-62Z','M221 -84Q256 -82 284 -62L221 -61Z'],['M134 -61L160 -92L166 -91L152 -61Z'],['M126 -69Q140 -103 162 -106H200V-69Z','M207 -106H244Q268 -104 280 -70L207 -69Z'],['M116 -78Q138 -116 166 -119H204V-78Z','M211 -119H250Q286 -116 300 -78H211Z']][n]
+ const glass=carGlass[n]
  const wx=[[74,300],[78,300],[74,304],[74,302],[78,298],[98,280]][n],r=[25,29,26,25,25,24][n]
  const L=(d,s='#0c0b1455',w=1.4)=>gl(d,s,w),front=n===5?48:14,back=n===5?328:370
  const wheel=x=>gc(x,-r+2,r,'#1d1d22','#0c0b14',1)+gc(x,-r+2,r*.66,n===4?'#e9e4d8':'#aab0b9','#0c0b1488',1)+Array.from({length:n===4?0:6},(_,i)=>{const a=i*Math.PI/3;return gl(`M${x} ${-r+2}L${x+Math.cos(a)*r*.56} ${-r+2+Math.sin(a)*r*.56}`,'#4a4e57',r*.12)}).join('')+gc(x,-r+2,r*.2,n===4?'#c4c9d0':'#565b66','none',0)
@@ -465,15 +468,17 @@ function carArt([n,hue],id){
   (n===4?L('M112 -64Q190 -50 366 -48','#e6e8ec',2.4):'')+(n===1?L('M152 -136H312','#33343b',4):'')+(n===2?gp('M330 -62L336 -78H372L366 -72H344L342 -61Z',c,'#0c0b1499',1.2):'')+
   wx.map(x=>`<path d="M${x-r-5} -14a${r+5} ${r+7} 0 0 1 ${2*r+10} 0Z" fill="#131318"/>`+wheel(x)).join('')
 }
-function carScene(id){
+function carScene(id,part){
  const car=fit.car??[0,3,0],place=car[2]
  const sky=[['#f6d9b8','#c9d6e6'],['#8fcbe8','#e9f5f3'],['#cfe3d2','#f3f1dc']][place]
  const far=[()=>Array.from({length:11},(_,i)=>{const h=[150,210,120,240,170,130,200,260,150,190,140][i],x=i*38-6;return `<path d="M${x} 385V${385-h}H${x+34}V385Z" fill="${['#8b93ab','#75809c','#9aa0b4'][i%3]}"/>`+Array.from({length:Math.floor(h/22)-1},(_,k)=>`<path d="M${x+7} ${395-h+k*22}h7v9h-7ZM${x+20} ${395-h+k*22}h7v9h-7Z" fill="#ffe9b0" opacity="${(i*7+k*5)%4?'.75':'.25'}"/>`).join('')}).join(''),
   ()=>'<circle cx="318" cy="96" r="32" fill="#fff3c2"/><path d="M0 262H400V350H0Z" fill="#3f93b5"/><path d="M0 282q25 -7 50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0M0 306q25 -7 50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0" fill="none" stroke="#ffffffaa" stroke-width="3"/><path d="M0 346Q120 330 400 350V390H0Z" fill="#efdcae"/><path d="M36 352Q44 250 30 190" fill="none" stroke="#7d5a3c" stroke-width="9"/><path d="M30 192Q-14 168 -22 208Q8 190 30 192Q70 160 92 200Q58 184 30 192Q34 146 74 150Q42 160 30 192Q12 146 -12 158Q16 162 30 192Z" fill="#3d7d55"/>',
   ()=>Array.from({length:9},(_,i)=>{const x=i*52-8,h=[210,270,190,250,300,200,280,230,260][i];return `<path d="M${x+20} 390V340h9V390Z" fill="#6d4c35"/><path d="M${x+24} ${388-h}L${x+66} 356H${x-17}Z" fill="${['#3f7257','#58896a','#2f5d49'][i%3]}"/>`}).join('')][place]()
- return `<defs><linearGradient id="${id}sky" x2="0" y2="1"><stop stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient><linearGradient id="${id}car" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".34"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#0c0b14" stop-opacity=".34"/></linearGradient><linearGradient id="${id}pane" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".6"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#1c2a36" stop-opacity=".45"/></linearGradient></defs>
+ const defs=`<defs><linearGradient id="${id}sky" x2="0" y2="1"><stop stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient><linearGradient id="${id}car" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".34"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#0c0b14" stop-opacity=".34"/></linearGradient><linearGradient id="${id}pane" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".6"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#1c2a36" stop-opacity=".45"/></linearGradient></defs>`
+ if(part==='car')return defs+`<g transform="translate(4 482) scale(1.03 1.28)">${carArt(car,id)}</g>`
+ return `${defs}
  <path d="M0 0H400V400H0Z" fill="url(#${id}sky)"/>${far}<path d="M0 384H400V550H0Z" fill="${['#6b6e78','#8d8a86','#7a7a74'][place]}"/><path d="M0 384H400V396H0Z" fill="${['#c9c6c0','#e8ddc4','#8fa777'][place]}"/><path d="M0 532H90M150 532H250M310 532H400" stroke="#f7f1df" stroke-width="6"/>
- <g transform="translate(4 482) scale(1.03 1.28)">${carArt(car,id)}</g><ellipse cx="200" cy="503" rx="88" ry="9" fill="#0c0b14" opacity=".3"/>`
+ ${part==='road'?'':`<g transform="translate(4 482) scale(1.03 1.28)">${carArt(car,id)}</g>`}<ellipse cx="200" cy="503" rx="88" ry="9" fill="#0c0b14" opacity=".3"/>`
 }
 function setCar(i,v){const c=(fit.car??[0,3,0]).slice();c[i]=v;fit.car=c;fit.scene=6;refreshFit()}
 function carPicker(){
@@ -501,11 +506,11 @@ const propNames=['없음','물병','덤벨','골프채','테니스 라켓','요�
 const validProp=p=>p===undefined||Array.isArray(p)&&p.length===1&&Number.isInteger(p[0])&&p[0]>=0&&p[0]<propNames.length
 const sporty=()=>['active','yogamen','season3','season4'].includes(style)
 const activeMoods=[
- ['러닝','가볍고 시원하게',[28,0,24,8,0],['#e8622c','#ffffff','#26365c','#f2f1ec','#ffffff'],{...gentBase,w:[6,0,3],p:[1]},{3:[1,16,100]},'기능성 티 · 러닝 반바지 · 스마트워치 · 물병'],
- ['헬스','움직이기 편하게',[24,0,22,8,0],['#3a3c40','#ffffff','#7d828a','#26272d','#ffffff'],{...gentBase,w:[6,0,3],p:[2]},{},'민소매 티 · 조거 팬츠 · 스마트워치 · 덤벨'],
+ ['러닝','가볍고 시원하게',[28,0,24,8,0],['#e8622c','#ffffff','#26365c','#f2f1ec','#ffffff'],{...gentBase,w:[6,0,3],p:[1]},{3:[1,16,100]},'기능성 티 · 러닝 쇼츠 · 스마트워치 · 물병'],
+ ['헬스','움직이기 편하게',[24,0,22,8,0],['#3a3c40','#ffffff','#7d828a','#26272d','#ffffff'],{...gentBase,w:[6,0,3],p:[2]},{},'민소매 티셔츠 · 조거 팬츠 · 스마트워치 · 덤벨'],
  ['골프','단정하고 산뜻하게',[25,0,17,12,0],['#f2f1ec','#26365c','#26365c','#f2f1ec','#a02533'],{...gentBase,b:[7,7,0],w:[7,6,0],f:[8,7],p:[3]},{3:[1,16,100]},'폴로 셔츠 · 슬랙스 · 웨빙 벨트 · 볼캡 · 골프채'],
- ['테니스','흰색으로 깔끔하게',[25,0,24,8,0],['#ffffff','#ffffff','#ffffff','#2f6b52','#2f6b52'],{...gentBase,w:[8,0,0],p:[4]},{},'흰 폴로 셔츠 · 반바지 · 디지털 시계 · 라켓'],
- ['등산','튼튼하고 따뜻하게',[28,23,10,8,0],['#8a8d92','#2f6b52','#3a3c40','#6a4326','#e8622c'],{...gentBase,w:[8,0,3]},{3:[7,16,100],5:[10,16,100]},'트랙 재킷 · 카고 팬츠 · 버킷햇 · 큰 배낭'],
+ ['테니스','흰색으로 깔끔하게',[25,0,24,8,0],['#ffffff','#ffffff','#ffffff','#2f6b52','#2f6b52'],{...gentBase,w:[8,0,0],p:[4]},{},'흰 폴로 셔츠 · 쇼츠 · 디지털 시계 · 라켓'],
+ ['등산','튼튼하고 따뜻하게',[28,23,10,8,0],['#8a8d92','#2f6b52','#3a3c40','#6a4326','#e8622c'],{...gentBase,w:[8,0,3]},{3:[7,16,100],5:[10,16,100]},'트랙 재킷 · 카고 팬츠 · 버킷햇 · 백팩'],
  ['요가 · 필라테스','부드럽고 편안하게',[28,0,22,9,0],['#a9b7c6','#ffffff','#5a6270','#26272d','#855d97'],{...gentBase,p:[5]},{},'기능성 티 · 조거 팬츠 · 요가 매트']
 ]
 const moodList=()=>sporty()?activeMoods:style==='season0'?[1,2,3,4,5,0].map(i=>menMoods[i]):menMoods
@@ -537,9 +542,10 @@ function propPanel(){
 // 들어온 스타일에 맞춰 메뉴 순서를 바꾼다.
 function menMenus(){
  const suit=[16,12,13,14,15,17],basic=[8,0,1,2,3,4],body=[5,6,7,9,11]
+ const five=()=>menu(body).replace('iconTabs','iconTabs five')
  const big=ids=>menu(ids).replace('iconTabs','iconTabs gentTabs')
  if(sporty())return big(basic)+menu([18,15,5,6,7,9])
- return style==='season0'?big(basic)+menu([12,16,14,15,17,13])+menu(body):big(suit)+menu(basic)+menu(body)
+ return style==='season0'?big(basic)+menu([12,16,14,15,17,13])+five():big(suit)+menu(basic)+five()
 }
 
 // ══ 포즈 ══ [이름, 화면 왼팔, 화면 오른팔, 고개 기울기]. 0은 내린 팔, 숫자는 내린 팔을 벌린 각도,
@@ -670,9 +676,9 @@ function pickMenDeco(n){
 }
 
 // ══ 운동복 더하기 ══ fitting.js의 옷 번호에 이어 붙인 그림. x는 plate 안의 도구 모음.
-const sportCoatNames=['후드 집업','배색 바람막이','아노락','야구 점퍼','플리스','경량 패딩','롱패딩','니트 조끼','러닝 조끼','등산 재킷']
+const sportCoatNames=['후드 집업','배색 바람막이','아노락','야구 점퍼','플리스','경량 패딩','롱패딩','니트 베스트','러닝 베스트','등산 재킷']
 const sportTopNames=['긴팔 기능성 티','하프 집업','농구 유니폼','야구 유니폼','축구 유니폼']
-const sportPantNames=['농구 반바지','레깅스 반바지','등산 바지','골프 반바지']
+const sportPantNames=['농구 쇼츠','레깅스 쇼츠','등산 바지','골프 쇼츠']
 const sportShoeNames=['등산화','농구화','축구화','골프화']
 const sleevelessCoat=j=>[22,31,32].includes(j)
 function sportCoat(n,x){
@@ -734,11 +740,11 @@ const sportProp=(k,c)=>[
 ][k]
 propNames.push('축구공','농구공','야구 배트','배드민턴 라켓','등산 스틱','스포츠 타월')
 activeMoods.push(
- ['축구','활기차고 빠르게',[33,0,24,15,0],['#a02533','#ffffff','#ffffff','#26272d','#26365c'],{...gentBase,p:[6]},{},'축구 유니폼 · 반바지 · 축구화 · 축구공'],
- ['농구','넉넉하고 편하게',[31,0,25,14,0],['#26365c','#ffffff','#26365c','#ffffff','#e8a33a'],{...gentBase,p:[7]},{},'농구 유니폼 · 농구 반바지 · 농구화 · 농구공'],
+ ['축구','활기차고 빠르게',[33,0,24,15,0],['#a02533','#ffffff','#ffffff','#26272d','#26365c'],{...gentBase,p:[6]},{},'축구 유니폼 · 쇼츠 · 축구화 · 축구공'],
+ ['농구','넉넉하고 편하게',[31,0,25,14,0],['#26365c','#ffffff','#26365c','#ffffff','#e8a33a'],{...gentBase,p:[7]},{},'농구 유니폼 · 농구 쇼츠 · 농구화 · 농구공'],
  ['야구','시원하고 경쾌하게',[32,0,23,8,0],['#ffffff','#26365c','#f2f1ec','#26272d','#26365c'],{...gentBase,p:[8]},{3:[1,16,100]},'야구 유니폼 · 트레이닝 팬츠 · 볼캡 · 야구 배트']
 )
-Object.assign(activeMoods[4],{2:[30,33,27,13,0],6:'등산 재킷 · 등산 바지 · 등산화 · 버킷햇 · 큰 배낭'})
+Object.assign(activeMoods[4],{2:[30,33,27,13,0],6:'등산 재킷 · 등산 바지 · 등산화 · 버킷햇 · 백팩'})
 Object.assign(activeMoods[2],{2:[25,0,17,16,0],6:'폴로 셔츠 · 슬랙스 · 골프화 · 웨빙 벨트 · 볼캡 · 골프채'})
 activePicks[0]=[28,29,30,25,33,31,32,24,17,18,20,22,26,27]
 activePicks[1]=[0,24,25,23,33,26,27,28,29,30,22,31,32,21,7,11]
@@ -821,7 +827,7 @@ const moreProps=(k,c)=>[
 const wornLooks={}
 function lookBar(){
  const now=style==='season4'?'season3':style==='yogamen'?'active':style
- return `<nav class="lookBar" aria-label="스타일 바꾸기"><button class="back" onclick="goHome()">← 이전</button>${catalogs[male].map(k=>`<button aria-pressed="${k===now}" onclick="switchStyle('${k}')">${names[k]}</button>`).join('')}</nav>`
+ return `<nav class="lookBar" aria-label="스타일 바꾸기">${catalogs[male].map(k=>`<button aria-pressed="${k===now}" onclick="switchStyle('${k}')">${names[k]}</button>`).join('')}</nav>`
 }
 function switchStyle(k){
  if(k===style)return
@@ -860,3 +866,103 @@ function moreBelt(n,g,hw,h){
  }
 }
 const beltOrder=[0,1,8,9,10,2,11,13,15,14,4,3,12,17,16,5,18,19,7,6]
+
+// ══ 공간: 카페(7) · 전시장(8) · 백화점(9) · 식물원(10) · 번화가(11) ══ 가운데(140~260)는 사람이 서는 자리라 비워 둔다. 그림과 진열품에는 고른 팔레트 색을 쓴다.
+function placeScene(mode,id){
+ const c=types[fitTone].colors.map(x=>x[1])
+ const grad=(n,stops,flat)=>`<linearGradient id="${id}${n}" ${flat?'':'x2="0" y2="1"'}>${stops.map(([o,k])=>`<stop offset="${o}" stop-color="${k}"/>`).join('')}</linearGradient>`
+ const shade='<ellipse cx="200" cy="502" rx="92" ry="10" fill="#1d1410" opacity=".2"/>'
+ if(mode===7){
+  const lamp=(x,y,k)=>`<path d="M${x} 0V${y}" stroke="#2b211c" stroke-width="1.6"/><ellipse cx="${x}" cy="${y+36}" rx="44" ry="30" fill="#ffe2a3" opacity=".26"/><path d="M${x-5} ${y}H${x+5}L${x+7} ${y+8}Q${x+22} ${y+14} ${x+23} ${y+29}H${x-23}Q${x-22} ${y+14} ${x-7} ${y+8}Z" fill="${k}"/><path d="M${x-23} ${y+29}H${x+23}" stroke="#00000040" stroke-width="2"/><ellipse cx="${x}" cy="${y+30}" rx="9" ry="6" fill="#fff3cf"/>`
+  const cup=(x,y,k)=>`<path d="M${x} ${y}h15l-2 11q-5 4-11 0Z" fill="${k}"/><path d="M${x+15} ${y+2}q6 0 4 5l-5 2" fill="none" stroke="${k}" stroke-width="2"/>`
+  return `<defs>${grad('w',[[0,'#efe0c8'],[1,'#e0c9a8']])}${grad('s',[[0,'#cfe3e6'],[.7,'#f5efdc'],[1,'#e7d9b8']])}${grad('f',[[0,'#8b5a38'],[1,'#b67c4f']])}${grad('t',[[0,'#7a4c2f'],[1,'#5b3521']])}</defs>
+  <rect width="400" height="550" fill="url(#${id}w)"/>
+  <path d="M0 288H400V404H0Z" fill="#4c5a4c"/><path d="M0 288H400" stroke="#39443a" stroke-width="5"/>${[0,1,2,3,4,5,6,7].map(i=>`<path d="M${i*54+8} 304H${i*54+48}V392H${i*54+8}Z" fill="none" stroke="#63725f" stroke-width="2"/>`).join('')}
+  <path d="M14 78H142V276H14Z" fill="#4a3022"/><path d="M21 85H135V269H21Z" fill="url(#${id}s)"/>
+  <path d="M21 212Q40 190 58 206T96 200T135 210V269H21Z" fill="#8fa583"/><path d="M21 238Q60 222 135 240V269H21Z" fill="#6f8a68"/>
+  <path d="M78 85V269M21 150H135" stroke="#4a3022" stroke-width="5"/><path d="M30 95L62 95L30 142Z M88 95H112L88 130Z" fill="#fff" opacity=".32"/><path d="M8 276H148V286H8Z" fill="#3b251a"/>
+  <path d="M28 276V260H46V276Z" fill="#c9764f"/><path d="M37 262Q24 246 26 232Q38 242 37 262Q38 240 50 234Q51 250 37 262" fill="#3f6b48"/>
+  <path d="M262 74H390V170H262Z" fill="#5a3a27"/><path d="M268 80H384V164H268Z" fill="#2c3431"/>
+  <path d="M280 94H330M280 110H352M280 122H340M280 134H348M280 146H334" stroke="#efe6d2" stroke-width="2.4" opacity=".75"/><path d="M362 110h10M362 122h10M362 134h10M362 146h10" stroke="${c[3]}" stroke-width="2.4"/>
+  <path d="M262 206H390V212H262Z" fill="#5a3a27"/>${[270,288,306].map((x,i)=>cup(x,194,['#fffaf0',c[1],'#fffaf0'][i])).join('')}<path d="M332 182h13v24h-13Z" fill="${c[5]}"/><path d="M350 176h11v30h-11Z" fill="#d9c7a6"/><path d="M366 186h14v20h-14Z" fill="${c[2]}"/>
+  <path d="M286 262H350V312H286Z" fill="#c9ccce"/><path d="M282 254H354V266H282Z" fill="#8f9598"/><path d="M294 276H342V300H294Z" fill="#4a4f52"/><path d="M304 276V288M332 276V288" stroke="#e8eaeb" stroke-width="4"/><circle cx="318" cy="260" r="3" fill="${c[1]}"/>${cup(297,290,'#fffaf0')}
+  <path d="M362 300Q362 270 382 270T400 300V312H362Z" fill="#ffffff" opacity=".4"/><path d="M366 300q8-9 16 0ZM383 300q8-9 16 0Z" fill="#c68745"/>
+  <path d="M258 312H400V326H258Z" fill="#7b4e31"/><path d="M264 326H400V424H264Z" fill="url(#${id}t)"/>${[0,1,2].map(i=>`<path d="M${274+i*44} 338h36v74h-36Z" fill="none" stroke="#8b5f40" stroke-width="2.4"/>`).join('')}
+  <path d="M0 404H264V424H400V550H0Z" fill="url(#${id}f)"/><path d="M0 432H400M0 466H400M0 506H400M60 404L20 432M150 404L140 432M250 404L262 432M100 432L72 466M210 432V466M330 432L362 466M40 466L0 506M160 466L148 506M280 466L306 506M84 506L60 550M210 506V550M350 506L380 550" stroke="#5e3a24" stroke-width="1.6" opacity=".55"/>
+  <ellipse cx="70" cy="516" rx="52" ry="9" fill="#1d1410" opacity=".25"/><path d="M66 420H74V506H66Z" fill="#2d2522"/><path d="M44 512Q70 498 96 512Z" fill="#2d2522"/><ellipse cx="70" cy="420" rx="54" ry="11" fill="#3b271c"/><ellipse cx="70" cy="416" rx="54" ry="11" fill="#a96f45"/>
+  <ellipse cx="54" cy="412" rx="14" ry="3.6" fill="#fffaf0"/>${cup(46,399,'#fffaf0')}<ellipse cx="53.500" cy="400" rx="7" ry="1.800" fill="#6a3f24"/><path d="M86 413v-14h9v14Z" fill="${c[0]}"/><path d="M90 400Q82 390 84 380Q92 388 90 400Q92 386 100 382Q100 394 90 400" fill="#4f7a55"/>
+  ${lamp(56,30,c[1])}${lamp(200,8,'#2f4a3f')}${lamp(338,30,c[1])}${shade}`
+ }
+ if(mode===8){
+  const frame=(x,y,w,h,art)=>`${y<200?`<path d="M${x-26} ${y+h+50}L${x+w*.36} 26H${x+w*.64}L${x+w+26} ${y+h+50}Z" fill="#fff6dc" opacity=".34"/>`:''}<path d="M${x+3} ${y+5}h${w}v${h}h${-w}Z" fill="#3b3532" opacity=".22"/><path d="M${x} ${y}h${w}v${h}h${-w}Z" fill="#2c2725"/><svg x="${x+4}" y="${y+4}" width="${w-8}" height="${h-8}" viewBox="0 0 100 140" preserveAspectRatio="none"><path d="M0 0H100V140H0Z" fill="#fbf7ee"/>${art}</svg>`
+  const spot=x=>`<path d="M${x-3} 17h6v8h-6Z" fill="#26262a"/><path d="M${x-8} 24h16l4 15h-24Z" fill="#26262a"/><ellipse cx="${x}" cy="39" rx="11" ry="3" fill="#fff3c9"/>`
+  const post=x=>`<ellipse cx="${x}" cy="437" rx="11" ry="3.500" fill="#8a6a2f"/><path d="M${x-2} 388h4v48h-4Z" fill="#c79b45"/><circle cx="${x}" cy="386" r="4.500" fill="#dab865"/>`
+  return `<defs>${grad('w',[[0,'#e2dfda'],[.6,'#f7f5f1'],[1,'#ebe7e1']])}${grad('f',[[0,'#b9b4ad'],[1,'#dcd8d1']])}</defs>
+  <rect width="400" height="550" fill="url(#${id}w)"/><path d="M0 0H400V14H0Z" fill="#c9c5bf"/><path d="M0 14H400V18H0Z" fill="#26262a"/>
+  ${frame(14,96,112,190,`<path d="M0 88Q30 62 58 84T100 74V140H0Z" fill="${c[7]}"/><path d="M0 112Q36 92 100 108V140H0Z" fill="${c[6]}"/><circle cx="64" cy="42" r="22" fill="${c[1]}"/><path d="M0 60H100" stroke="${c[3]}" stroke-width="5"/>`)}
+  ${frame(274,78,112,150,`<path d="M0 0H52V66H0Z" fill="${c[4]}"/><path d="M52 0H100V38H52Z" fill="${c[0]}"/><path d="M52 38H100V96H52Z" fill="#fbf7ee"/><path d="M0 66H52V140H0Z" fill="${c[2]}"/><path d="M52 96H100V140H52Z" fill="${c[7]}"/><path d="M52 0V140M0 66H52M52 38H100M52 96H100" stroke="#2c2725" stroke-width="4"/>`)}
+  ${frame(292,262,76,76,`<path d="M10 128Q24 20 50 20T90 128Z" fill="${c[5]}"/><path d="M28 128Q36 62 50 62T72 128Z" fill="${c[3]}"/>`)}
+  <path d="M134 262h20v13h-20ZM254 214h14v10h-14Z" fill="#fff" stroke="#c9c3ba" stroke-width="1"/><path d="M137 267h13M137 271h9M257 218h8" stroke="#9b948b" stroke-width="1.200"/>
+  <path d="M0 392H400V404H0Z" fill="#fffdf9"/><path d="M0 404H400" stroke="#aaa49c" stroke-width="1.600"/><path d="M0 405H400V550H0Z" fill="url(#${id}f)"/>
+  <path d="M14 405H126L112 486H4ZM274 405H386L398 476H288Z" fill="#fff" opacity=".2"/><path d="M0 452H400M0 505H400M98 405L52 550M200 405V550M302 405L348 550" stroke="#a7a199" stroke-width="1" opacity=".6"/>
+  ${post(18)}${post(70)}${post(122)}<path d="M18 392Q44 420 70 392Q96 420 122 392" fill="none" stroke="${c[1]}" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="334" cy="478" rx="58" ry="7" fill="#1d1a18" opacity=".18"/><path d="M288 444h8v32h-8ZM370 444h8v32h-8Z" fill="#2c2725"/><path d="M278 430H390V446H278Z" fill="#c69a6d"/><path d="M278 430H390L382 424H288Z" fill="#ddb68b"/>
+  ${[48,96,304,352].map(spot).join('')}${shade}`
+ }
+ if(mode===10){
+  const palm=(x,y,k,s=1,flip=1)=>`<g transform="translate(${x} ${y}) scale(${s*flip} ${s})">${[-78,-52,-26,0,26,52,78].map((a,i)=>`<path transform="rotate(${a})" d="M0 0Q-15-46 0-104Q15-46 0 0Z" fill="${i%2?k:'#2f6a4a'}"/><path transform="rotate(${a})" d="M0 0V-96" stroke="#d6e8bd" stroke-width="1.200" opacity=".6"/>`).join('')}</g>`
+  const mon=(x,y,r,s,k)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><path d="M0 0Q-38-8-36-46Q-30-82 0-92Q30-82 36-46Q38-8 0 0Z" fill="${k}"/><path d="M-37-52L-12-44M-34-28L-10-26M37-52L12-44M34-28L10-26M-25-74L-8-60M25-74L8-60" stroke="#e4eddc" stroke-width="5"/><path d="M0 0V-86" stroke="#cfe2b8" stroke-width="2"/></g>`
+  const flower=(x,y,k,r=7)=>[0,72,144,216,288].map(a=>`<circle cx="${(x+Math.cos(a*Math.PI/180)*r*.8).toFixed(1)}" cy="${(y+Math.sin(a*Math.PI/180)*r*.8).toFixed(1)}" r="${(r*.62).toFixed(1)}" fill="${k}"/>`).join('')+`<circle cx="${x}" cy="${y}" r="${(r*.42).toFixed(1)}" fill="#fff2c2"/>`
+  const pot=(x,y,k)=>`<path d="M${x-15} ${y}L${x} 0L${x+15} ${y}" stroke="#6d5a48" stroke-width="1.200" fill="none"/><path d="M${x-17} ${y}h34l-5 21q-12 6-24 0Z" fill="${k}"/><path d="M${x-15} ${y}Q${x-29} ${y+14} ${x-25} ${y+44}M${x-6} ${y}Q${x-13} ${y+30} ${x-9} ${y+58}M${x+8} ${y}Q${x+14} ${y+26} ${x+9} ${y+48}M${x+15} ${y}Q${x+30} ${y+16} ${x+26} ${y+38}" stroke="#4c8757" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="1 7"/><path d="M${x-18} ${y+2}Q${x-10} ${y-20} ${x} ${y-4}Q${x+10} ${y-20} ${x+18} ${y+2}Z" fill="#5b9a61"/>`
+  return `<defs>${grad('w',[[0,'#bfe0e8'],[.7,'#eaf5ea'],[1,'#dbe9cf']])}${grad('f',[[0,'#cdbfa6'],[1,'#e8ddc8']])}</defs>
+  <rect width="400" height="550" fill="url(#${id}w)"/>
+  <path d="M0 330Q60 276 118 316T236 306T340 312T400 298V400H0Z" fill="#a9cba2"/><path d="M0 352Q80 318 150 346T300 340T400 334V404H0Z" fill="#86b387"/>
+  <path d="M20 400V170Q20 20 200 20T380 170V400M74 400V176Q74 62 200 62T326 176V400M132 400V182Q132 108 200 108T268 182V400M200 20V108M20 170H132M268 170H380M20 250H132M268 250H380M20 330H132M268 330H380M44 104L92 128M96 52L122 86M356 104L308 128M304 52L278 86" fill="none" stroke="#f7faf4" stroke-width="5"/><path d="M20 400V170Q20 20 200 20T380 170V400" fill="none" stroke="#5f7d6d" stroke-width="7"/><path d="M0 0H400V46Q330 12 200 12T0 46Z" fill="#5f7d6d" opacity=".9"/>
+  <path d="M46 40L132 40 60 400H-40ZM250 40L300 40 330 400H232Z" fill="#fff" opacity=".17"/>
+  <path d="M0 396H400V550H0Z" fill="#577b4d"/><path d="M152 396H248L330 550H70Z" fill="url(#${id}f)"/><path d="M146 414H254M136 436H264M122 464H278M104 500H296M178 396L166 414M222 396L236 414M196 414L192 436M158 436L144 464M244 436L254 464M202 464L200 500M150 500L136 550M252 500L268 550" stroke="#a8987c" stroke-width="1.600" opacity=".75"/>
+  <path d="M58 402L66 270H78L82 402Z" fill="#8a6847"/><path d="M320 402L326 292H338L344 402Z" fill="#8a6847"/><path d="M61 380h20M62 356h18M64 330h16M65 304h14M322 384h20M323 360h18M325 334h15" stroke="#5f452c" stroke-width="2"/>
+  ${palm(72,274,'#3f8658',1.05)}${palm(332,296,'#4a9160',.98)}
+  <path d="M0 402Q30 380 62 398T126 400L108 452H0ZM274 400Q306 380 338 398T400 396V452H290Z" fill="#3f6f46"/><path d="M0 440Q40 414 84 438L64 550H0ZM312 440Q356 414 400 436V550H336Z" fill="#335f3e"/>
+  ${[[18,410,1],[42,398,2],[68,412,0],[94,404,1],[118,414,3],[288,410,2],[312,400,0],[336,412,1],[362,400,3],[386,412,2]].map(([x,y,k])=>flower(x,y,c[k],8)).join('')}${[[22,456,3,11],[54,446,0,12],[352,448,1,12],[384,458,2,11]].map(([x,y,k,r])=>flower(x,y,c[k],r)).join('')}
+  ${mon(6,560,24,1,'#2c6b49')}${mon(52,568,-6,.82,'#3d8559')}${mon(394,560,-24,1,'#2c6b49')}${mon(346,568,8,.82,'#3d8559')}
+  ${pot(118,66,c[3])}${pot(284,66,c[3])}${shade}`
+ }
+ if(mode===11){
+  const win=(x,y,cols,rows,w,h,gx,gy,k)=>Array.from({length:rows},(_,r)=>Array.from({length:cols},(_,i)=>`<path d="M${x+i*gx} ${y+r*gy}h${w}v${h}h${-w}Z" fill="${(r*3+i*5)%4?k:'#5c6385'}"/>`).join('')).join('')
+  const sign=(x,y,w,h,k,mark)=>`<path d="M${x-5} ${y-5}h${w+10}v${h+10}h${-w-10}Z" fill="${k}" opacity=".3"/><path d="M${x} ${y}h${w}v${h}h${-w}Z" fill="${k}"/><path d="M${x+3} ${y+3}h${w-6}v${h-6}h${6-w}Z" fill="none" stroke="#fff" stroke-width="1.500" opacity=".85"/>${mark}`
+  const walker=(x,y,s,k)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${k}"><circle cx="0" cy="-43" r="5"/><path d="M-7-36Q0-41 7-36L9-15H5L6 0H1L0-14-2 0H-7L-5-15H-9Z"/></g>`
+  return `<defs>${grad('w',[[0,'#38406f'],[.45,'#8a6f9c'],[.72,'#f0a98b'],[1,'#ffd9a8']])}${grad('l',[[0,'#3a3f5e'],[1,'#4d5069']])}${grad('r',[[0,'#4a4260'],[1,'#5d5068']])}${grad('f',[[0,'#7b6f7c'],[1,'#4b4656']])}${grad('s',[[0,'#fff0c4'],[1,'#ffd58a']])}</defs>
+  <rect width="400" height="550" fill="url(#${id}w)"/>
+  <path d="M140 390V190H166V150H190V212H208V172H236V228H262V390Z" fill="#6f5f86"/>${win(146,200,2,8,6,9,11,20,'#ffd99a')}${win(172,162,1,10,6,9,11,20,'#ffd99a')}${win(213,184,2,9,6,9,11,20,'#ffd99a')}
+  <path d="M0 24L112 66V396H0Z" fill="url(#${id}l)"/><path d="M112 118L148 134V392H112Z" fill="#5a5876"/><path d="M400 14L290 62V396H400Z" fill="url(#${id}r)"/><path d="M290 124L252 140V392H290Z" fill="#695c7a"/>
+  ${win(12,80,3,5,20,24,31,38,'#ffe0a0')}${win(118,150,2,6,9,15,14,30,'#ffe0a0')}${win(306,78,3,5,20,24,30,38,'#ffe0a0')}${win(258,156,2,6,9,15,14,30,'#ffe0a0')}
+  <path d="M0 286H112V396H0ZM290 286H400V396H290Z" fill="#2b2a3c"/><path d="M6 312H46V392H6ZM52 312H104V392H52ZM298 312H350V392H298ZM356 312H394V392H356Z" fill="url(#${id}s)"/>
+  <path d="M0 284H112L118 306H0Z" fill="${c[1]}"/><path d="M14 284h14v22h-14ZM42 284h14v22h-14ZM70 284h14v22h-14ZM98 284h14l5 22h-19Z" fill="#fff6e4"/><path d="M290 284H400V306H284Z" fill="${c[7]}"/><path d="M302 284h14v22h-14ZM330 284h14v22h-14ZM358 284h14v22h-14ZM386 284h14v22h-14Z" fill="#fff6e4"/>
+  <path d="M70 336q8-9 16 0l5 30q-13 7-26 0ZM78 366v22M70 388h16" fill="${c[2]}" stroke="#7a5b3c" stroke-width="2"/><path d="M314 336q8-9 16 0l-2 16 8 34h-28l8-34Z" fill="${c[0]}"/><path d="M364 366h22v18h-22Z" fill="${c[3]}"/><path d="M369 366q6-13 12 0" fill="none" stroke="#5d432d" stroke-width="2"/><path d="M14 350h24v4H14ZM14 374h24v4H14Z" fill="#b98a4e"/><path d="M18 338h8v12h-8ZM29 342h7v8h-7ZM17 364h16v10h-16Z" fill="${c[5]}"/>
+  ${sign(92,170,24,82,c[0],'<path d="M104 184l7 8-7 8-7-8ZM104 208v30M97 216h14M97 228h14" fill="#fff" stroke="#fff" stroke-width="2"/>')}${sign(284,152,24,74,c[1],'<circle cx="296" cy="172" r="7" fill="none" stroke="#fff" stroke-width="2.500"/><path d="M289 192h14M289 202h14M289 212h14" stroke="#fff" stroke-width="2.500"/>')}${sign(334,226,56,30,c[4],'<path d="M346 248v-9h16v9ZM349 239q5-9 10 0M368 238h14M368 246h10" fill="none" stroke="#fff" stroke-width="2.200"/>')}${sign(12,230,56,28,c[3],'<path d="M24 238h14v7q-7 7-14 0ZM38 240q6 0 0 5M46 240h14M46 248h10" fill="none" stroke="#fff" stroke-width="2.200"/>')}
+  <path d="M0 108Q100 168 200 122T400 100M0 60Q110 112 214 74T400 50" fill="none" stroke="#2b2a3c" stroke-width="1.400"/>${[[22,119],[58,134],[98,143],[140,141],[180,130],[222,114],[262,106],[306,102],[350,101],[388,100],[40,76],[84,89],[130,93],[176,86],[220,72],[264,63],[310,57],[356,53]].map(([x,y])=>`<circle cx="${x}" cy="${y+6}" r="8" fill="#ffe7a6" opacity=".35"/><circle cx="${x}" cy="${y+6}" r="3.400" fill="#fff4cf"/>`).join('')}
+  <path d="M0 394H400V550H0Z" fill="url(#${id}f)"/><path d="M0 394H140L74 440H0ZM260 394H400V440H326Z" fill="#a397a1"/><path d="M0 440H74L70 447H0ZM400 440H326L330 447H400Z" fill="#6d6472"/>
+  ${walker(150,404,.62,'#3f3a55')}${walker(164,402,.56,'#544b68')}${walker(240,402,.58,'#3f3a55')}${walker(253,408,.7,'#4b4361')}${walker(126,416,.86,'#38344d')}
+  ${[0,1,2,3,4,5,6,7].map(i=>`<path d="M${i*52-2} 470h30l${(i-3.5)*5} 50h-34Z" fill="#f4eee6" opacity=".86"/>`).join('')}
+  <path d="M34 214V440M366 214V440" stroke="#24222f" stroke-width="5"/><path d="M26 440h16v7h-16ZM358 440h16v7h-16Z" fill="#24222f"/><circle cx="34" cy="206" r="26" fill="#ffe7a6" opacity=".28"/><circle cx="366" cy="206" r="26" fill="#ffe7a6" opacity=".28"/><path d="M25 194h18l-4 24h-10ZM357 194h18l-4 24h-10Z" fill="#fff1c0" stroke="#24222f" stroke-width="2.500"/>${shade}`
+ }
+ const col=x=>`<path d="M${x} 40h34v352h-34Z" fill="url(#${id}c)"/><path d="M${x-6} 40h46v12h-46ZM${x-7} 384h48v18h-48Z" fill="#c9a45c"/><path d="M${x-6} 52h46v5h-46Z" fill="#a98442"/>`
+ const bag=(x,y,k,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M8 0Q8-13 17-13T26 0" fill="none" stroke="#4a3527" stroke-width="2.600"/><path d="M2 0H32L35 25H-1Z" fill="${k}"/><path d="M2 0H32L33 8Q17 15 1 8Z" fill="#00000026"/><circle cx="17" cy="11" r="2.200" fill="#e8c877"/></g>`
+ const shoe=(x,y,k)=>`<path d="M${x} ${y}q9 1 14 9l12 4v4h-15l-8-7v7h-3Z" fill="${k}"/>`
+ const paper=(x,y,w,h,k)=>`<path d="M${x+w*.28} ${y}q0-15 ${w*.22}-15t${w*.22} 15" fill="none" stroke="#5a4636" stroke-width="2"/><path d="M${x} ${y}h${w}v${h}h${-w}Z" fill="${k}"/><path d="M${x+w} ${y}l8 5v${h-9}l-8 4Z" fill="${k}"/><path d="M${x+w} ${y}l8 5v${h-9}l-8 4Z" fill="#00000033"/><path d="M${x} ${y+h*.46}h${w}v4h${-w}Z" fill="#ffffff8c"/>`
+ return `<defs>${grad('w',[[0,'#f3e9da'],[1,'#e2d2ba']])}${grad('c',[[0,'#d8c7ae'],[.35,'#fbf4e8'],[1,'#cdbb9f']],1)}${grad('f',[[0,'#cfc0aa'],[1,'#f3ebde']])}${grad('g',[[0,'#fff7e2'],[1,'#e9d9bb']])}</defs>
+ <rect width="400" height="550" fill="url(#${id}w)"/><path d="M0 0H400V40H0Z" fill="#fbf5ea"/><path d="M0 36H400V41H0Z" fill="#c9a45c"/>
+ <path d="M136 392V152Q136 92 200 92T264 152V392Z" fill="#d9c5a5"/><path d="M144 392V154Q144 100 200 100T256 154V392Z" fill="url(#${id}g)"/>
+ <path d="M144 236H256V248H144Z" fill="#f8f0e1"/><path d="M144 214H256V236H144Z" fill="#bcd3d6" opacity=".6"/><path d="M144 214H256" stroke="#c9a45c" stroke-width="3"/><path d="M162 214V236M181 214V236M200 214V236M219 214V236M238 214V236" stroke="#fff" stroke-width="1.500"/>
+ <path d="M150 392L222 248H252L186 392Z" fill="#8d8a88"/><path d="M155 392L226 248H248L181 392Z" fill="#595a5e"/>${[0,1,2,3,4,5,6,7].map(i=>`<path d="M${163+i*7.8} ${376-i*16}h${26-i*.5}" stroke="#aeb0b3" stroke-width="2"/>`).join('')}<path d="M148 372L220 228M188 380L256 240" stroke="#302f33" stroke-width="4" stroke-linecap="round"/>
+ ${[0,1].map(i=>`<ellipse cx="200" cy="${62+i*16}" rx="${70-i*24}" ry="${9-i*2}" fill="none" stroke="#c9a45c" stroke-width="3.500"/><ellipse cx="200" cy="${64+i*16}" rx="${70-i*24}" ry="${9-i*2}" fill="none" stroke="#fff4cf" stroke-width="2.400"/>`).join('')}<path d="M200 0V52M136 62L200 22L264 62" stroke="#c9a45c" stroke-width="1.200" fill="none"/>
+ <path d="M42 96H112V362H42ZM288 96H358V362H288Z" fill="#fffaf0"/><path d="M42 96H112V362H42ZM288 96H358V362H288Z" fill="none" stroke="#c9a45c" stroke-width="3"/>
+ ${[0,1,2].map(r=>`<path d="M44 ${176+r*76}h66v5h-66ZM290 ${176+r*76}h66v5h-66Z" fill="#d6bd8a"/><path d="M44 ${181+r*76}h66v7h-66ZM290 ${181+r*76}h66v7h-66Z" fill="#fff1c4" opacity=".75"/>`).join('')}
+ ${bag(60,150,c[1])}${shoe(50,235,c[2])}${shoe(78,235,c[2])}${bag(48,306,c[5],.86)}${bag(80,310,c[3],.72)}
+ ${shoe(296,159,c[7])}${shoe(324,159,c[7])}${bag(306,226,c[0])}${bag(294,306,c[4],.86)}${bag(326,310,c[6],.72)}
+ ${col(2)}${col(364)}
+ <path d="M0 396H400V550H0Z" fill="url(#${id}f)"/><path d="M0 396H400" stroke="#a98442" stroke-width="2"/>
+ <path d="M80 396L160 396 118 440H18ZM240 396H320L382 440H282ZM118 440H282L314 490H86ZM0 462V490H86L46 550H0ZM400 462V490H314L354 550H400Z" fill="#b79f7c" opacity=".3"/><path d="M0 440H400M0 490H400M160 396L46 550M240 396L354 550M80 396L0 468M320 396L400 468" stroke="#a89272" stroke-width="1" opacity=".7"/>
+ <ellipse cx="70" cy="511" rx="52" ry="7" fill="#1d1410" opacity=".2"/>${paper(26,440,42,68,c[1])}${paper(74,466,30,44,c[3])}
+ <ellipse cx="342" cy="511" rx="42" ry="7" fill="#1d1410" opacity=".2"/><path d="M308 470H376V480H308Z" fill="#c9a45c"/><path d="M314 480h5v30h-5ZM365 480h5v30h-5Z" fill="#a98442"/><path d="M304 456Q304 448 314 448H370Q380 448 380 456V470H304Z" fill="${c[0]}"/><path d="M304 460H380" stroke="#00000022" stroke-width="2"/>${shade}`
+}

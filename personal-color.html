@@ -150,15 +150,15 @@ footer{font-size:11px;flex-wrap:wrap}progress{margin-bottom:20px}
 .resultTools button:disabled{color:#606963;background:#f5f6f5;cursor:default}
 .panel .reviewNav button{flex:1;background:transparent;border:0;color:#21151a;text-decoration:underline;text-underline-offset:4px}
 .reviewNav{margin:0}
-</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css"><link rel="stylesheet" href="assets/kfta-app.css?v=2">
+dialog.krd .yes,dialog.krd .yes:hover{background:#0f6f74!important;color:#fff!important;border:0!important;opacity:1!important;font-weight:800!important}dialog.krd .yes i{display:inline-block;width:26px;line-height:26px;margin-right:6px;border-radius:50%;background:#f2b01e;color:#21151a;font-style:normal;text-align:center}dialog.krd .left{margin:12px 0 0;color:#b3261e;font-weight:700;text-align:center}dialog.krd fieldset.miss legend{color:#b3261e}dialog.krd fieldset.miss .o{outline:3px solid #b3261e;outline-offset:5px}</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css"><link rel="stylesheet" href="assets/kfta-app.css?v=5">
 <header><a class="lg" href="index.html" aria-label="한국패션테라피협회 홈페이지"><img src="assets/kfta-logo-real.png" alt="한국패션테라피협회" width="161" height="44"></a><button class="link" id="nav"></button></header>
 <main id="app" tabindex="-1" style="outline:none"></main>
 <footer><span>© 한국패션테라피협회</span><span>내 색 찾기</span></footer>
 <dialog id="viewer"><div id="field"></div><div class="pad"><p><b id="checkPoint"></b><br>거울 앞에서 화면을 턱 아래에 대고<br>두 색을 번갈아 눌러 보세요.</p>
 <div class="test"><button onclick="showColor(0)" id="a"></button><button onclick="showColor(1)" id="b"></button></div>
 <button class="primary" onclick="viewer.close()">닫고 색 고르기 <span>✓</span></button></div></dialog>
-<script src="assets/js/kfta-research.js?v=3"></script>
-<script src="assets/js/kfta-back.js?v=1"></script>
+<script src="assets/js/kfta-research.js?v=6"></script>
+<script src="assets/js/kfta-steps.js?v=1"></script><script src="assets/js/kfta-back.js?v=1"></script>
 <script>
 const types=[
 ['봄 라이트','Spring Light','햇살처럼 가벼운 복숭아빛','크림 블라우스와 베이지 팬츠에 피치색 가방을 더해 보세요.|얇은 실크 소재가 은은한 광택을 더해 줘요.','크림 FFF0CA|피치 FFB995|살구 FFCE8E|레몬 FFE488|민트 9DE3C2|하늘 9FDCE9'],
@@ -227,7 +227,7 @@ function wearTabs(fn){
 function askWear(){
  screen=askWear
  const pic=(list,i)=>`<img alt="" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(list[i])}">`
- render(`<section class="panel easy"><div class="row"><button class="link" onclick="home()">← 이전</button><b>시작하기 전에</b><span></span></div>
+ render(`<section class="panel easy">${stepBar({at:'시작하기 전에',prev:'home()',next:'quiz()',wait:wearKnown?'':'여성복과 남성복 중에 골라 주세요'})}
  <h2>어떤 옷으로 보여 드릴까요?</h2><p>고른 옷으로 결과와 코디를 보여 드려요.</p>
  <div class="compare wearPick"><button class="answer" onclick="wear=0;wearKnown=true;quiz()">${pic(dolls,0)}여성복</button><button class="answer" onclick="wear=1;wearKnown=true;quiz()">${pic(menDolls,0)}남성복</button></div></section>`,'8타입 보기 ↗',gallery)
 }
@@ -248,8 +248,8 @@ function outfit(i){
  return `<svg class="look" viewBox="0 0 320 710" role="img" aria-label="${captionOf(i)}"><image width="320" height="710" href="data:image/svg+xml;charset=utf-8,${encodeURIComponent(dollOf(i))}"/></svg>`
 }
 function gallery(){
- render(`<section class="panel"><div class="eyebrow">COLOR LIBRARY</div><h2>8가지 컬러 팔레트</h2><p>눌러서 스타일링 보기</p>${wearTabs(gallery)}
- <div class="grid">${types.map((t,i)=>`<button onclick="result(${i},false)">${outfit(i)}${t.name}<div class="strip">${t.colors.map(c=>`<i style="background:${c[1]}"></i>`).join('')}</div></button>`).join('')}</div></section>`,'← 돌아가기',screen)
+ render(`<section class="panel">${stepBar({at:'팔레트',prev:'screen()'})}<div class="eyebrow">COLOR LIBRARY</div><h2>8가지 컬러 팔레트</h2><p>눌러서 스타일링 보기</p>${wearTabs(gallery)}
+ <div class="grid">${types.map((t,i)=>`<button onclick="result(${i},false)">${outfit(i)}${t.name}<div class="strip">${t.colors.map(c=>`<i style="background:${c[1]}"></i>`).join('')}</div></button>`).join('')}</div></section>`,'처음으로',home)
 }
 function sample(cv,c,eye){
  const g=cv.getContext('2d');cv.height=200;cv.width=200
@@ -284,7 +284,7 @@ const menQuestions={
 const ask=n=>wear&&menQuestions[questions[n].kind]?{...questions[n],...menQuestions[questions[n].kind]}:questions[n]
 let firstStep=0
 function start(mode,sex){
- if(window.KFTAResearch)KFTAResearch.ask(()=>{KFTAResearch.count('color.start');begin(mode,sex)});else begin(mode,sex)
+ if(window.KFTAResearch)KFTAResearch.ask(()=>{KFTAResearch.count('color.start');begin(mode,sex)},sex??(wearKnown?wear:undefined));else begin(mode,sex)
 }
 function begin(mode,sex){
  if(sex!==undefined){wear=sex;wearKnown=true}
@@ -313,14 +313,24 @@ function quiz(){
  if(mirror)pair=q.options.map((name,i)=>({name,hex:q.colors[i]}))
  const cards=q.options.map((label,i)=>`<button class="answer" aria-pressed="${answers[step]===i}" onclick="pick(${i})">${illustration(q,i)}${label}</button>`).join('')
  render(`<section class="panel easy">
- <div class="row"><button class="link" onclick="if(reviewing)reviewAnswers();else if(step>firstStep){step--;quiz()}else home()">← 이전</button><b>${mirror?'거울 비교':'나의 체크리스트'}</b><span>${current} / ${count}</span></div>
- <progress value="${current}" max="${count}" aria-label="진행도"></progress>
+ ${stepBar({at:mirror?'거울 비교':'체크리스트',now:current,of:count,prev:'quizBack()',next:'quizNext()',wait:answers[step]===undefined?'하나를 고르면 다음으로 넘어가요':''})}
 
  <h2>${q.title}</h2><p>${q.hint}</p>
  ${mirror?'<button class="primary enlarge" onclick="showColor(0);viewer.showModal()">두 색 크게 비교하기 ↗</button>':''}
  <div class="${q.kind==='mood'?'words':'compare'}">${cards}</div>
  <button class="link skip" aria-pressed="${answers[step]===null}" onclick="pick(null)">${mirror?'차이가 없거나 잘 모르겠어요':q.skip?q.skip:q.kind==='lip'?'쓰지 않거나 다른 색이에요':'잘 모르겠어요'} · 건너뛰기</button></section>`,'8타입 보기 ↗',gallery)
  app.querySelectorAll('canvas').forEach((cv,i)=>sample(cv,q.colors[i],q.kind==="eyes"))
+}
+function quizBack(){
+ if(reviewing)reviewAnswers()
+ else if(step>firstStep){step--;quiz()}
+ else home()
+}
+// 이미 답한 질문은 다시 고르지 않고 넘어간다.
+function quizNext(){
+ if(reviewing)return reviewAnswers()
+ if(++step===questions.length)finish()
+ else quiz()
 }
 function pick(v){
  if(reviewing){answers[step]=v;reviewAnswers();return}
@@ -406,7 +416,7 @@ function reviewAnswers(){
   const n=firstStep+k,v=answers[n],q=ask(n)
   return `<button onclick="step=${n};reviewing=true;quiz()"><span>${k+1}. ${q.title}<strong>${v==null?'건너뜀':q.options[v]}</strong></span><u>수정</u></button>`
  }).join('')
- render(`<section class="panel"><h2>내가 고른 답</h2><p>바꾸고 싶은 답을 누르세요.</p>${wearTabs(reviewAnswers)}<div class="responses">${rows}</div><button class="primary" onclick="finish()">결과 보기 <span>→</span></button><button class="link skip" onclick="home()">처음으로</button></section>`,'← 결과',finish)
+ render(`<section class="panel">${stepBar({at:'내가 고른 답',prev:'edit()',next:'finish()',nextName:'결과'})}<h2>내가 고른 답</h2><p>바꾸고 싶은 답을 누르세요.</p>${wearTabs(reviewAnswers)}<div class="responses">${rows}</div><button class="primary" onclick="finish()">결과 보기 <span>→</span></button><button class="link skip" onclick="home()">처음으로</button></section>`,'8타입 보기 ↗',gallery)
 }
 let chosenLook=null
 function selectLook(i){
@@ -417,8 +427,9 @@ function selectLook(i){
  const go=$('goCloset')
  go.href=closetUrl(i)
  go.removeAttribute('aria-disabled')
+ app.querySelector('.stepBar .next').removeAttribute('aria-disabled')
  go.setAttribute('aria-label',types[i].name+' 내 코디 완성하기')
- if(answers.length===questions.length)window.KFTAResearch?.hold('color',researchData(candidates(answers)))
+ if(answers.length===questions.length)window.KFTAResearch?.hold('color',researchData(candidates(answers)),8000)
 }
 // 동의한 사람의 답만, 이름 없이 넘긴다.
 function researchData(ids){
@@ -433,6 +444,7 @@ function finish(){
 
  const few=ids.length>2
  render(`<section class="panel">
+ ${stepBar({at:'나의 결과',prev:'reviewAnswers()',next:"$('goCloset').click()",nextName:'코디',wait:'팔레트를 먼저 골라 주세요'})}
  ${few?'<h2>조금 더 비교해 볼까요?</h2><p>답을 다시 확인하거나 코디에 쓸 팔레트를 골라 보세요.</p>':seasonCard(ids[0])+'<p>팔레트를 하나 고르면 코디하거나 결과를 공유할 수 있어요.</p>'}
  <div class="grid">${ids.map(i=>`<div class="pickLook"><button class="pickPalette" data-index="${i}" aria-pressed="false" onclick="selectLook(${i})">${outfit(i)}${types[i].name}<span class="shade">${shades[i]}</span><div class="strip">${types[i].colors.map(c=>`<i style="background:${c[1]}"></i>`).join('')}</div></button>
  <button class="moreTips" aria-label="${types[i].name} 자세히 보기" onclick="selectLook(${i});result(${i},false,true)">자세히 보기 ›</button></div>`).join('')}</div>
@@ -440,12 +452,13 @@ function finish(){
  ${resultTools()}
  <div class="test reviewNav"><button onclick="reviewAnswers()">내 답 확인·수정</button><button onclick="home()">처음으로</button></div>
  <div id="krReview"></div>
- ${programLinks()}</section>`,'← 내 답 확인·수정',reviewAnswers)
+ ${programLinks()}</section>`,'8타입 보기 ↗',gallery)
  window.KFTAResearch?.count('color.finish')
  window.KFTAResearch?.review('color',$('krReview'))
  if(ids.includes(chosenLook))selectLook(chosenLook)
  else chosenLook=null
- window.KFTAResearch?.hold('color',researchData(ids))
+ // 팔레트를 천천히 고르는 분이 많아 넉넉히 기다린다. 화면을 떠나면 그때 바로 보낸다.
+ window.KFTAResearch?.hold('color',researchData(ids),chosenLook===null?180000:8000)
 }
 function showColor(i){
  $('checkPoint').textContent=questions[step].title
@@ -476,7 +489,7 @@ function result(i,personal,fromList=false,shared=false){
  if(personal||fromList)rememberPalette(i)
  const t=types[i]
  const dress=`<a class="primary continue" onclick="rememberPalette(${i})" href="${closetUrl(i)}">${returnToLook?'선택한 옷으로 코디하기':'이 색으로 코디하기'} <span>→</span></a>`
- render(`<section class="panel">${colorCover(i,dress+(shared?'<button class="link skip" onclick="start(true)">나도 내 색 찾기 →</button>':''))}<div class="eyebrow">${personal?'MY PERSONAL COLOR':'COLOR LIBRARY'} · 0${i+1}</div>
+ render(`<section class="panel">${stepBar({at:'팔레트',prev:personal?'edit()':fromList?'finish()':'gallery()',next:"app.querySelector('.continue').click()",nextName:'코디'})}${colorCover(i,dress+(shared?'<button class="link skip" onclick="start(true)">나도 내 색 찾기 →</button>':''))}<div class="eyebrow">${personal?'MY PERSONAL COLOR':'COLOR LIBRARY'} · 0${i+1}</div>
  <div class="result"><h2>${t.name}</h2>
  <em>${t.tone} · ${t.en}</em><p class="mood">${t.mood}</p>${wearTabs(()=>result(i,personal,fromList,shared))}<div class="duo">${outfit(i)}
  <div class="swatches">${t.colors.map(([n,c])=>`<div><i style="background:${c}"></i>${n}</div>`).join('')}</div>
@@ -487,7 +500,7 @@ function result(i,personal,fromList=false,shared=false){
  ${fromList?'<button class="link skip" onclick="reviewAnswers()">내 답 확인·수정</button>':''}
  ${programLinks()}
  <div class="test"><button onclick="gallery()">8타입 보기</button><button onclick="start(true)">${fromList?'다시 찾기':'내 색 찾기 시작'}</button></div>
- <button class="primary" onclick="home()">${personal?'다시 하기':'처음으로'} <span>→</span></button><small>${fromList?'자가 체크로 살펴보는 참고용 팔레트예요.':'조명과 화면에 따라 달라지는 참고 결과예요.'}</small></section>`,personal?'← 응답 수정':'← 목록으로',personal?edit:fromList?finish:gallery)
+ <button class="primary" onclick="home()">${personal?'다시 하기':'처음으로'} <span>→</span></button><small>${fromList?'자가 체크로 살펴보는 참고용 팔레트예요.':'조명과 화면에 따라 달라지는 참고 결과예요.'}</small></section>`,'8타입 보기 ↗',gallery)
 }
 const paletteCodes={
  "spring-light": "iVBORw0KGgoAAAANSUhEUgAAAPUAAAD1AQAAAACgyo7IAAADHElEQVR4nO1ZQY7jOAws2gHkm7wvkD8Sa/ZZDaTH7jjAfivu+Yh8m9tKNxmwwwXlmWvmtuGheRAMC0EKFFnFkonxLNbq6Tbwtf88qq/9p1EBiYgqfBBRuxPmdu8abnciolFH/gbmO2pmXkbXUKzntY5wzFHJ+e7UIK2Sv3rGmd4780gjqPxUA74SNwcfd59qnkLybjzeQg2+IfDVTnNzbnfffCZN+GrOwG1ZvyfyoIiF5wjwQwu+D6JvePP2igvMNY2uAbAQtQrwgY+Qhn1g4Ey8OXOXnpbICvDFC0ACZo41m5knzv73u6wAH0+MHnUwHOuA3o6SP6AkUQO+OASeeXO5MHUBSVHT+cKZB2o2d7u57HmTSgSyjzryx6OcZR3MzKPjmUfk3rJ0Cr8e3wlIGzIYyExwRP9uaPpEMDsNowZ+iXXIsFvJWijnm30pQlaQvwrAm296AA0tIxqkKdg73jr0InIK8NkT8o/lJP17A18tdck7E/j6P/3/n/U32L0thLd35FvA3tN6PEFF/bFwcTDC1NnzCJkPnFHBf5UsSxpi8ZI7NZ+oQ9NjCKvXMt+/efPhTshn4pDPtPrkWyw8sQJ8EH2TU91QFnMXau5t4exBi35kEVxA9I3iEOBFSSSyBn+5uabHDblP01yYkK+oZ1X9O8eLk9EeRtIJFP2NCs63AnARaRvFcNQhkciaMGFzVpI/no75z8yl5HgK8MWfs5752fMk833xHxyMOBF4LfhGHPOLTC1GTEiZpI9FQ/8yw8cb8Gnfffput8U8LJEVE6Kh/uLAIKk66QzzwOXQXz3zH8B7C5eR3rv0zU6hgR0XHfPf4X/LhUYuTXK3o1QifpFg9Xp8JQ5DuaG0rpFOLheDKvxRC9CDup8ZcD9/MJbV49KBxGW+Gl/16/408Zw8TSH32Du5Tg2a6q8cqPhzFH4+6o/09C+AvYNfJnEicj9pSybx+vxVvx/qgE/ArX/Hf2azt3ung59P5f5UpKNDDyJwG5eiKQ3/FV+PD8dnBBISfNgpHPwnclzGmZfXH319H3wa1fNtfO0/jz/l5z//u0pvJWomlAAAAABJRU5ErkJggg==",

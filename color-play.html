@@ -323,7 +323,7 @@ body:has(.paperCover) header{padding-left:55px;padding-right:55px}
 .film canvas{display:block;width:100%;height:auto;margin:auto;max-width:100%}
 .film::backdrop{background:#17231ed9}
 .filmActions{display:flex;align-items:center;justify-content:space-between;font-size:14px;padding-top:9px}
-.filmActions a{background:#0f6f74;color:white;padding:10px;border-radius:8px;display:inline-block}
+.filmCar{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}.filmCar button{min-height:44px;border:2px solid #21151a;border-radius:0;background:#fffaf0;color:#21151a;font-size:15px;font-weight:700}.filmCar button[aria-pressed=true]{background:#0f6f74;border-color:#0f6f74;color:#fff}.filmActions a{background:#0f6f74;color:white;padding:10px;border-radius:8px;display:inline-block}
 @media(max-width:740px){
  .studio .mirror .theatre,.studio .mirror .cabinet{height:32svh;min-height:172px}
  .filmBtn{padding:6px}
@@ -534,14 +534,14 @@ main:has(.edition){max-width:960px;padding:0 0 22px}
 .wardrobe .gentTabs{grid-template-columns:repeat(6,minmax(0,1fr))}.gentTabs svg{height:52px;border-radius:6px}.gentTabs button{font-weight:700}
 .wardrobe .gentTabs~.iconTabs{grid-template-columns:repeat(6,minmax(0,1fr))}.wardrobe .iconTabs.gentTabs+.iconTabs button{background:#fff}.wardrobe .iconTabs.gentTabs+.iconTabs svg{width:100%;height:40px}
 .flatBox svg{display:block;width:100%;height:auto;border-radius:12px;margin:4px 0 12px}.moods span{font-size:12px;opacity:.75}.moods b{display:block;font-size:13px;line-height:1.3}.wardrobe .sets.moods{grid-template-columns:repeat(3,minmax(0,1fr))}.suitGo{width:100%;margin:4px 0 10px}.shoeBox{background:#efe6d8;border-radius:12px;padding:14px 12px 16px;text-align:center;margin:4px 0 12px}.shoeBox svg{display:block;width:min(100%,280px);height:auto;margin:0 auto 6px}.shoeBox b{display:block;font-size:18px}.shoeBox span{font-size:15px}.matchBelt{min-height:46px;border:1px solid #21151a;border-radius:10px;background:#fff;font-size:15px;font-weight:700}.moodNote{margin:10px 2px 16px;padding:12px 14px;background:#fff;border-radius:10px;font-size:15px;line-height:1.55}.moodNote b{display:block}
-.sexPick{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:620px;margin:18px auto}.sexPick button{display:grid;justify-items:center;padding:0 0 16px;background:#fffdf6;border:2px solid #21151a;border-radius:0;overflow:hidden}.sexPick i{display:block;width:100%;background:#d9542b;margin-bottom:12px}.sexPick button+button i{background:#0f6f74}.sexPick svg{display:block;height:min(48svh,440px);width:100%;margin-top:14px}.sexPick b{font-size:24px}.sexPick span{font-size:14px;padding:4px 6px 0;word-break:keep-all}
+.sexPick{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:620px;margin:18px auto}.sexPick button{display:grid;align-content:start;justify-items:center;padding:0 0 16px;background:#fffdf6;border:2px solid #21151a;border-radius:0;overflow:hidden}.sexPick i{display:block;width:100%;background:#d9542b;margin-bottom:12px}.sexPick button+button i{background:#0f6f74}.sexPick svg{display:block;height:min(48svh,440px);width:100%;margin-top:14px}.sexPick b{font-size:24px}.sexPick span{font-size:14px;padding:4px 6px 0;word-break:keep-all}
 .carHead{margin:18px 0 8px}.carList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.carList button{background:#fff;border-radius:10px;padding:8px 4px;font-size:14px;border:1px solid #c9c2b8}.carList button[aria-pressed=true]{outline:3px solid #0f6f74}.carList svg{display:block;width:100%;height:auto}
 .gentHint{margin:0 0 10px;font-size:15px}
 .gentSubs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:14px 0 4px}.gentSubs button{min-height:44px;padding:6px 2px;border-radius:10px;background:#fff;border:1px solid #c9c2b8;font-size:15px;font-weight:600}.wardrobe .gentSubs button[aria-pressed=true]{background:#0f6f74;color:#fff;outline:none}
 .wardrobe .shirtParts{grid-template-columns:repeat(3,minmax(0,1fr))}.wardrobe .shirtParts svg{height:auto;max-height:110px;border-radius:6px}.wardrobe .tall svg:not(.ico){height:96px}
 .gentRow{display:flex;align-items:center;gap:10px;margin:12px 2px 4px;font-size:15px}.gentRow b{white-space:nowrap}.gentRow .pills{flex:1;margin:0}
 .wardrobe .shirtParts button,.wardrobe .details button{font-size:14px}
-.decoMen svg{background:#d5dbdd;border-radius:8px}.decoGroup{font-size:16px;margin:16px 0 8px;text-align:left}.lookBar{display:flex;gap:8px;margin:0 0 10px;overflow-x:auto}.lookBar button{flex:1 1 0;min-height:46px;padding:8px 6px;border:2px solid #21151a;border-radius:0;background:#fffaf0;color:#21151a;font-size:15px;font-weight:700;white-space:nowrap}.lookBar button[aria-pressed=true]{background:#0f6f74;border-color:#0f6f74;color:#fff}.lookBar .back{background:#21151a;color:#f2b01e}</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css"><link rel="stylesheet" href="assets/kfta-app.css?v=3">
+:root{--edge:max(16px,calc((100vw - 1040px)/2 - 8px))}body:has(:is(.edition,#atelier)) header{width:auto;max-width:none;margin:0;padding-left:var(--edge)!important;padding-right:var(--edge)!important}body:has(:is(.edition,#atelier)) header a.lg{margin:0 auto 0 0;padding:0}body main:is(:has(#atelier),:has(.edition)){width:auto;max-width:none;margin:0 var(--edge);padding-top:14px}#homeBtn,#nav{padding-right:0!important}.edition .lookHead{margin-top:18px}#atelier{scroll-margin-top:12px}#atelier .spacePicker{align-self:start;padding:0}#atelier .spacePicker .spaceList{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}#atelier .spacePicker .spaceList button{padding:4px 2px 8px;font-size:14px;letter-spacing:-.05em;border-radius:0}#atelier .spacePicker .spaceList :is(svg,.sampleRoom){height:auto;aspect-ratio:1/1.08;min-height:0;border-radius:0;margin-bottom:6px}@media(max-width:500px){#atelier .spacePicker .spaceList{gap:5px}#atelier .spacePicker .spaceList button{font-size:12px;padding:3px 1px 6px}#atelier .spacePicker .spaceList button[aria-pressed=true]::after{content:''}}@media(max-width:350px){#atelier .spacePicker .spaceList button{font-size:10.5px}}#atelier .wardrobe .sets,#atelier .wardrobe .dcuts{padding-left:0;padding-right:0}#atelier .mirror .shelfActions{padding:5px 0 0;background:transparent}.studio .mirror{border-radius:0}.wardrobe .sets{grid-template-columns:repeat(3,minmax(0,1fr))}.wardrobe .sets.four{grid-template-columns:repeat(4,minmax(0,1fr))}.wardrobe .sets button{padding:8px 4px 12px}.wardrobe .sets:not(.cosmetics) b{display:block;font-size:14px;line-height:1.3;letter-spacing:-.03em;word-break:keep-all}.wardrobe .gentTabs~.iconTabs.five{grid-template-columns:repeat(5,minmax(0,1fr))}.lookKind{margin:20px 0 10px!important;padding:0 0 8px;border-bottom:2px solid #21151a;font-size:18px;text-align:left}body>header a.lg,body:has(:is(.edition,#atelier)) header a.lg{margin-right:auto}#atelier .mirror .shelfActions{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}#atelier .finished .mirror .shelfActions{grid-template-columns:repeat(2,minmax(0,1fr))}#atelier .mirror .shelfActions button{grid-column:auto;min-height:44px;padding:6px 2px;font-size:14px;font-weight:700;background:#fffaf0;border:1px solid #d8cbb8;color:#21151a;text-decoration:none}#atelier .mirror .shelfActions button span{text-decoration:none;border:0}#atelier .mirror .shelfActions .ico{display:block}#atelier .mirror .shelfActions .addBook{grid-column:1/-1;min-height:58px;gap:10px;font-size:19px;font-weight:800;background:#c8202b;border:2px solid #c8202b;color:#fff}#atelier .mirror .shelfActions .addBook .ico{width:26px;height:26px}#atelier .mirror .shelfActions .addBook .ico path{fill:currentColor}#atelier .mirror .shelfActions .addBook.done{background:#fffaf0;color:#c8202b}#atelier .mirror .shelfActions .done+.viewBook{background:#0f6f74;border-color:#0f6f74;color:#fff}@media(hover:hover){#atelier .mirror .shelfActions .addBook:not(.done):hover{background:#21151a;border-color:#21151a;color:#fff}}@media(max-width:500px){#atelier .mirror .shelfActions button{min-height:50px;flex-direction:column;gap:3px;font-size:12px;padding:5px 1px}#atelier .mirror .shelfActions .addBook{flex-direction:row;min-height:54px;font-size:18px}#atelier .finished .mirror .shelfActions button:not(.addBook){flex-direction:row;min-height:42px;font-size:14px;gap:6px}}#atelier .mirror .doorSwitch{position:static;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:auto;min-height:50px;margin-top:5px;padding:8px;border:0;border-radius:0;background:#21151a;color:#f2b01e;font-size:17px;font-weight:800}#atelier .mirror .doorSwitch span{display:block;margin:0}#atelier .mirror .doorSwitch .ico{width:24px;height:24px}.cabinet .figure{transition:opacity .15s}.shut .cabinet .figure{opacity:0;transition:opacity .1s .4s}.decoMen svg{background:#d5dbdd;border-radius:8px}.decoGroup{font-size:16px;margin:16px 0 8px;text-align:left}.lookBar{display:flex;gap:8px;margin:0 0 10px;overflow-x:auto}.lookBar button{flex:1 1 0;min-height:42px;padding:8px 6px;border:2px solid #21151a;border-radius:0;background:#fffaf0;color:#21151a;font-size:15px;font-weight:700;white-space:nowrap}.lookBar button[aria-pressed=true]{background:#0f6f74;border-color:#0f6f74;color:#fff}.wardrobe .iconTabs+.iconTabs.seven{grid-template-columns:repeat(7,minmax(0,1fr))}.wardrobe .iconTabs.seven span{white-space:nowrap;letter-spacing:-.07em}@media(max-width:360px){.lookBar{gap:4px}.lookBar button{font-size:13px;padding:8px 2px;letter-spacing:-.06em}}@media(max-width:420px){.wardrobe .iconTabs.seven button{padding-inline:1px}.wardrobe .iconTabs.seven span{font-size:10.5px}}dialog.krd .yes,dialog.krd .yes:hover{background:#0f6f74!important;color:#fff!important;border:0!important;opacity:1!important;font-weight:800!important}dialog.krd .yes i{display:inline-block;width:26px;line-height:26px;margin-right:6px;border-radius:50%;background:#f2b01e;color:#21151a;font-style:normal;text-align:center}dialog.krd .left{margin:12px 0 0;color:#b3261e;font-weight:700;text-align:center}dialog.krd fieldset.miss legend{color:#b3261e}dialog.krd fieldset.miss .o{outline:3px solid #b3261e;outline-offset:5px}</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css"><link rel="stylesheet" href="assets/kfta-app.css?v=5">
 <header><button id="homeBtn" onclick="goHome()" aria-label="홈"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 11L12 2L22 11M5 8V21H10V15H14V21H19V8"/></svg>홈</button><a class="lg" href="index.html" aria-label="한국패션테라피협회 홈페이지"><img src="assets/kfta-logo-real.png" alt="한국패션테라피협회" width="161" height="44"></a><button id="nav">8타입 보기 ↗</button></header>
 <main id="app" tabindex="-1"></main>
 <footer><span>COLOR CLOSET　/　KFTA</span><span>사진·이름 없이 참여</span></footer>
@@ -1097,8 +1097,18 @@ function gender(i){
  try{const address=new URL(location.href);if(address.searchParams.has('wear')){address.searchParams.set('wear',i);history.replaceState(history.state,'',address)}}catch{}
  home()
 }
+// 첫 화면의 이전·다음: 스타일(1) → 색(2) → 코디(3) → 공간(4)
+function goNext(){
+ if(!hasStyle)return resumeFit()
+ if(carried<0)return knownColor()
+ app.querySelector('.lookActions .go')?.click()
+}
+function homeBar(){
+ return hasStyle?stepBar({at:'색',now:2,of:4,prev:'hasStyle=false;home()',next:'goNext()'})
+  :stepBar({at:'스타일',now:1,of:4,prev:'sexPicked=false;home()',next:'goNext()',wait:draft?'':'스타일을 먼저 골라 주세요'})
+}
 function choose(k){
- if(window.KFTAResearch)KFTAResearch.ask(()=>{KFTAResearch.count('closet.start');pickStyle(k)});else pickStyle(k)
+ if(window.KFTAResearch)KFTAResearch.ask(()=>{KFTAResearch.count('closet.start');pickStyle(k)},male);else pickStyle(k)
 }
 function pickStyle(k){
  style=k;hasStyle=true;home()
@@ -1148,7 +1158,7 @@ function paletteStep(open=false){
  <div id="allPalettes" ${carried>=0?'hidden':''}><div class="paletteChoices">${cards}</div></div>
  ${carried>=0?`<div class="lookActions">
  <button class="chosenPalette" onclick="togglePalettes()" aria-controls="allPalettes" aria-expanded="false">${types[carried].name}${fullPalette(carried)}<span class="changeTone">색 변경</span></button>
- <button class="go" onclick="applyPalette(carried);start(carried,true);window.KFTAResearch?.ask(()=>KFTAResearch.count('closet.start'))">다음 <span>→</span></button>
+ <button class="go" onclick="applyPalette(carried);start(carried,true);window.KFTAResearch?.ask(()=>KFTAResearch.count('closet.start'),male)">다음 <span>→</span></button>
  </div>`:''}</div>
  <details class="phoneQR" ${checkedColor?'hidden':''}><summary>휴대폰으로 내 색 찾기 · QR</summary>
  <img width="190" height="190" alt="내 색 찾기 QR" src="${diagnosisCodes[key]}"></details></section>`
@@ -1180,7 +1190,7 @@ function pickSex(){
  fitTone=6
  const art=[0,1].map(s=>{male=s;return uniqueArt(s?{...newFit('suit'),cut:[1,1,17,12,0,3]}:{...newFit('edit0')},'24 0 272 710',-1,'sex'+s)})
  male=keep;fitTone=keepTone
- return `<div class="sexPick" role="group" aria-label="여성복 남성복 고르기">${['여성','남성'].map((n,s)=>`<button onclick="gender(${s})"><i>${art[s]}</i><b>${n}</b><span>${s?'정장 · 셔츠 · 넥타이 · 구두까지':'데일리부터 이브닝까지'}</span></button>`).join('')}</div>`
+ return `<div class="sexPick" role="group" aria-label="여성복 남성복 고르기">${['여성','남성'].map((n,s)=>`<button onclick="gender(${s})"><i>${art[s]}</i><b>${n}</b><span>${s?'정장부터 액티브까지':'데일리부터 이브닝까지'}</span></button>`).join('')}</div>`
 }
 function home(reveal=false){
  fit=null;screen=home;lipPage=0;lip=null;useOwn=false;beauty=false;alternate=false;examples=[];step=0;answers=[];me=[]
@@ -1188,12 +1198,13 @@ function home(reveal=false){
  const sportOn=hasStyle&&['season3','season4','active','yogamen'].includes(style)
  if(!sexPicked)return show(`<section class="paperCover edition"><div class="lookHead"><div><h1 lang="en">Color <em>Closet</em></h1><h2 id="styleGuide">누구의 옷을 골라 볼까요?</h2></div></div>${pickSex()}${outfits.length?`<button id="homeShelf" onclick="shelf()">♡ 내 스타일북 · ${outfits.length}벌</button>`:''}${draft?'<button class="link" onclick="sexPicked=true;resumeFit()">↩ 이전 코디 이어서 꾸미기</button>':''}</section>`,home,'')
  show(`<section class="paperCover edition">
+ ${homeBar()}
  <div class="lookHead">
  <div><h1 lang="en">Color <em>Closet</em></h1>
  <h2 id="styleGuide">입고 싶은 스타일을 골라 보세요</h2></div>
  ${tabs(['여성복','남성복'],male,'gender')}
  </div>
- <button id="homeShelf" onclick="shelf()">♡ 내 스타일북 · ${outfits.length}벌</button>
+ ${outfits.length?`<button id="homeShelf" onclick="shelf()">♡ 내 스타일북 · ${outfits.length}벌</button>`:''}
  ${fashionPlate(reveal===true)}
  ${sportOn?tabs(['데일리 스포츠','요가·필라테스'],+['season4','yogamen'].includes(style),'sport'):''}
  ${hasStyle?paletteStep(reveal===true):''}
@@ -1288,7 +1299,7 @@ function play(){
  screen=play
  const r=step-3
  const total=carried<0?5:3
- const head=`<div class="row"><button onclick="previous()">← 이전</button><b class="num">${names[style]}　${Math.min(total,step+1)} / ${total}</b><span></span></div><div class="track">${Array.from({length:total},(_,i)=>'<i class="'+(i<=step?'active':'')+'"></i>').join('')}</div>`
+ const head=stepBar({at:names[style],now:Math.min(total,step+1),of:total,prev:'previous()'})
  if(step<2){
  show(head+`<h2>내 ${step?'눈동자':'머리카락'} 색은?</h2><p>옷과 함께 볼 색을 골라 주세요.</p><div class="grid traits">${traits[step].map(([name],i)=>`<button onclick="pick(${i})"><canvas></canvas>${name}</button>`).join('')}</div><button class="link" onclick="pick(null)">다른 색이거나 잘 모르겠어요</button>`,home,"처음으로")
  app.querySelectorAll('canvas').forEach((cv,j)=>sample(cv,traits[step][j][1],step));return
@@ -1318,7 +1329,7 @@ function palettes(ids){
 }
 function gallery(){
  const prev=screen
- show('<h2>8가지 컬러 팔레트</h2><p>팔레트를 고르면 새 코디를 시작해요.</p>'+palettes(types.map((_,i)=>i)),()=>prev(),'← 돌아가기')
+ window.galleryBack=prev;show(stepBar({at:'팔레트',prev:'galleryBack()'})+'<h2>8가지 컬러 팔레트</h2><p>팔레트를 고르면 새 코디를 시작해요.</p>'+palettes(types.map((_,i)=>i)),home,'처음으로')
 }
 const ids=(key,start=0,count=4)=>Array.from({length:count},(_,j)=>key+':'+(j+start))
 function options(r){
@@ -1380,11 +1391,11 @@ function result(stay=false){
  screen=result
  const t=types[tone],o=options(look),s=sets[look],keys=Object.keys(o),id=s[part],base=id?.split(':').slice(0,2).join(':')
  const selected=keys.filter(k=>s[k])
- show(`<span class="tag">MY CLOSET　/　${names[style]}</span><h2>${t.name}</h2>
+ show(`${stepBar({at:'사진 코디',prev:'home()',next:'fitting()',nextName:'옷장'})}<span class="tag">MY CLOSET　/　${names[style]}</span><h2>${t.name}</h2>
  ${examples.length>1?`<small>건너뛴 질문이 있어요. 코디 예시 ${examples.indexOf(tone)+1} / ${examples.length}</small><button class="link" onclick="start(examples[(examples.indexOf(tone)+1)%examples.length])">다른 예시 보기 →</button>`:''}
  <div class="profile">${profile()}</div>
  <p>${['크림색 하의에 밝은 상의를 매치해 보세요.','선명한 상의에는 밝은 베이지를 곁들이세요.','소라색과 밝은 회색을 가볍게 겹쳐 보세요.','회색과 차분한 파랑을 조합해 보세요.','카멜과 올리브를 겹쳐 입어 보세요.','초콜릿색 하의에 깊은 청록을 더해 보세요.','검은색 하의에 선명한 색 하나를 더해 보세요.','짙은 네이비와 자주색을 함께 입어 보세요.'][tone]}</p>
- <button class="go" onclick="fitting()">종이인형에 옷 입히기 <span>→</span></button>
+ <button class="go" onclick="fitting()">스타일링 시작하기 <span>→</span></button>
  ${tabs(['LOOK 01','LOOK 02','LOOK 03'],look,'switchLook')}
  <div class="board" style="--n:${Math.min(selected.length,selected.length>6?4:3)}">${selected.map(k=>`<button onclick="switchPart(${keys.indexOf(k)})">${pic(s[k])}${k}</button>`).join('')}</div>
  ${beautyPanel()}
@@ -1420,8 +1431,8 @@ async function save(btn){
  }catch(e){btn.textContent='다시 저장하기'}finally{btn.disabled=false}
 }
 </script>
-<script src="assets/js/kfta-research.js?v=3"></script><script src="assets/closet/gent.js?v=7"></script><script src="assets/closet/fitting.js?v=36"></script>
-<script src="assets/js/kfta-back.js?v=1"></script>
+<script src="assets/js/kfta-research.js?v=6"></script><script src="assets/closet/gent.js?v=8"></script><script src="assets/closet/fitting.js?v=38"></script><script src="assets/closet/film.js?v=1"></script>
+<script src="assets/js/kfta-steps.js?v=1"></script><script src="assets/js/kfta-back.js?v=1"></script>
 <script>
 // 뒤로가기: 화면마다 이름을 붙여 두고, 돌아올 때 옷차림을 되살린다.
 {

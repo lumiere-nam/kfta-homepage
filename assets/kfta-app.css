@@ -81,3 +81,29 @@ main:has(.edition),body:has(.edition) header{max-width:none}main:has(.edition){w
 @media print{.krv{display:none!important}}
 .lookKind{font-size:18px;margin:14px 2px 8px;text-align:left}
 .wardrobe .iconTabs+.iconTabs{grid-template-columns:repeat(6,minmax(0,1fr))}
+
+/* 이전·다음 막대 */
+.stepBar{position:relative;display:grid;grid-template-columns:minmax(96px,132px) minmax(0,1fr) minmax(96px,132px);align-items:center;gap:14px;width:100%;margin:0 0 14px;text-align:center}
+.stepBar button{display:flex!important;align-items:center;justify-content:center;gap:8px;width:100%;height:48px;min-height:48px;margin:0;padding:0 10px!important;border:2px solid #21151a!important;border-radius:0!important;background:#fffaf0!important;color:#21151a!important;font-size:16px!important;font-weight:800!important;line-height:1;white-space:nowrap;text-decoration:none!important;box-shadow:none!important}
+.stepBar .next{background:#f2b01e!important}
+.stepBar button svg{display:block;width:20px;height:20px;margin:0;flex:none;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:square}
+.stepBar .next[aria-disabled=true]{background:transparent!important;border-color:#b9ada0!important;color:#7a6e66!important}
+.stepBar button:focus-visible{outline:3px solid #0f6f74;outline-offset:2px}
+@media(hover:hover){.stepBar .prev:hover{background:#21151a!important;color:#f2b01e!important}.stepBar .next:not([aria-disabled=true]):hover{background:#21151a!important;color:#f2b01e!important}}
+.stepBar .prev,.stepBar>span:first-child{grid-column:1;grid-row:1}.stepBar .next{grid-column:3;grid-row:1}.stepBar .at{min-width:0;grid-column:2;grid-row:1}
+.stepBar .at p{display:flex;justify-content:center;align-items:baseline;gap:8px;margin:0;font-size:16px;line-height:1.2;white-space:nowrap}
+.stepBar .at b{font-weight:800}.stepBar .at small{display:inline;margin:0;font-size:13px;color:#5d5149}
+.stepBar .bars{display:flex;gap:4px;max-width:260px;margin:8px auto 0}
+.stepBar .bars i{flex:1;height:5px;background:#dccfbd}.stepBar .bars i.on{background:#0f6f74}
+.stepBar em{grid-column:2;grid-row:1;z-index:5;align-self:stretch;display:flex;align-items:center;justify-content:center;padding:0 8px;background:#21151a;color:#fff;font-size:14px;line-height:1.3;font-style:normal;font-weight:600;word-break:keep-all;text-wrap:balance}
+.stepBar em:empty{display:none}
+@media(max-width:500px){.stepBar{grid-template-columns:88px minmax(0,1fr) 88px;gap:10px;margin-bottom:10px}.stepBar button{height:44px;min-height:44px;gap:5px;font-size:15px!important;padding:0 6px!important}.stepBar .at p{font-size:14px;gap:5px}.stepBar .at small{font-size:12px}.stepBar .bars{gap:3px;margin-top:6px}}
+
+/* 내 색 찾기: 막대는 어느 화면에서나 같은 폭, 휴대폰은 머리글과 같은 세로선 */
+body main .panel,body main .panel:has(.result){max-width:610px}
+.panel.easy>:not(.stepBar){max-width:450px;margin-left:auto;margin-right:auto}
+.panel:has(.result)>:not(.stepBar){max-width:480px;margin-left:auto;margin-right:auto}
+@media(max-width:700px){body main:is(:has(.panel),:has(.stepBar)):not(:has(.edition)):not(:has(#atelier)){width:calc(100% - 32px)}body:is(:has(.panel),:has(.stepBar)) header{padding-left:16px!important;padding-right:16px!important}}
+body>header a.lg{margin-right:auto}main:not(:has(.edition)):not(:has(#atelier)) .stepBar{margin-bottom:24px}@media(max-width:500px){.stepBar em{font-size:12.5px;padding:0 4px}.sexPick{width:100%}}
+.krd .o.o-age,.krd .o.o-mood,.krd .o.o-gender{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}.krd .o-age button{grid-column:span 3;padding-inline:4px}.krd .o-age button:last-child{grid-column:span 6}.krd .o-gender button{grid-column:span 6}.krd .o-mood button{grid-column:span 4;padding-inline:4px}
+dialog.krd .no,dialog.krd .no:hover{color:#786b63!important;font-weight:500!important;border:1px solid #cdbfae!important;min-height:50px;font-size:17px;background:transparent!important}

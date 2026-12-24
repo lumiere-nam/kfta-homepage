@@ -60,7 +60,7 @@
           { key:'마음을 칠하는 시간',       price:50000 },
           // ── SHOP · 교구 ──
           { key:'드레이프천 41컬러',           price:350000 },
-          { key:'페이스 퍼스널컬러 분석판',  price:200000 },
+          { key:'페이스 퍼스널컬러 분석판',  price:200000, buy:true, ship:0 },
           { key:'립페이스',               price:60000, buy:true, ship:4500 },
           { key:'소재 팔레트',             price:50000 },
           { key:'체험키트 No.2',           price:45000 },
@@ -80,7 +80,10 @@
           '립페이스 색상분석판': 'https://www.groble.im/products/8N967f',
           '페이스 퍼스널컬러 분석판': 'https://www.groble.im/products/QZU8nF',
         };
+        /* 그로블 판매자 인증이 승인되면 true 로 바꿉니다. false 인 동안은 카카오채널 문의로 안내합니다. */
+        const PAY_OPEN = false;
         const payUrl = name => {
+            if (!PAY_OPEN) return '';
             const u = Object.prototype.hasOwnProperty.call(PAY, name) ? PAY[name].trim() : '';
             return /^https:\/\/(www\.)?groble\.im\/\S+$/.test(u) ? u : '';
         };
@@ -104,6 +107,7 @@
                     document.getElementById("co-sub").textContent = "상품과 금액을 확인해 주세요.";
                     noteEl.textContent = "상품 금액";
                     document.getElementById("buy-box").hidden = false;
+                    document.getElementById("buy-msg").textContent = hit.ship ? "배송비 " + hit.ship.toLocaleString("ko-KR") + "원은 따로 냅니다." : "무료배송입니다.";
                     document.getElementById("ask-box").hidden = true;
                     document.getElementById("buy-btn").addEventListener("click", () => {
                         const won = n => n.toLocaleString("ko-KR") + "원";

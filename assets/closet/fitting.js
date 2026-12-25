@@ -841,6 +841,16 @@ function backdrop(mode){
  return `<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 400 550" preserveAspectRatio="none"><rect width="400" height="550" fill="${rose}"/><rect width="400" height="550" fill="#fffaf4" opacity=".51"/>${mode===0?stage:''}</svg>`
 }
 let choosingSpace=false
+// 배경을 글이 아니라 그림으로 보여 주고, 누르면 그 배경에 바로 세운다.
+const quickList=[[7,'카페'],[11,'번화가'],[4,'런웨이'],[10,'식물원']]
+function quickScenes(){
+ return `<div class="quick" role="group" aria-label="배경 넣기"><b>배경<br>넣기</b>${quickList.map(([m,name])=>`<button aria-label="${name}에 세워 보기" onclick="fit.scene=${m};spaceStep(true)">${setBackdrop(m,true)}<span>${name}</span></button>`).join('')}<button class="more" onclick="spaceStep(true)"><i aria-hidden="true">＋</i><span>더 보기</span></button></div>`
+}
+// 배경을 아직 안 골랐으면 런웨이를 걷는 영상을 보여 주고, 닫으면 배경 고르기 화면이 나온다.
+function filmNow(){
+ if((fit.scene??3)===3)fit.scene=4
+ spaceStep(true);fashionFilm()
+}
 function spaceStep(open){
  choosingSpace=open
  bust=false
@@ -893,7 +903,7 @@ function sceneButtons(){
  }).join('')
  const colors=active===1?`<div class="paletteDots walls">${types[fitTone].colors.map(([name,c],i)=>`<button aria-label="배경 ${name}" title="${name}" style="background:${c}" aria-pressed="${(fit.wall??1)===i}" onclick="fit.wall=${i};refreshFit()"></button>`).join('')}</div>`:''
  const lights=['조명 끄기','웜 라이트','쿨 라이트','스포트라이트'].map((name,i)=>`<button aria-pressed="${(fit.light??0)===i}" onclick="fit.light=${i};refreshFit()">${name}</button>`).join('')
- return `<section class="spacePicker"><h2>공간 선택</h2>
+ return `<section class="spacePicker"><h2>어디에 세워 볼까요?</h2>
  <div class="spaceList">${cards}</div>${active===6?carPicker():''}${colors}
  <div class="lightList" role="group" aria-label="조명">${lights}</div>
  <div class="fitActions">
@@ -1021,13 +1031,13 @@ function refreshFit(){
  if(bust&&[6,10].includes(category))visible.uncovered=true
  const target=document.getElementById('atelier')
  const t=types[fitTone],view=currentView()
- target.innerHTML=`${choosingSpace?stepBar({at:'공간',now:4,of:4,prev:'spaceStep(false)',next:'shelf()',nextName:'스타일북'}):stepBar({at:'코디',now:3,of:4,prev:'goHome()',next:'spaceStep(true)'})+lookBar()}${paletteHeader(t.name)}
+ target.innerHTML=`${choosingSpace?stepBar({at:'배경',now:4,of:4,prev:'spaceStep(false)',next:'shelf()',nextName:'스타일북'}):stepBar({at:'코디',now:3,of:4,prev:'goHome()',next:'spaceStep(true)'})+lookBar()}${paletteHeader(t.name)}
  <div class="studio ${choosingSpace?'finished':''}"><div class="mirror">
  <div class="cabinet ${sceneId===2?'':sceneId===3?'theatre clean':'theatre'}">${sceneId===2?'':setBackdrop(sceneId)}<div class="figure">${plate(visible,view)}</div>${lighting()}
  ${sceneId===2?'<div class="doors" onclick="wardrobeDoor()"><i></i><i></i></div>':''}${choosingSpace?'<button class="playFilm" onclick="fashionFilm()"><i aria-hidden="true"></i>영상 보기</button>':''}${choosingSpace?'':tool(bust?'shrink':'zoom',bust?'전신 보기':'상반신 보기','bust=!bust;refreshFit()','zoom')}</div>
  ${sceneId===2?tool('closet',shut?'옷장 문 열기':'옷장 문 닫기','wardrobeDoor()','doorSwitch'):''}
  <div class="shelfActions">${tool('heart','스타일북에 담기','keepLook()','addBook')}${tool('closet','스타일북 ('+outfits.length+')','shelf()','viewBook')}${choosingSpace?'':tool('undo','코디 초기화','resetFit()')}${tool('print','인쇄','printDoll()','printDoll')}${choosingSpace?'':tool('save','이미지 저장','exportFit(this)','downloadFit')}</div>
- ${choosingSpace?'':'<button class="filmBtn nextSpace" onclick="spaceStep(true)">코디 완성 · 공간 선택 →</button>'}<div id="kept" role="status"></div><div id="krReview"></div>
+ ${choosingSpace?'':quickScenes()+'<button class="filmBtn nextFilm" onclick="filmNow()"><i aria-hidden="true"></i>영상 보기</button>'}<div id="kept" role="status"></div><div id="krReview"></div>
  </div>${choosingSpace?sceneButtons():`<div class="wardrobe">${male?menMenus():menu([8,0,1,2,3,4])+(sporty()?menu([18,11,6,5,7,9,10]).replace('iconTabs','iconTabs seven'):menu([11,6,5,7,9,10]))}${closetControls()}</div>`}</div>`
  bindDoll(target)
  syncBookAction()

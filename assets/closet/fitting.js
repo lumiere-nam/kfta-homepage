@@ -1024,8 +1024,8 @@ function refreshFit(){
  target.innerHTML=`${choosingSpace?stepBar({at:'공간',now:4,of:4,prev:'spaceStep(false)',next:'shelf()',nextName:'스타일북'}):stepBar({at:'코디',now:3,of:4,prev:'goHome()',next:'spaceStep(true)'})+lookBar()}${paletteHeader(t.name)}
  <div class="studio ${choosingSpace?'finished':''}"><div class="mirror">
  <div class="cabinet ${sceneId===2?'':sceneId===3?'theatre clean':'theatre'}">${sceneId===2?'':setBackdrop(sceneId)}<div class="figure">${plate(visible,view)}</div>${lighting()}
- ${sceneId===2?'<div class="doors" onclick="wardrobeDoor()"><i></i><i></i></div>':''}${choosingSpace?'<button class="playFilm" onclick="fashionFilm()"><i aria-hidden="true"></i>영상 보기</button>':''}</div>
- ${sceneId===2?tool('closet',shut?'옷장 문 열기':'옷장 문 닫기','wardrobeDoor()','doorSwitch'):''}${choosingSpace?'':tool(bust?'shrink':'zoom',bust?'전신 보기':'상반신 보기','bust=!bust;refreshFit()','zoom')}
+ ${sceneId===2?'<div class="doors" onclick="wardrobeDoor()"><i></i><i></i></div>':''}${choosingSpace?'<button class="playFilm" onclick="fashionFilm()"><i aria-hidden="true"></i>영상 보기</button>':''}${choosingSpace?'':tool(bust?'shrink':'zoom',bust?'전신 보기':'상반신 보기','bust=!bust;refreshFit()','zoom')}</div>
+ ${sceneId===2?tool('closet',shut?'옷장 문 열기':'옷장 문 닫기','wardrobeDoor()','doorSwitch'):''}
  <div class="shelfActions">${tool('heart','스타일북에 담기','keepLook()','addBook')}${tool('closet','스타일북 ('+outfits.length+')','shelf()','viewBook')}${choosingSpace?'':tool('undo','코디 초기화','resetFit()')}${tool('print','인쇄','printDoll()','printDoll')}${choosingSpace?'':tool('save','이미지 저장','exportFit(this)','downloadFit')}</div>
  ${choosingSpace?'':'<button class="filmBtn nextSpace" onclick="spaceStep(true)">코디 완성 · 공간 선택 →</button>'}<div id="kept" role="status"></div><div id="krReview"></div>
  </div>${choosingSpace?sceneButtons():`<div class="wardrobe">${male?menMenus():menu([8,0,1,2,3,4])+(sporty()?menu([18,11,6,5,7,9,10]).replace('iconTabs','iconTabs seven'):menu([11,6,5,7,9,10]))}${closetControls()}</div>`}</div>`
@@ -1103,9 +1103,9 @@ function paperTabs(part,n){
 function bindDoll(target){
  for(const button of target.querySelectorAll('[data-piece]')){
   button.onpointerdown=event=>{
-   if(event.pointerType==='touch'&&event.target===button)return
+   if(event.pointerType==='touch')return   // 폰에서는 끌어 입히기를 쓰지 않는다. 화면을 밀다가 옷이 바뀌기 때문이다.
    if(event.button!==0||!event.isPrimary)return
-   const x=event.clientX,y=event.clientY,board=target.querySelector('.mirror')
+   const x=event.clientX,y=event.clientY,board=target.querySelector(innerWidth>740?'.mirror':'.cabinet')
    let ghost
    button.setPointerCapture(event.pointerId)
    button.onpointermove=move=>{
@@ -1273,6 +1273,7 @@ function keepLook(){
   researchCard(saved)
   window.KFTAResearch?.count('closet.save')
   window.KFTAResearch?.review('closet',document.getElementById('krReview'))
+  if(innerWidth<=740&&document.getElementById('krReview')?.innerHTML)document.getElementById('krReview').scrollIntoView({behavior:'smooth',block:'start'})
   feedback(ok?'내 스타일북에 담았어요.':'이 창에만 담았어요. 이미지로도 저장해 주세요.',ok)
  })
 }

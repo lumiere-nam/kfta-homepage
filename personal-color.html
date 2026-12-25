@@ -154,9 +154,9 @@ dialog.krd .yes,dialog.krd .yes:hover{background:#0f6f74!important;color:#fff!im
 <header><a class="lg" href="index.html" aria-label="한국패션테라피협회 홈페이지"><img src="assets/kfta-logo-real.png" alt="한국패션테라피협회" width="161" height="44"></a><nav class="appMenu" aria-label="바로 가기"></nav><a class="toKfta" href="index.html">← 협회 홈</a></header>
 <main id="app" tabindex="-1" style="outline:none"></main>
 <footer><span>© 한국패션테라피협회</span><span>내 색 찾기</span></footer>
-<dialog id="viewer"><div id="field"></div><div class="pad"><p><b id="checkPoint"></b><br>거울 앞에서 화면을 턱 아래에 대고<br>두 색을 번갈아 눌러 보세요.</p>
+<dialog id="viewer"><div id="field"></div><div class="pad"><p><b id="checkPoint"></b><br>거울 앞에서 화면을 턱 아래에 대고<br>두 색을 번갈아 눌러 보고 골라 주세요.</p>
 <div class="test"><button onclick="showColor(0)" id="a"></button><button onclick="showColor(1)" id="b"></button></div>
-<button class="primary" onclick="viewer.close()">닫고 색 고르기 <span>✓</span></button></div></dialog>
+<button class="primary" onclick="viewer.close();pick(seen)"><b id="pickSeen"></b> <span>→</span></button><button class="link skip" onclick="viewer.close()">고르지 않고 닫기</button></div></dialog>
 <script src="assets/js/kfta-research.js?v=7"></script>
 <script src="assets/js/kfta-steps.js?v=2"></script><script src="assets/js/kfta-back.js?v=1"></script>
 <script>
@@ -200,7 +200,7 @@ function styling(i){
  </div>`
 }
 const $=id=>document.getElementById(id), app=$('app'), viewer=$('viewer')
-let easy=true,answers=[],step=0,pair,screen=home
+let easy=true,answers=[],step=0,pair,seen=0,screen=home
 function render(html){
  app.innerHTML=html
  appMenu(html.includes('퍼스널 컬러 8가지</h2>')?2:0)
@@ -285,7 +285,7 @@ const questions=[
  {kind:'tee',title:'얼굴이 맑아 보이는 티셔츠는?',hint:'평소 입었던 옷을 떠올려요.',options:['아이보리·베이지','새하얀 흰색'],colors:['#f2e3c6','#fff'],warm:1},
  {kind:'mood',title:'잘 어울린다는 말을 가장 많이 들은 옷 색은?',hint:'여러 가지라면 가장 자주 입는 쪽을 골라요.',options:['살구색 · 연노랑','연하늘 · 연분홍','카키 · 브라운','검정 · 진파랑'],pairs:[['#f9b48f','#fbe08a'],['#b5d8f2','#f3bfd2'],['#7b7a45','#7d4a2a'],['#1d1c22','#1f3f9a']],warm:1,depth:1},
  {kind:'mirror',title:'턱 밑에 대면 얼굴이 맑아 보이는 색은?',hint:'화장을 지우고 거울을 보며 두 색을 번갈아 대 봐요.',options:['크림색','연한 하늘색'],colors:['#ffdfa3','#badffd'],warm:3},
- {kind:'mirror',title:'눈 밑 그늘이 옅어 보이는 색은?',hint:'두 색을 번갈아 대며 눈 밑만 살펴봐요.',options:['밝은 회색','짙은 회색'],colors:['#dbdcde','#454651'],depth:3}
+ {kind:'mirror',title:'얼굴이 덜 피곤해 보이는 옷은?',hint:'화장을 안 한 날을 떠올려요.<br>헷갈리면 거울 앞에서 두 색을 대 봐요.',options:['연한 색 옷','진한 색 옷'],picture:'hair',colors:['#dbdcde','#454651'],depth:3}
 ]
 // 남성복을 고르면 같은 색을 립스틱 대신 셔츠로 묻는다. 점수는 그대로다.
 const menQuestions={
@@ -307,8 +307,9 @@ function illustration(q,i){
  switch(q.picture||q.kind){
  case 'hair':{
   // 얼굴과 옷은 똑같이 두고 머리색만 바꾼다. 한 사람에 한 색만 쓴다.
+  const hair=q.kind==='hair'?color:'#4a332c',shirt=q.kind==='hair'?'#fff':color
   const back=wear?'M42 66C36 12 114 12 108 66V74H42Z':'M34 104C26 4 124 4 116 104Q75 116 34 104Z',front=wear?'M46 62C44 36 60 28 82 29C100 30 106 42 104 62C100 50 94 46 84 46C68 48 54 48 46 62Z':'M47 66C46 36 62 28 75 28C90 28 104 38 103 66C98 52 88 44 72 40C66 50 56 56 47 66Z'
-  return svg(`<path d="${back}" fill="${color}"/><path d="M63 88H87V108L98 113 75 132 52 113 63 108Z" fill="#f3cfab"/><path d="M55 111Q75 133 95 111C112 115 121 124 122 143H28C29 124 38 115 55 111Z" fill="#fff" stroke="#bcb9b3"/><path d="M63 98Q75 108 87 98V104Q75 114 63 104Z" fill="#21151a" opacity=".16"/><path d="M48 58C48 38 102 38 102 58V72C102 90 88 101 75 101S48 90 48 72Z" fill="#f3cfab"/><path d="${front}" fill="${color}"/><path d="M59 69q5-3 10 0M81 69q5-3 10 0" fill="none" stroke="#4a332c" stroke-width="2.500" stroke-linecap="round"/><path d="M68 87q7 5 14 0" fill="none" stroke="#b5564f" stroke-width="2.500" stroke-linecap="round"/>`)
+  return svg(`<path d="${back}" fill="${hair}"/><path d="M63 88H87V108L98 113 75 132 52 113 63 108Z" fill="#f3cfab"/><path d="M55 111Q75 133 95 111C112 115 121 124 122 143H28C29 124 38 115 55 111Z" fill="${shirt}" stroke="#bcb9b3"/><path d="M63 98Q75 108 87 98V104Q75 114 63 104Z" fill="#21151a" opacity=".16"/><path d="M48 58C48 38 102 38 102 58V72C102 90 88 101 75 101S48 90 48 72Z" fill="#f3cfab"/><path d="${front}" fill="${hair}"/><path d="M59 69q5-3 10 0M81 69q5-3 10 0" fill="none" stroke="#4a332c" stroke-width="2.500" stroke-linecap="round"/><path d="M68 87q7 5 14 0" fill="none" stroke="#b5564f" stroke-width="2.500" stroke-linecap="round"/>`)
  }
  case 'eyes':return '<canvas aria-hidden="true"></canvas>'
  case 'lip':return `<svg viewBox="0 0 150 145" aria-hidden="true"><path d="M57 78V35 Q57 6 93 27V78" fill="${q.colors[i]}"/><ellipse cx="75" cy="25" rx="19" ry="7" transform="rotate(16 75 25)" fill="#fff" opacity=".23"/><path fill="#ceb18a" d="M53 65h44v35H53z"/><path fill="#fce7c4" d="M58 65h6v35h-6z"/><path fill="#252024" d="M47 93h56v47H47z"/><path stroke="#ceb18a" stroke-width="3" d="M47 100h56"/></svg>`
@@ -503,6 +504,7 @@ function finish(){
 }
 function showColor(i){
  $('checkPoint').textContent=questions[step].title
+ seen=i;$('pickSeen').textContent=pair[i].name+'으로 고르기'
  $('field').style.background=pair[i].hex
  pair.forEach((c,j)=>{
   const btn=$('ab'[j])

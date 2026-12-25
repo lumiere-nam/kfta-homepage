@@ -665,14 +665,13 @@ const menDecos=[
 // 깃 장식은 셔츠에만, 포켓 스퀘어는 주머니 천이 이미 있는 정장 재킷이 아닐 때만 보여 준다.
 const decoFits=i=>decoPart===0&&i>46&&i<50?[1,21].includes(fit.cut[0]):decoPart===0&&(i===52||i===53)?fit.cut[0]===1:!(decoPart===1&&i===55&&fit.cut[1]===1)
 const menDecoList=()=>menDecos[decoPart].flatMap(v=>v[1]).filter(v=>decoFits(v[0]))
-function menDecoCards(n,shown){
+function menDecoCards(on,shown,full){
  const row=ids=>`<div class="dcuts details decoMen">${ids}</div>`
- return menDecos[decoPart].map(([title,list])=>`<h3 class="decoGroup">${title}</h3>`+row(list.filter(v=>decoFits(v[0])).map(([i,,h])=>`<button aria-pressed="${i===n}" onclick="pickMenDeco(${i})">${decoSvg(i,shown(h??contrastHue(decoPart)))}<span>${decoNames[i]}</span></button>`).join(''))).join('')
+ return menDecos[decoPart].map(([title,list])=>`<h3 class="decoGroup">${title}</h3>`+row(list.filter(v=>decoFits(v[0])).map(([i,,h])=>`<button aria-pressed="${on.includes(i)}" ${full&&!on.includes(i)?'disabled':''} onclick="pickMenDeco(${i})">${decoSvg(i,shown(h??contrastHue(decoPart)))}<span>${decoNames[i]}</span></button>`).join(''))).join('')
 }
 function pickMenDeco(n){
  const v=menDecoList().find(v=>v[0]===n)
- fit.deco={...fit.deco,[decoPart]:v?[n,v[2]??contrastHue(decoPart),v[3],v[1]]:[0,0,100,0]}
- refreshFit()
+ if(v)toggleDeco(n,v[2]??contrastHue(decoPart),v[3],v[1]);else noDeco()
 }
 
 // ══ 운동복 더하기 ══ fitting.js의 옷 번호에 이어 붙인 그림. x는 plate 안의 도구 모음.

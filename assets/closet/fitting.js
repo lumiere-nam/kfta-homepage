@@ -219,10 +219,13 @@ function accessory(st,g,preview=false,behind=false){
 }
 
 // 옷에 다는 장식. fit.deco[부위]=[종류,색,크기,자리]. 값이 없으면 옷에 원래 달린 그대로, 종류 0은 빼기.
+// 여러 개를 달면 지금 고치는 장식이 앞의 네 값이고, 나머지는 다섯째 값에 같은 꼴의 목록으로 담는다(최대 decoMax개).
 const decoNames=['빼기','리본','긴 리본','큰 리본','별','잔별','하트','꽃','데이지','장미','나비','잎','체리','달','번개','눈꽃','왕관','단추','진주','진주 줄','보석','브로치','체인','프릴','레이스','술 장식','방울','주머니','지퍼','스티치','줄무늬 띠',...menDecoNames]
 const decoParts=['상의','겉옷','하의','신발']
 const decoSpots=[['가운데 위','왼쪽 가슴','가운데','아랫단','여러 개','단추 줄','어깨선','깃'],['깃','왼쪽 가슴','주머니 양쪽','아랫단 양쪽','여러 개','어깨 양쪽','단추 줄'],['허리','한쪽 앞','양쪽 옆','아랫단','여러 개','허리 옆','무릎','주머니 모서리'],['발등']]
 let decoPart=0
+const decoMax=4
+const decoList=d=>d&&d[0]?[d.slice(0,4),...(d[4]||[])]:[]
 function motif(n,c){
  if(n>30)return menMotif(n-31,c)
  const p=(d,f=c,w=.8,k='#33283280')=>`<path d="${d}" fill="${f}" stroke="${k}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`
@@ -266,9 +269,10 @@ function motif(n,c){
   p('M-30 -6H30V6H-30Z')+l('M-30 0H30',2,'#ffffffb0')
  ][n]
 }
-function decoration(st,part){
- const d=st.deco?.[part]
- if(!d||!d[0])return ''
+const isCollarDeco=d=>[52,53].includes(d[0])
+// 늘 종류 번호가 작은 것부터 그려서, 고치는 장식을 바꿔도 겹치는 순서가 달라지지 않는다.
+const decoration=(st,part,pick=()=>true)=>decoList(st.deco?.[part]).sort((a,b)=>a[0]-b[0]).filter(pick).map((d,i)=>oneDeco(st,part,d,i)).join('')
+function oneDeco(st,part,d,order){
  const [n,hue,percent,spot]=d,c=hue>=12?metals[hue-12]:types[fitTone].colors[hue][1]
  const top=st.cut[0],low=st.cut[2],drop=top===6||top===4?52:top===9?34:0
  const long=[20,30].includes(st.cut[1])||[4,5,12,13].includes(st.cut[1])
@@ -279,7 +283,7 @@ function decoration(st,part){
   [[[160,170+drop]],[[190,190+drop*.5]],[[160,218]],[[160,262]],[[131,185+drop*.6],[188,182+drop*.6],[160,212],[134,238],[187,240]],[174,196,218,240,262].map(y=>[160,y]),[[122,156,-28],[198,156,28]],[[160,n===52?157:156]]],
   [[[122,168]],[[194,196]],[[125,258],[195,258]],[[124,long?392:276],[196,long?392:276]],[[122,184],[198,184],[124,222],[196,222],[125,262],[195,262]],[[108,147,-22],[212,147,202]],[[160,239],[160,262]]],
   [[[160,287]],[[129,side]],[[114,side],[206,side]],skirt?[[160,hem]]:[[125,hem],[195,hem]],[[128,320],[192,328],[126,side+14],[194,side+20],[132,(side+hem)/2+14],[190,(side+hem)/2+20]],[[122,318]],[[129,478],[191,478]],[[128,308],[192,308]]],
-  [[[97,667],[223,667]]]
+  [[[97,667-order*17],[223,667-order*17]]]
  ][part][spot]
  if(!at)return ''
  if(part===1&&spot===1&&st.cut[1]===1&&male&&n>30&&n!==55)at[0][1]+=22   // 가슴 주머니 천을 가리지 않게
@@ -294,6 +298,23 @@ function contrastHue(part){
  const base=rgb(list[fit.hues[part]]),far=c=>rgb(c).reduce((n,v,i)=>n+(v-base[i])**2,0)
  return list.reduce((best,c,i)=>i<8&&far(c)>far(list[best])?i:best,0)
 }
+function saveDecos(list){
+ const next={...fit.deco}
+ if(list.length)next[decoPart]=list.length>1?[...list[0],list.slice(1)]:list[0];else delete next[decoPart]
+ if(Object.keys(next).length)fit.deco=next;else delete fit.deco
+ refreshFit()
+}
+// 누르면 달고, 달린 것을 다시 누르면 뗀다. 자리가 겹치면 빈자리로 옮겨 단다.
+function toggleDeco(n,hue,size,spot){
+ const list=decoList(fit.deco?.[decoPart])
+ if(list.some(d=>d[0]===n))return dropDeco(n)
+ if(list.length>=decoMax)return
+ const used=list.map(d=>d[3]),free=(decoPart?[0,1,2,3]:fit.cut[1]&&!hideCoat?[0,2,3,1]:[1,2,3,0]).find(i=>i<decoSpots[decoPart].length&&!used.includes(i))
+ if(used.includes(spot)&&free!==undefined)spot=free
+ saveDecos([[n,hue,size,spot],...list])
+}
+function dropDeco(n){saveDecos(decoList(fit.deco?.[decoPart]).filter(d=>d[0]!==n))}
+function editDeco(n){const list=decoList(fit.deco?.[decoPart]);saveDecos([list.find(d=>d[0]===n),...list.filter(d=>d[0]!==n)])}
 function setDeco(key,value){
  const d=(fit.deco?.[decoPart]??[1,contrastHue(decoPart),120,0]).slice()
  d[key]=Number(value)
@@ -317,16 +338,19 @@ function decoSvg(n,c){
 }
 function decoPanel(){
  const d=fit.deco?.[decoPart],[n,h,size,spot]=d??[-1,0,100,0]
+ const list=decoList(d).sort((a,b)=>a[0]-b[0]),on=list.map(v=>v[0]),full=list.length>=decoMax
  const colors=[...types[fitTone].colors.slice(0,12),...metals.map((c,i)=>[['골드','실버','로즈 골드','펄','블랙'][i],c])]
  const partTabs=tabs(decoParts,decoPart,'switchDeco')
  if(decoPart===1&&!fit.cut[1])return partTabs+'<p>겉옷을 먼저 골라 주세요.</p>'
- return partTabs+
+ return partTabs+`<p class="gentHint">${full?`${decoMax}개를 모두 달았어요. 하나를 떼면 다른 장식을 달 수 있어요.`:list.length>1?'이름을 누르면 그 장식의 색·자리·크기를 바꿀 수 있어요.':`여러 개를 함께 달 수 있어요. (${decoMax}개까지)`}</p>`+
+  (list.length?`<div class="decoOn">${list.map(v=>`<span class="${v[0]===n?'now':''}"><button aria-pressed="${v[0]===n}" onclick="editDeco(${v[0]})">${decoSvg(v[0],colors[v[1]][1])}${decoNames[v[0]]}</button><button aria-label="${decoNames[v[0]]} 떼기" onclick="dropDeco(${v[0]})">✕</button></span>`).join('')}</div>`:'')+
   (n>0?`<div class="paletteDots">${colors.map(([name,c],i)=>`<button aria-label="${name}" title="${name}" style="background:${c}" aria-pressed="${h===i}" onclick="setDeco(1,${i})"></button>`).join('')}</div>
   ${decoSpots[decoPart].length>1?tabs(male?decoSpots[decoPart]:/*여성복은 늘 쓰던 다섯 자리*/decoSpots[decoPart].slice(0,5),spot,'setDecoSpot'):''}
   <label class="sizeBox">크기 <input type="range" aria-label="장식 크기" min="${male?20:50}" max="180" step="5" value="${size}" oninput="setDeco(2,this.value)"><output>${size}%</output></label>`:'')+
-  (male?`<div class="dcuts details"><button aria-pressed="${!d}" onclick="clearDeco()">${icon('undo')}<span>원래대로</span></button><button aria-pressed="${n===0}" onclick="pickMenDeco(0)">${icon('cross')}<span>빼기</span></button></div>`+menDecoCards(n,i=>colors[i]?.[1]??colors[0][1])
-  :`<div class="dcuts details"><button aria-pressed="${!d}" onclick="clearDeco()">${icon('undo')}<span>원래대로</span></button>${decoNames.slice(0,31).map((name,i)=>`<button aria-pressed="${i===n}" onclick="setDeco(0,${i})">${i?decoSvg(i,n>0?colors[h][1]:'#c3182a'):icon('cross')}<span>${name}</span></button>`).join('')}</div>`)
+  (male?`<div class="dcuts details"><button aria-pressed="${!d}" onclick="clearDeco()">${icon('undo')}<span>원래대로</span></button><button aria-pressed="${n===0}" onclick="pickMenDeco(0)">${icon('cross')}<span>빼기</span></button></div>`+menDecoCards(on,i=>colors[i]?.[1]??colors[0][1],full)
+  :`<div class="dcuts details"><button aria-pressed="${!d}" onclick="clearDeco()">${icon('undo')}<span>원래대로</span></button>${decoNames.slice(0,31).map((name,i)=>`<button aria-pressed="${i?on.includes(i):n===0}" ${full&&i&&!on.includes(i)?'disabled':''} onclick="${i?`toggleDeco(${i},contrastHue(decoPart),${n>0?size:120},0)`:'noDeco()'}">${i?decoSvg(i,n>0?colors[h][1]:'#c3182a'):icon('cross')}<span>${name}</span></button>`).join('')}</div>`)
 }
+function noDeco(){fit.deco={...fit.deco,[decoPart]:[0,0,100,0]};refreshFit()}
 function setDecoSpot(i){setDeco(3,i)}
 
 function switchSlot(g){
@@ -698,16 +722,15 @@ function plate(state,view='0 0 320 710',only=-1){
  const dressed=g&&only<0&&!state.paperBase
  const belt=dressed?`<g transform="translate(160 285)">${beltArt(g,56,12)}</g>`:'',tie=dressed?gentTie(state,g,id,a,suit?fill('suit'):b):''
  const wrist=dressed?(tailor&&sleeved&&!pose?duo(gp('M62 347L90 351L89 359L61 355Z',g.s[2]===4?'#fffefa':a)):'')+gentWatch(g,pose)+gentRing(g,pose)+gentProp(g,state,pose):!male&&state.gent&&only<0&&!state.paperBase?gentProp(state.gent,state,pose):''
- const collarDeco=[52,53].includes(state.deco?.[0]?.[0])
  const sidePanel=male&&jacket===1&&pose?[0,1].map(i=>poseArm(pose,i)?(v=>i?mirrorArm(v):v)(path('M101 152Q94 175 98 215L102 284H128V152Z',b,'none')+path('M101 152Q94 175 98 215L102 284H128V152Z',fill('shadow'),'none')):'').join(''):''
- const layers=[shirt+(collarDeco?'':decoration(state,0)),outer+(jacket?decoration(state,1):''),lower+decoration(state,2),shoe+(only===3?'':decoration(state,3)),jewel,portrait,portrait]
+ const layers=[shirt+decoration(state,0,d=>!isCollarDeco(d)),outer+(jacket?decoration(state,1):''),lower+decoration(state,2),shoe+(only===3?'':decoration(state,3)),jewel,portrait,portrait]
  // Keep the head and eyewear together. Garments share a scale anchored at the soles.
  const ratio=(state.cm??170)/170
  const full=view===fullFrame
  const sy=full?(664*ratio-88)/576:1
  const sx=full?1+(ratio-1)*.36:1
  const packBack=piece(state,5)[0]===10?accessory(state,5,false,true):''
- const body=`<g transform="translate(160 680) scale(${sx} ${sy}) translate(-160 -680)">${packBack+legs+arms+neck+layers[3]+layers[0]+layers[2]+belt+tie+(collarDeco?decoration(state,0):'')+sidePanel+layers[1]+accessory(state,5)+ornaments+gesture+wrist}</g>`
+ const body=`<g transform="translate(160 680) scale(${sx} ${sy}) translate(-160 -680)">${packBack+legs+arms+neck+layers[3]+layers[0]+layers[2]+belt+tie+decoration(state,0,isCollarDeco)+sidePanel+layers[1]+accessory(state,5)+ornaments+gesture+wrist}</g>`
  const atHead=layer=>`<g transform="translate(0 ${576*(1-sy)}) rotate(${poseBook[pose][3]+(state.nod??0)} 160 110)">${layer}</g>`
  const content=only<0?atHead(back)+body+atHead(face+headwear):(only<3?paperTabs(only,cut[only]):'')+layers[only]
  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${view}" role="img" aria-label="코디 일러스트"><defs><radialGradient id="${id}cheek"><stop stop-color="${blush}"/><stop offset="1" stop-color="${blush}" stop-opacity="0"/></radialGradient>${defs}${gentDefs}${lighting}${patterns(id,colors)}</defs>${content}</svg>`
@@ -873,9 +896,8 @@ function sceneButtons(){
  return `<section class="spacePicker"><h2>공간 선택</h2>
  <div class="spaceList">${cards}</div>${active===6?carPicker():''}${colors}
  <div class="lightList" role="group" aria-label="조명">${lights}</div>
- <button class="filmBtn" onclick="fashionFilm()">▶ 내 코디 영상 보기</button>
  <div class="fitActions">
- <button onclick="exportFit(this,true)">코디 공유하기 ↗</button>
+ <button onclick="shareFit(this)">코디 공유하기 ↗</button>
  <button onclick="exportFit(this)">이미지 저장 ↓</button>
  <button onclick="spaceStep(false)">코디 수정하기</button>
  <button onclick="goHome()">처음으로</button>
@@ -1002,7 +1024,7 @@ function refreshFit(){
  target.innerHTML=`${choosingSpace?stepBar({at:'공간',now:4,of:4,prev:'spaceStep(false)',next:'shelf()',nextName:'스타일북'}):stepBar({at:'코디',now:3,of:4,prev:'goHome()',next:'spaceStep(true)'})+lookBar()}${paletteHeader(t.name)}
  <div class="studio ${choosingSpace?'finished':''}"><div class="mirror">
  <div class="cabinet ${sceneId===2?'':sceneId===3?'theatre clean':'theatre'}">${sceneId===2?'':setBackdrop(sceneId)}<div class="figure">${plate(visible,view)}</div>${lighting()}
- ${sceneId===2?'<div class="doors" onclick="wardrobeDoor()"><i></i><i></i></div>':''}</div>
+ ${sceneId===2?'<div class="doors" onclick="wardrobeDoor()"><i></i><i></i></div>':''}${choosingSpace?'<button class="playFilm" onclick="fashionFilm()"><i aria-hidden="true"></i>영상 보기</button>':''}</div>
  ${sceneId===2?tool('closet',shut?'옷장 문 열기':'옷장 문 닫기','wardrobeDoor()','doorSwitch'):''}${choosingSpace?'':tool(bust?'shrink':'zoom',bust?'전신 보기':'상반신 보기','bust=!bust;refreshFit()','zoom')}
  <div class="shelfActions">${tool('heart','스타일북에 담기','keepLook()','addBook')}${tool('closet','스타일북 ('+outfits.length+')','shelf()','viewBook')}${choosingSpace?'':tool('undo','코디 초기화','resetFit()')}${tool('print','인쇄','printDoll()','printDoll')}${choosingSpace?'':tool('save','이미지 저장','exportFit(this)','downloadFit')}</div>
  ${choosingSpace?'':'<button class="filmBtn nextSpace" onclick="spaceStep(true)">코디 완성 · 공간 선택 →</button>'}<div id="kept" role="status"></div><div id="krReview"></div>
@@ -1013,10 +1035,18 @@ function refreshFit(){
 }
 
 const closetQR='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0AQAAAAAVtjufAAABrklEQVR4nO1YwW0DMQyjgvzpDbr/WLeBNAELKi36SYEWJdBPjMR3ZxxkmpIoJSU8G3N7ugy81uM8VNUpDFBThePHnH1IlEjfkfvxSqfs3wGUrYPA4Pp8DMfJRU5NH+D8yc53628XhOae4ifv/4of4fTB4G3a8OUpZb+E+kLtMQA7lr934wUGLGFwPuUiGZ9txBIdovsNxickmxMh76BWoxW1LxEN55VA3zCLn7ZKdnsnkxXmh2gKBs0WtVPUfht/t2H7EKYs6l8tOfAO3BAK46dk86bI/Dey+Mm2WQeR+bEv8vEvX/cgG0cx+zdPZXUbATM4OCdbv9reZfPjDJtqSX56XSC71RtsSqfjR06rblh71g1R/WkL6COLgc7nL5yzTjHQO4Txtz28ZcZufvg5jV9yjj1EKI0fVvwVIF82YMP6LO/hyLGL8/rTrikbmOuFdP31sGnLnLnxeZL9ZxnyBXDGvedBn073zzBm1xYXyLR+1gFRxZ7hTG2Pm+w/AYvzObgsFHAXHeUHls8VoK3u20ok+ZHjcz56XIGTxY8lZWVtm6Goftbr9/WO//rf4B2G7obSa0p33wAAAABJRU5ErkJggg=='
+// 보내기 창을 먼저 열고 그 사이 사진을 만든다. 누르는 순간 사진이 준비돼 있어야 폰에서 바로 보내진다.
+function shareFit(btn){
+ KFTAShare.open({title:types[fitTone].name+' · KFTA 내 코디',file:exportFit(btn,true),save:saveFile})
+}
+function saveFile(file){
+ const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
 async function exportFit(btn,share=false){
  const note=document.getElementById('fitMessage')
  const finished=choosingSpace
- if(note)note.textContent='이미지를 준비하고 있어요.'
+ if(note)note.textContent=share?'':'이미지를 준비하고 있어요.'
  btn.disabled=true
  const svg=bust?new DOMParser().parseFromString(plate({...fit,cut:fit.cut.map((v,i)=>i===1&&hideCoat?0:v)},fullFrame),'image/svg+xml').documentElement:document.querySelector('.figure svg'),name=types[fitTone].name
  const url=URL.createObjectURL(new Blob([svg.outerHTML.replace('<svg ','<svg width="'+(1520)+'" height="'+(3400)+'" ')],{type:'image/svg+xml'}))
@@ -1058,19 +1088,11 @@ async function exportFit(btn,share=false){
  const blob=await new Promise(resolve=>c.toBlob(resolve,'image/png'))
  if(!blob)throw new Error('PNG')
  const filename='KFTA-'+name+'-코디.png'
- if(share&&navigator.share&&navigator.canShare){
-  const files=[new File([blob],filename,{type:'image/png'})]
-  try{
-   if(navigator.canShare({files})){
-    await navigator.share({files,title:name+' · KFTA 내 코디'})
-    note.textContent='';return
-   }
-  }catch(e){if(e.name==='AbortError'){note.textContent='';return}}
- }
- const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;a.click()
- setTimeout(()=>URL.revokeObjectURL(a.href),30000)
- if(note)note.textContent=share?'이 브라우저에서는 이미지로 저장해요. 저장한 파일을 대화창에 첨부해 주세요.':'코디 이미지 다운로드를 시작했어요.'
- }catch(err){if(note)note.textContent='이미지를 만들지 못했어요. 다시 시도해 주세요.';else btn.textContent='다시 저장하기'}finally{btn.disabled=false;URL.revokeObjectURL(url)}
+ const file=new File([blob],filename,{type:'image/png'})
+ if(share)return file
+ saveFile(file)
+ if(note)note.textContent='코디 이미지 다운로드를 시작했어요.'
+ }catch(err){if(share)throw err;if(note)note.textContent='이미지를 만들지 못했어요. 다시 시도해 주세요.';else btn.textContent='다시 저장하기'}finally{btn.disabled=false;URL.revokeObjectURL(url)}
 }
 
 
@@ -1149,7 +1171,7 @@ function validLook(o){
  return f&&valid(f.scene??3,12)&&validCar(f.car)&&valid(f.light??0,4)&&valid(f.wall??1,17)&&valid(f.liner??0,lines.length)&&valid(f.ink??0,inks.length)
  &&['blush','shadow'].every(k=>f[k]===undefined||/^#[a-f0-9]{8}$/i.test(f[k]))
  &&(!f.extras||Object.entries(f.extras).every(([key,v])=>valid(+key,groups.length)&&Array.isArray(v)&&valid(v[0],groups[key].length)&&valid(v[1],17)&&Number.isInteger(v[2])&&v[2]>=65&&v[2]<=155))
- &&(!f.deco||typeof f.deco==='object'&&Object.entries(f.deco).every(([k,v])=>/^[0-3]$/.test(k)&&Array.isArray(v)&&v.length===4&&valid(v[0],decoNames.length)&&valid(v[1],17)&&Number.isInteger(v[2])&&v[2]>=20&&v[2]<=180&&valid(v[3],decoSpots[k].length)))
+ &&(!f.deco||typeof f.deco==='object'&&Object.entries(f.deco).every(([k,v])=>/^[0-3]$/.test(k)&&Array.isArray(v)&&(v.length===4||v.length===5&&v[0]>0&&Array.isArray(v[4])&&v[4].length<decoMax)&&[v.slice(0,4),...(v[4]||[])].every((d,i)=>Array.isArray(d)&&d.length===4&&valid(d[0],decoNames.length)&&(!i||d[0]>0)&&valid(d[1],17)&&Number.isInteger(d[2])&&d[2]>=20&&d[2]<=180&&valid(d[3],decoSpots[k].length))))
  &&validGent(f.gent)
  &&(!f.legacy||Array.isArray(f.legacy)&&f.legacy.length===5&&f.legacy.every(v=>v===null||valid(v,12)))&&valid(o.type,8)&&valid(o.sex,2)&&valid(f.shape,faces.length)&&valid(f.cm,206)&&f.cm>=140&&valid(f.print??0,4)&&valid(f.pose??0,poses.length)&&valid(f.makeup??0,makeupLooks.length)&&(!('baseLip' in f)||/^#[a-f0-9]{6}$/i.test(f.baseLip))
  &&[f.skin,f.hair,f.eye,f.lipColor].every(v=>typeof v==='string'&&/^#[a-f0-9]{6}$/i.test(v))
@@ -1228,7 +1250,7 @@ function researchCard(o){
  const f=o.fit,t=types[o.type],cut=i=>collections[i][f.cut[i]],hue=i=>cut(i)==='없음'?'':t.colors[f.hues[i]][0]
  const items=Object.entries(f.extras||{}).filter(([,v])=>v[0]).map(([k,v])=>groups[k][0]+' '+groups[k][v[0]])
  if(cut(4)!=='없음')items.unshift(cut(4))
- Object.entries(f.deco||{}).forEach(([k,v])=>{if(k!=='1'||f.cut[1])items.push(decoParts[k]+' '+(v[0]?decoNames[v[0]]:'장식 뺌'))})
+ Object.entries(f.deco||{}).forEach(([k,v])=>{if(k!=='1'||f.cut[1])items.push(decoParts[k]+' '+(decoList(v).map(d=>decoNames[d[0]]).join('·')||'장식 뺌'))})
  if(o.sex)items.push(...gentWords(f));else if(f.gent?.p?.[0])items.push('운동 소품 '+propNames[f.gent.p[0]])
  window.KFTAResearch?.hold('closet',{line:o.sex?'남성복':'여성복',style:names[o.style],palette:t.name,top:cut(0),topColor:hue(0),outer:cut(1),outerColor:hue(1),bottom:cut(2),bottomColor:hue(2),shoes:cut(3),shoesColor:hue(3),items:items.join(', ')},1500)
 }
@@ -1447,6 +1469,12 @@ async function bookBoard(looks,ids){
  return c
 }
 async function exportBook(mode){
+ if(mode==='share'){
+  const modal=document.getElementById('savedLooks'),ids=selectedLooks(),looks=modal.looks.slice()
+  if(modal.busy)return
+  const file=bookBoard(looks,ids.length?ids:looks.map((_,i)=>i)).then(board=>new Promise((ok,no)=>board.toBlob(b=>b?ok(new File([b],'KFTA-스타일북.png',{type:'image/png'})):no(Error('PNG')))))
+  return KFTAShare.open({title:'KFTA 내 스타일북',file,save:f=>{saveFile(f);bookCount('download')},sent:()=>bookCount('share')})
+ }
  const modal=document.getElementById('savedLooks'),note=modal.querySelector('#bookNote')
  if(modal.busy)return
  modal.busy=true
@@ -1457,15 +1485,8 @@ async function exportBook(mode){
   const pdf=mode==='pdf',name='KFTA-스타일북.'+(pdf?'pdf':'png')
   const blob=pdf?await bookPdf(board):await new Promise(resolve=>board.toBlob(resolve))
   if(!blob)throw Error('PNG')
-  if(mode==='share'&&navigator.share&&navigator.canShare){
-   const files=[new File([blob],name,{type:blob.type})]
-   if(navigator.canShare({files})){
-    try{await navigator.share({files,title:'KFTA 내 스타일북'});bookCount('share');note.textContent='';return}
-    catch(e){if(e.name==='AbortError'){note.textContent='';return}}
-   }
-  }
   bookDownload(blob,name);bookCount('download')
-  note.textContent=mode==='share'?'스타일북을 이미지로 저장해요. 대화창에 첨부해 주세요.':'다운로드를 시작했어요.'
+  note.textContent='다운로드를 시작했어요.'
  }catch{note.textContent='스타일북을 만들지 못했어요. 다시 시도해 주세요.'}
  finally{modal.busy=false}
 }

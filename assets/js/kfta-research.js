@@ -21,7 +21,7 @@
     ['age', '나이대', ['10대', '20대', '30대', '40대', '50대', '60대', '70세 이상']],
     ['gender', '성별', ['여성', '남성']],
     // 네 갈래 세 가지씩: 돌봄 · 조화 · 생기 · 표현. 낱말을 바꾸면 구글 표 코드의 OK.mood 도 먼저 바꾼다.
-    ['mood', '오늘, 옷으로 채우고 싶은 마음은?', ['편안함', '안정감', '위로', '차분함', '다정함', '품격', '산뜻함', '활력', '설렘', '자신감', '개성', '존재감']]
+    ['mood', '오늘, 옷으로 채우고 싶은 마음은?', ['편안함', '안정감', '차분함', '다정함', '산뜻함', '설렘', '활력', '자신감', '개성', '품격', '우아함', '고급스러움', '세련됨', '시크함', '존재감']]
   ];
   const KEY = 'kfta.join.' + NOTICE;        // 'no' 또는 고른 세 가지 답
   // 시작 전에 한 번 묻는다. 참여하지 않아도 똑같이 시작된다. sex(0 여성, 1 남성)를 이미 골랐으면 성별은 다시 묻지 않는다.
@@ -117,19 +117,22 @@
     if (!host || !joined()) return;
     const id = get('kfta.rid'), key = 'kfta.review.' + app, pick = {};
     const num = `<p class="num">내 참여 번호 <b>${id}</b><br><small>수업이나 상담에서 알려 주시면 선생님이 본 색과 견주어 볼 수 있어요.</small></p>`;
-    const done = () => { host.innerHTML = `<div class="krv" role="status"><h3>고맙습니다</h3><p>수업·상담 소식은 카카오채널에서 받을 수 있어요.</p><a class="kk" href="https://pf.kakao.com/_vxitxaX" target="_blank" rel="noopener">카카오채널 열기 ↗</a>${num}</div>`; };
+    const done = () => { host.innerHTML = `<div class="krv" role="status"><h3>고맙습니다</h3><p>답을 잘 받았어요. 이제 어디로 갈까요?</p><button type="button" class="kk next">${app === 'color' ? '내 색으로 코디하기' : '다른 옷 입혀 보기'} →</button><a class="kk line" href="contact.html">수업·상담 알아보기 →</a><a class="kk line" href="https://pf.kakao.com/_vxitxaX/chat" target="_blank" rel="noopener">카카오톡으로 물어보기 ↗</a><p class="tip">카카오톡 채팅창이 열리면 궁금한 것을 적어 보내 주세요.</p>${num}</div>`;
+      host.querySelector('.next').onclick = () => app === 'color' ? document.querySelector('.goCloset').click() : window.goHome(); };
     if (get(key)) return done();
     if (host.querySelector('.krv')) return;
     const Q = [['match', REVIEW[app], ['잘 맞아요', '조금 맞아요', '잘 모르겠어요', '안 맞아요']], ...MORE];
     if (app === 'closet') Q[0][2] = ['마음에 들어요', '조금 들어요', '잘 모르겠어요', '안 들어요'];
-    host.innerHTML = `<div class="krv"><h3>써 보니 어떠세요?</h3>` + Q.map(([k, t, o]) => `<fieldset><legend>${t}</legend><div class="o">${o.map(v => `<button type="button" data-k="${k}" aria-pressed="false">${v}</button>`).join('')}</div></fieldset>`).join('') + `<button type="button" class="yes" disabled>보내기</button><p class="err" role="status"></p>${num}</div>`;
+    host.innerHTML = `<div class="krv"><h3>써 보니 어떠세요?</h3>` + Q.map(([k, t, o]) => `<fieldset><legend>${t}</legend><div class="o">${o.map(v => `<button type="button" data-k="${k}" aria-pressed="false">${v}</button>`).join('')}</div></fieldset>`).join('') + `<button type="button" class="yes">보내기</button><p class="err" role="status"></p>${num}</div>`;
     const go = host.querySelector('.yes');
     host.querySelectorAll('[data-k]').forEach(b => b.onclick = () => {
       pick[b.dataset.k] = b.textContent;
       host.querySelectorAll(`[data-k=${b.dataset.k}]`).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-      go.disabled = !Q.every(([k]) => pick[k]);
+      host.querySelector('.err').textContent = ''; b.closest('fieldset').classList.remove('todo');
     });
     go.onclick = async () => {
+      const miss = Q.find(([k]) => !pick[k]);
+      if (miss) { host.querySelector('.err').textContent = '아직 고르지 않은 질문이 있어요.'; const f = host.querySelector(`[data-k=${miss[0]}]`).closest('fieldset'); f.classList.add('todo'); f.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
       go.disabled = true;
       if (await send({ app: 'review', of: app, notice: NOTICE, rid: id, ...pick })) { put(key, '1'); done(); }
       else { go.disabled = false; host.querySelector('.err').textContent = '보내지 못했어요. 잠시 뒤 다시 눌러 주세요.'; }
